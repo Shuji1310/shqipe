@@ -100,14 +100,14 @@ const SPEAKER_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden
  * Round speaker button that says Albanian text. Hidden by CSS when the device has no Albanian
  * voice (html.no-sq-voice). opts: {slow, size:'sm'|'md'|'lg', label}
  */
-export function speakerButton(text, { slow = false, size = 'md', label } = {}) {
+export function speakerButton(text, { slow = false, size = 'md', label, who = 'a' } = {}) {
   const btn = h('button', {
     type: 'button',
     class: `speak-btn speak-${size}${slow ? ' speak-slow' : ''}`,
     'aria-label': label || (slow ? 'Listen slowly' : 'Listen'),
     onclick: (e) => {
       e.stopPropagation();
-      speak(typeof text === 'function' ? text() : text, { slow });
+      speak(typeof text === 'function' ? text() : text, { slow, who });
       btn.classList.remove('is-playing');
       void btn.offsetWidth;
       btn.classList.add('is-playing');

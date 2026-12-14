@@ -282,6 +282,8 @@ function feedbackSheet(ex, original, result, onContinue) {
         sq ? speakerButton(sq, { size: 'sm', label: 'Listen to the Albanian' }) : null),
       h('div', { class: 'fb-lines', id: `${id}-lines` }, lines),
       btn));
+  // Hear the right Albanian after every answer (after the ding; silent when sound is off).
+  if (sq) setTimeout(() => { if (el.isConnected) speak(sq, { auto: true }); }, 700);
   return { el, btn };
 }
 

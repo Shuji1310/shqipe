@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { getLesson, getUnit, units, unitIndex } from '../content.js';
 import { h, clear, mascot, mdEl, ruleSection, ruleTip, ruleCard, sheet, stars, toast, confetti, speakerButton, safeColor, inkOn, scrollBehavior } from '../ui.js';
 import { runSession } from '../exercises.js';
-import { sfx, canSpeak, voiceNotice, stopSpeaking } from '../audio.js';
+import { sfx, canSpeak, voiceNotice, stopSpeaking, speak } from '../audio.js';
 import { promptText } from '../check.js';
 import { navigate, leaveTo } from '../main.js';
 import { postcard } from './unit.js';
@@ -103,6 +103,20 @@ function wordCard(w, i, n) {
 
 function wordsPage(vocab) {
   const list = h('ul', { class: 'word-carousel', tabindex: '0', 'aria-label': 'New words' }, vocab.map((w, i) => wordCard(w, i, vocab.length)));
+  // Each word is read out as its card slides into view.
+  if (canSpeak() && typeof IntersectionObserver === 'function') {
+    let last = null;
+    const io = new IntersectionObserver((entries) => {
+      for (const en of entries) {
+        if (en.isIntersecting && en.target !== last && en.target.isConnected) {
+          last = en.target;
+          const i = [...list.children].indexOf(en.target);
+          if (vocab[i]) speak(vocab[i].sq, { auto: true });
+        }
+      }
+    }, { root: list, threshold: 0.7 });
+    [...list.children].forEach((c) => io.observe(c));
+  }
   const step = (dir) => {
     const card = list.querySelector('.word-card');
     if (card) list.scrollBy({ left: dir * (card.offsetWidth + 12), behavior: scrollBehavior() });
@@ -110,7 +124,7 @@ function wordsPage(vocab) {
   return h('div', { class: 'words-page' },
     h('p', { class: 'page-kicker' }, 'New words'),
     h('h1', { class: 'words-title' }, 'Meet the words'),
-    h('p', { class: 'words-hint' }, canSpeak() ? 'Swipe through. Tap the speaker to hear each one.' : 'Swipe through — say each one out loud.'),
+    h('p', { class: 'words-hint' }, canSpeak() ? 'Swipe through and repeat each word out loud.' : 'Swipe through — say each one out loud.'),
     list,
     h('div', { class: 'carousel-nav' },
       h('button', { type: 'button', class: 'icon-btn', 'aria-label': 'Previous word', onclick: () => step(-1) }, '‹'),

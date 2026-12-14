@@ -3,7 +3,10 @@ import * as store from '../store.js';
 import { getUnit } from '../content.js';
 import { h, clear, mascot, speakerButton, confetti, safeColor, inkOn, scrollBehavior } from '../ui.js';
 import { runSession } from '../exercises.js';
-import { speak, stopSpeaking, canSpeak, sfx } from '../audio.js';
+import { speak, stopSpeaking, canSpeak, isSpeaking, sfx } from '../audio.js';
+
+const MALE = ['Agim', 'Dritan', 'Genti', 'Luan', 'Tom', 'Kamerieri', 'Shitësi'];
+const whoOf = (line) => (MALE.includes(line && line.speaker) ? 'i' : 'a');
 import { navigate, leaveTo } from '../main.js';
 
 const VOICES = ['#fff1cc', '#d9ecf7', '#e3f3d8', '#f6dcec']; // bubble tints per speaker (light theme)
@@ -20,11 +23,10 @@ function blocked(container, title, text, href, label) {
 /** Resolves when the phone has finished saying the current line (or after a safety limit). */
 function speechDone(mine) {
   return new Promise((resolve) => {
-    const synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
     let waited = 0;
     const timer = setInterval(() => {
       waited += 150;
-      const busy = synth && (synth.speaking || synth.pending);
+      const busy = isSpeaking();
       if (mine !== token || (!busy && waited >= 600) || waited > 20000) { clearInterval(timer); resolve(); }
     }, 150);
   });
@@ -101,7 +103,7 @@ export default {
         h('span', { class: 'st-sq', lang: 'sq' }, line.sq),
         line.en ? en : null);
       return h('li', { class: `st-row ${who % 2 ? 'at-right' : 'at-left'}`, style: { '--tint': VOICES[who % VOICES.length] } },
-        b, speakerButton(line.sq, { size: 'sm', label: `Listen: ${line.sq}` }));
+        b, speakerButton(line.sq, { size: 'sm', label: `Listen: ${line.sq}`, who: whoOf(line) }));
     };
 
     function sync(scroll = true) {
@@ -134,7 +136,7 @@ export default {
         const row = rows[i];
         for (const r of rows) r.classList.toggle('is-speaking', r === row);
         row.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
-        if (!speak(lines[i].sq)) break;
+        if (!speak(lines[i].sq, { who: whoOf(lines[i]) })) break;
         await speechDone(mine);
         if (playing && mine === token) await new Promise((r) => setTimeout(r, 350));
       }
@@ -157,7 +159,7 @@ export default {
       shown += 1;
       sync();
       sfx.tap();
-      speak(lines[shown - 1].sq, { auto: true });
+      speak(lines[shown - 1].sq, { auto: true, who: whoOf(lines[shown - 1]) });
     });
     allBtn.addEventListener('click', () => { if (playing) stopPlay(); shown = lines.length; sync(false); });
     playBtn.addEventListener('click', playAll);
@@ -170,7 +172,7 @@ export default {
       stage,
       h('footer', { class: 'pager-foot' }, allBtn, nextBtn)));
     sync(false);
-    if (shown === 1) speak(lines[0].sq, { auto: true });
+    if (shown === 1) speak(lines[0].sq, { auto: true, who: whoOf(lines[0]) });
   },
   canLeave: () => (active ? active.canLeave() : true),
   destroy() {

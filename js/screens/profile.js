@@ -2,7 +2,7 @@
 import * as store from '../store.js';
 import { units } from '../content.js';
 import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn } from '../ui.js';
-import { canSpeak, speak, sfx } from '../audio.js';
+import { canSpeak, speak, sfx, hasRecordedVoice, allClipUrls } from '../audio.js';
 import { navigate } from '../main.js';
 import { postcard } from './unit.js';
 import { bestScore } from './game.js';
@@ -164,7 +164,46 @@ function settingsCard() {
     row('Daily goal', goalNow ? 'XP per day' : `XP per day (now ${s.dailyTarget})`, seg('Daily goal', goals, goalNow, (v) => { store.setSetting('dailyTarget', v); toast(`Daily goal: ${v} XP. ${v >= 30 ? 'Ambitious!' : 'Steady wins.'}`); })));
 }
 
+/** Fetch every clip once so the service worker keeps it for offline use. */
+async function saveAllAudio(btn) {
+  const urls = allClipUrls();
+  let done = 0;
+  let failed = 0;
+  btn.disabled = true;
+  const next = async () => {
+    while (urls.length) {
+      const url = urls.pop();
+      try { const r = await fetch(url); if (!r.ok) failed += 1; else await r.arrayBuffer(); } catch { failed += 1; }
+      done += 1;
+      if (done % 20 === 0) btn.textContent = `${Math.round((done / (done + urls.length)) * 100)} %`;
+    }
+  };
+  await Promise.all(Array.from({ length: 6 }, next));
+  btn.disabled = false;
+  if (failed) { btn.textContent = 'Try again'; toast(`${failed} clips could not be saved. Check your connection and try again.`); return; }
+  store.setFlag('audioSaved', done);
+  btn.textContent = '✓ Saved';
+  toast('All audio is saved on this device.');
+}
+
 function voiceCard() {
+  if (hasRecordedVoice()) {
+    const offline = 'serviceWorker' in navigator && window.isSecureContext;
+    const saved = store.getFlag('audioSaved') >= allClipUrls().length;
+    const saveBtn = h('button', { type: 'button', class: 'btn me-small-btn' }, saved ? '✓ Saved' : '⬇ Save');
+    saveBtn.addEventListener('click', () => saveAllAudio(saveBtn));
+    return h('section', { class: 'me-card me-voice ok me-voice-rec' },
+      h('span', { class: 'me-voice-icon', 'aria-hidden': 'true' }, '🔊'),
+      h('div', { class: 'me-voice-text' },
+        h('strong', null, 'Natural Albanian voices'),
+        h('span', null, 'Anila reads the lessons; Ilir plays the men in the stories.'),
+        h('div', { class: 'me-voice-btns' },
+          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.') }, '▶ Anila'),
+          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i' }) }, '▶ Ilir')),
+        offline ? h('div', { class: 'me-voice-offline' },
+          h('span', null, 'Audio you have heard works offline. Save all of it (about 25 MB) to learn anywhere.'),
+          saveBtn) : null));
+  }
   if (canSpeak()) {
     return h('section', { class: 'me-card me-voice ok' },
       h('span', { class: 'me-voice-icon', 'aria-hidden': 'true' }, '🔊'),

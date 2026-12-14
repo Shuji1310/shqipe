@@ -316,3 +316,11 @@ export function starsFor(correct, total) {
   const acc = total > 0 ? correct / total : 0;
   return acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
 }
+
+/** Key of a recorded audio clip for a piece of Albanian text (shared by the app and tools/audio-list.mjs). */
+export function audioText(text) {
+  return String(text ?? '').replace(/___/g, ' ').replace(/\s+/g, ' ').trim();
+}
+export function audioKey(text) {
+  return hashString(audioText(text)).toString(36);
+}

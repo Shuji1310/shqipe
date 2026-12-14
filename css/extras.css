@@ -365,3 +365,9 @@ a.btn-primary { color: #fff; }
   .gm-tile.gm-sq { font-size: 19px; }
   .gm-tile.is-long { font-size: 14.5px; }
 }
+
+/* recorded voice card */
+.me-voice-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.me-voice-offline { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--soft); }
+.me-voice-offline span { flex: 1; font-size: 13px; color: var(--muted); }
+.me-voice-rec { align-items: flex-start; }

@@ -2,8 +2,9 @@
 // App shell: cache first (refreshed in the background). content/*.json: network first, cache as fallback
 // (also when the network is up but too slow to answer).
 // Bump VERSION when shipping a new build so old caches are dropped.
-const VERSION = 'v2';
+const VERSION = 'v3';
 const CACHE = `shqipe-${VERSION}`;
+const AUDIO_CACHE = 'shqipe-audio-1'; // recorded voice clips: kept across app versions
 const SCOPE = self.registration.scope;
 
 const SHELL = [
@@ -46,9 +47,10 @@ const CONTENT = [
   ...Array.from({ length: 12 }, (_, i) => `content/units/u${String(i + 1).padStart(2, '0')}.json`),
 ];
 
-const PRECACHE = [...SHELL, ...CONTENT];
+const PRECACHE = [...SHELL, ...CONTENT, 'audio/index.json'];
 const abs = (path) => new URL(path, SCOPE).href;
 const CONTENT_PREFIX = abs('content/');
+const AUDIO_PREFIX = abs('audio/');
 const INDEX = abs('index.html');
 const NETWORK_WAIT = 3000; // ms before content falls back to the cached copy
 
@@ -80,7 +82,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((n) => n.startsWith('shqipe-') && n !== CACHE).map((n) => caches.delete(n)));
+    await Promise.all(names.filter((n) => n.startsWith('shqipe-') && n !== CACHE && n !== AUDIO_CACHE).map((n) => caches.delete(n)));
     await self.clients.claim();
   })());
 });
@@ -129,6 +131,39 @@ async function cacheFirst(event, request, key) {
   }
 }
 
+/** Part of a cached clip for a Range request (media elements ask for byte ranges). */
+async function ranged(request, response) {
+  const m = /bytes=(\d*)-(\d*)/.exec(request.headers.get('range') || '');
+  if (!m) return response;
+  const buf = await response.arrayBuffer();
+  const size = buf.byteLength;
+  let start = m[1] === '' ? Math.max(0, size - Number(m[2])) : Number(m[1]);
+  let end = m[1] !== '' && m[2] !== '' ? Math.min(Number(m[2]), size - 1) : size - 1;
+  if (start >= size || start > end) return new Response(null, { status: 416, headers: { 'Content-Range': `bytes */${size}` } });
+  return new Response(buf.slice(start, end + 1), {
+    status: 206,
+    headers: {
+      'Content-Type': response.headers.get('Content-Type') || 'audio/mpeg',
+      'Content-Range': `bytes ${start}-${end}/${size}`,
+      'Content-Length': String(end - start + 1),
+      'Accept-Ranges': 'bytes',
+    },
+  });
+}
+
+/** Voice clips never change (their name is a hash of the text): cache once, serve from cache for good. */
+async function audioClip(request, key) {
+  const cache = await caches.open(AUDIO_CACHE);
+  let res = await cache.match(key);
+  if (!res) {
+    const fresh = await fetch(key); // whole file, even when only a range was asked for
+    if (!fresh || fresh.status !== 200) return fresh;
+    try { await cache.put(key, fresh.clone()); } catch { /* storage full: still answer */ }
+    res = fresh;
+  }
+  return request.headers.has('range') ? ranged(request, res) : res;
+}
+
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
@@ -139,6 +174,7 @@ self.addEventListener('fetch', (event) => {
   let key = url.href;
   if (key === SCOPE || request.mode === 'navigate') key = INDEX;
 
-  if (key.startsWith(CONTENT_PREFIX) && key.endsWith('.json')) event.respondWith(networkFirst(event, request, key));
+  if (key.startsWith(AUDIO_PREFIX) && key.endsWith('.mp3')) event.respondWith(audioClip(request, key));
+  else if ((key.startsWith(CONTENT_PREFIX) || key.startsWith(AUDIO_PREFIX)) && key.endsWith('.json')) event.respondWith(networkFirst(event, request, key));
   else event.respondWith(cacheFirst(event, request, key));
 });

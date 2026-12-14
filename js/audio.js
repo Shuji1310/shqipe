@@ -1,10 +1,30 @@
-// Speech (speechSynthesis with an Albanian voice) and WebAudio sound effects.
+// Speech and sound effects.
+// Albanian is played from recorded neural-voice clips (audio/a = Anila, audio/i = Ilir, see
+// tools/build-audio.py). Text without a clip falls back to the device's own Albanian voice, if any.
 import { settings, getFlag, setFlag } from './store.js';
+import { audioKey } from './check.js';
 
-const synth = typeof window !== 'undefined' && 'speechSynthesis' in window ? window.speechSynthesis : null;
+const hasDom = typeof window !== 'undefined' && typeof document !== 'undefined';
+const synth = hasDom && 'speechSynthesis' in window ? window.speechSynthesis : null;
+const AUDIO_BASE = hasDom ? new URL('../audio/', import.meta.url).href : '';
+const clips = { a: new Set(), i: new Set() };
+let clipsLoaded = false;
 let voice = null;
 let voicesKnown = false;
+let player = null;
 const waiters = [];
+
+const clipsReady = hasDom && typeof fetch === 'function'
+  ? fetch(AUDIO_BASE + 'index.json').then((r) => (r.ok ? r.json() : {})).then((idx) => {
+    for (const v of Object.keys(clips)) for (const k of (idx && idx[v]) || []) clips[v].add(k);
+  }).catch(() => {}).then(() => { clipsLoaded = true; syncClass(); })
+  : Promise.resolve();
+
+function hasClips() { return clips.a.size > 0; }
+
+function syncClass() {
+  if (hasDom && (clipsLoaded || voicesKnown)) document.documentElement.classList.toggle('no-sq-voice', !canSpeak());
+}
 
 function pickVoice() {
   if (!synth) return;
@@ -18,9 +38,7 @@ function pickVoice() {
 
 function flushWaiters() {
   while (waiters.length) waiters.shift()(!!voice);
-  if (typeof document !== 'undefined') {
-    document.documentElement.classList.toggle('no-sq-voice', !voice);
-  }
+  syncClass();
 }
 
 if (synth) {
@@ -28,49 +46,90 @@ if (synth) {
   try { synth.addEventListener('voiceschanged', pickVoice); } catch { synth.onvoiceschanged = pickVoice; }
 }
 
-/** True when the device has an Albanian voice (sync — voices may still be loading, see voicesReady). */
-export function canSpeak() { return !!voice; }
+/** True when Albanian can be read out: recorded clips are available or the device has a voice. */
+export function canSpeak() { return hasClips() || !!voice; }
 
-/** Resolves to canSpeak() once the voice list has arrived (or after a short wait). */
-export function voicesReady(timeout = 1200) {
-  if (!synth) return Promise.resolve(false);
-  if (voicesKnown) return Promise.resolve(!!voice);
+/** True when the natural recorded voice is available (not just the device voice). */
+export function hasRecordedVoice() { return hasClips(); }
+
+/** Resolves to canSpeak() once the clip index and the device voice list have arrived. */
+export async function voicesReady(timeout = 1200) {
+  await Promise.race([clipsReady, new Promise((r) => setTimeout(r, 4000))]);
+  if (hasClips()) return true;
+  if (!synth) return false;
+  if (voicesKnown) return !!voice;
   return new Promise((resolve) => {
     waiters.push(resolve);
     setTimeout(() => { voicesKnown = true; pickVoice(); resolve(!!voice); }, timeout);
   });
 }
 
+/** URL of the recorded clip for a text, or '' when there is none. who: 'a' (female) | 'i' (male). */
+export function clipUrl(text, who = 'a') {
+  const key = audioKey(text);
+  const v = who === 'i' && clips.i.has(key) ? 'i' : 'a';
+  return clips[v].has(key) ? `${AUDIO_BASE}${v}/${key}.mp3` : '';
+}
+
+/** Every clip URL (for "download all audio"). */
+export function allClipUrls() {
+  return Object.keys(clips).flatMap((v) => [...clips[v]].map((k) => `${AUDIO_BASE}${v}/${k}.mp3`));
+}
+
 /**
  * Say Albanian text. {slow:true} for a slower take; {auto:true} marks speech the learner did
- * not tap for — that one stays silent when sound is switched off.
+ * not tap for — that one stays silent when sound is switched off. {who:'i'} asks for the male voice.
  */
-export function speak(text, { slow = false, auto = false } = {}) {
-  if (!synth || !voice || !text) return false;
+export function speak(text, { slow = false, auto = false, who = 'a' } = {}) {
+  if (!text) return false;
   const s = settings();
   if (auto && !s.sound) return false;
+  const speed = Number(s.audioSpeed) || 1;
+  const url = clipUrl(text, who);
+  if (url) {
+    try {
+      stopSpeaking();
+      if (!player) { player = new Audio(); player.preload = 'auto'; }
+      player.src = url;
+      player.preservesPitch = true;
+      player.playbackRate = Math.max(0.5, Math.min(1.5, speed * (slow ? 0.7 : 1)));
+      const p = player.play();
+      if (p && p.catch) p.catch(() => {});
+      return true;
+    } catch { /* fall through to the device voice */ }
+  }
+  if (!synth || !voice) return false;
   try {
-    synth.cancel();
+    stopSpeaking();
     const u = new SpeechSynthesisUtterance(String(text).replace(/___/g, ' '));
     u.voice = voice;
     u.lang = voice.lang || 'sq-AL';
-    u.rate = Math.max(0.4, Math.min(1.6, (Number(s.audioSpeed) || 1) * (slow ? 0.6 : 0.95)));
+    u.rate = Math.max(0.4, Math.min(1.6, speed * (slow ? 0.6 : 0.95)));
     synth.speak(u);
     return true;
   } catch { return false; }
 }
 
-export function stopSpeaking() { try { synth && synth.cancel(); } catch { /* ignore */ } }
+export function stopSpeaking() {
+  try { if (player && !player.paused) player.pause(); } catch { /* ignore */ }
+  try { synth && synth.cancel(); } catch { /* ignore */ }
+}
+
+/** True while a clip or the device voice is still talking. */
+export function isSpeaking() {
+  if (player && !player.paused && !player.ended) return true;
+  return !!(synth && (synth.speaking || synth.pending));
+}
 
 /**
- * One-time gentle notice for devices without an Albanian voice.
- * Returns the text the first time (and remembers it), '' afterwards or when a voice exists.
+ * One-time gentle notice for devices that cannot read Albanian out at all.
+ * Returns the text the first time (and remembers it), '' afterwards or when speech works.
  */
 export function voiceNotice() {
-  if (voice || getFlag('voiceNotice')) return '';
+  if (canSpeak() || getFlag('voiceNotice')) return '';
   setFlag('voiceNotice', true);
-  return 'This device has no Albanian voice, so listening tasks become reading tasks. '
-    + 'You can add one in your phone settings under Text-to-speech → Albanian.';
+  return 'Audio could not be loaded, so listening tasks become reading tasks. '
+    + 'Open the app once with internet to get the voice.';
 }
 
 // ---------- sound effects ----------
