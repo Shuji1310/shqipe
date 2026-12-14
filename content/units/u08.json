@@ -1,0 +1,1736 @@
+{
+  "id": "u08",
+  "place": "Sarandë",
+  "title": "Travel and directions",
+  "subtitle": "Going, coming and the little words në, me, nga, te, për",
+  "emoji": "🏖️",
+  "color": "#0a84c6",
+  "cefr": "A2",
+  "culture": {
+    "title": "Sarandë, the town of forty saints",
+    "emoji": "⛴️",
+    "text": "Sarandë sits on a horseshoe-shaped bay of the Ionian Sea, right across the water from the Greek island of Corfu, which you can reach by ferry. Its name comes from an early Christian monastery called Agioi Saranta, 'Forty Saints', whose ruins still stand on a hill above the town. A short drive south lies Butrint, an ancient Greek and Roman city that has been a UNESCO World Heritage Site since 1992. Inland you can visit Syri i Kaltër, the 'Blue Eye', a spring where icy, deep-blue water wells up from more than 50 metres below."
+  },
+  "lessons": [
+    {
+      "id": "u08l1",
+      "title": "Where are you going?",
+      "goal": "You can say where you and other people are going, using shkoj and në.",
+      "rule": {
+        "title": "shkoj + në: going to a place",
+        "intro": "To say where you are going you need two things: the verb **shkoj** (to go) and the little word **në**. The verb is easy because it works like *punoj* from Korçë. The surprise is what happens to the place word after **në**.",
+        "sections": [
+          {
+            "heading": "The verb shkoj (to go)",
+            "body": "**shkoj** is a regular *-oj* verb: take off *-oj* and add the usual endings. The plain present covers both English forms, so *shkoj* can mean **I go** or **I am going**.",
+            "table": {
+              "headers": [
+                "Who",
+                "Form",
+                "English"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "shkoj",
+                  "I go"
+                ],
+                [
+                  "ti",
+                  "shkon",
+                  "you go (one person, informal)"
+                ],
+                [
+                  "ai / ajo",
+                  "shkon",
+                  "he / she goes"
+                ],
+                [
+                  "ne",
+                  "shkojmë",
+                  "we go"
+                ],
+                [
+                  "ju",
+                  "shkoni",
+                  "you go (plural or polite)"
+                ],
+                [
+                  "ata / ato",
+                  "shkojnë",
+                  "they go"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Ku shkon?",
+                "en": "Where are you going?",
+                "note": "ku = where"
+              },
+              {
+                "sq": "Shkoj në plazh.",
+                "en": "I am going to the beach."
+              }
+            ]
+          },
+          {
+            "heading": "në = in, at, to",
+            "body": "**në** covers three English words: *in*, *at* and *to*. *Jam në hotel* = I am **at** the hotel. *Shkoj në hotel* = I am going **to** the hotel.\n\nAfter **në** the place word normally stands in its **bare form**: no ending for 'the', even when English says 'the'. Town names lose their ending too.",
+            "table": {
+              "headers": [
+                "'The' form",
+                "After në",
+                "English"
+              ],
+              "rows": [
+                [
+                  "plazhi",
+                  "në plazh",
+                  "to / at the beach"
+                ],
+                [
+                  "qendra",
+                  "në qendër",
+                  "to / in the centre"
+                ],
+                [
+                  "qyteti",
+                  "në qytet",
+                  "to / in the city"
+                ],
+                [
+                  "hoteli",
+                  "në hotel",
+                  "to / at the hotel"
+                ],
+                [
+                  "Tirana",
+                  "në Tiranë",
+                  "to / in Tirana"
+                ],
+                [
+                  "Saranda",
+                  "në Sarandë",
+                  "to / in Sarandë"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Ne shkojmë në qendër.",
+                "en": "We are going to the centre."
+              },
+              {
+                "sq": "Arta është në Sarandë.",
+                "en": "Arta is in Sarandë."
+              },
+              {
+                "sq": "Sot shkojmë në det.",
+                "en": "Today we are going to the sea.",
+                "note": "sot = today"
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: copying English 'the' and saying *në plazhi* or *në qendra*. After në, drop the ending: **në plazh**, **në qendër**."
+      },
+      "vocab": [
+        {
+          "sq": "shkoj",
+          "en": "to go (I go)",
+          "pron": "shkoy"
+        },
+        {
+          "sq": "ku",
+          "en": "where",
+          "pron": "koo"
+        },
+        {
+          "sq": "në",
+          "en": "in, at, to",
+          "pron": "nuh"
+        },
+        {
+          "sq": "plazh",
+          "en": "beach",
+          "gender": "m",
+          "pron": "plahzh",
+          "emoji": "🏖️"
+        },
+        {
+          "sq": "det",
+          "en": "sea",
+          "gender": "m",
+          "pron": "det",
+          "emoji": "🌊"
+        },
+        {
+          "sq": "qendër",
+          "en": "centre",
+          "gender": "f",
+          "pron": "CHEN-duhr",
+          "emoji": "📍"
+        },
+        {
+          "sq": "hotel",
+          "en": "hotel",
+          "gender": "m",
+          "pron": "ho-TEL",
+          "emoji": "🏨"
+        },
+        {
+          "sq": "qytet",
+          "en": "city, town",
+          "gender": "m",
+          "pron": "chew-TET",
+          "emoji": "🏙️"
+        },
+        {
+          "sq": "sot",
+          "en": "today",
+          "pron": "sot"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this question mean?",
+          "sq": "Ku shkon?",
+          "options": [
+            "Where are you from?",
+            "Where are you going?",
+            "How are you?"
+          ],
+          "answer": 1,
+          "explain": "ku means 'where' and shkon is the ti form of shkoj (to go), so the question asks where you are going."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "shkoj",
+              "en": "I go"
+            },
+            {
+              "sq": "plazh",
+              "en": "beach"
+            },
+            {
+              "sq": "det",
+              "en": "sea"
+            },
+            {
+              "sq": "qendër",
+              "en": "centre"
+            },
+            {
+              "sq": "qytet",
+              "en": "city"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which form of shkoj goes with ne (we)?",
+          "options": [
+            "shkoj",
+            "shkojnë",
+            "shkoni",
+            "shkojmë"
+          ],
+          "answer": 3,
+          "explain": "The ne (we) form of an -oj verb ends in -jmë: shkojmë. shkojnë is for ata/ato and shkoni is for ju."
+        },
+        {
+          "type": "fill",
+          "sentence": "Unë ___ në hotel.",
+          "en": "I am going to the hotel.",
+          "options": [
+            "shkon",
+            "shkoj",
+            "shkojnë"
+          ],
+          "answer": 1,
+          "explain": "With unë (I) the verb keeps its dictionary form shkoj. shkon is for ti or ai/ajo, shkojnë is for ata/ato."
+        },
+        {
+          "type": "truefalse",
+          "statement": "After në, a place word normally has no ending for 'the': në plazh, not në plazhi.",
+          "answer": true,
+          "explain": "në is followed by the bare form of the place word, even when English says 'the': në plazh = to the beach."
+        },
+        {
+          "type": "fill",
+          "sentence": "Arta shkon në ___.",
+          "en": "Arta is going to the centre.",
+          "options": [
+            "qendra",
+            "qendrës",
+            "qendër"
+          ],
+          "answer": 2,
+          "explain": "After në the place word stands in its bare form, so qendra loses its ending: në qendër."
+        },
+        {
+          "type": "listen",
+          "sq": "Ku shkon sot?",
+          "en": "Where are you going today?",
+          "explain": "ku = where, shkon = you go (ti form of shkoj), sot = today."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does në mean in this sentence?",
+          "sq": "Jam në hotel.",
+          "options": [
+            "at",
+            "from",
+            "with"
+          ],
+          "answer": 0,
+          "explain": "në means in, at or to. With jam (I am) it tells where you are: I am at the hotel."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ata shkojnë në det.",
+          "answer": "They are going to the sea",
+          "distractors": [
+            "from",
+            "beach",
+            "We"
+          ],
+          "explain": "shkojnë is the ata (they) form of shkoj, and në det is 'to the sea': the bare form det follows në."
+        },
+        {
+          "type": "fill",
+          "sentence": "Sot ju ___ në qytet.",
+          "en": "Today you (plural) are going to the city.",
+          "options": [
+            "shkojmë",
+            "shkon",
+            "shkoni"
+          ],
+          "answer": 2,
+          "explain": "The ju form of an -oj verb ends in -ni: shkoni. shkojmë belongs to ne and shkon to ti or ai/ajo."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Shkoj në plazh.",
+          "answers": [
+            "I am going to the beach",
+            "I'm going to the beach",
+            "I go to the beach"
+          ],
+          "explain": "shkoj is the unë form, so no pronoun is needed, and në plazh = to the beach (bare form after në)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We are going to the centre.",
+          "answer": "Ne shkojmë në qendër",
+          "distractors": [
+            "shkojnë",
+            "qendra",
+            "shkoni"
+          ],
+          "explain": "ne takes shkojmë, and after në the word stays bare: në qendër, not në qendra."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Where are you going? (informal, one person)",
+          "answers": [
+            "Ku shkon",
+            "Ku shkon ti",
+            "Ti ku shkon",
+            "Ku po shkon",
+            "Ku po shkon ti",
+            "Ti ku po shkon"
+          ],
+          "explain": "ku = where. For one person you know well, use the ti form of shkoj: shkon."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "I am at the hotel and I am going to the beach.",
+          "answer": "Unë jam në hotel dhe shkoj në plazh",
+          "distractors": [
+            "shkon",
+            "plazhi",
+            "hoteli"
+          ],
+          "explain": "në means both 'at' and 'to', and both times the place stays bare: në hotel, në plazh. With unë the verb is shkoj."
+        }
+      ]
+    },
+    {
+      "id": "u08l2",
+      "title": "By bus, with a friend",
+      "goal": "You can say how you travel, who with, and which bus or ticket you take to a town.",
+      "rule": {
+        "title": "udhëtoj, marr and the words me and për",
+        "intro": "Now you say **how** you travel. You get two new verbs, *udhëtoj* (to travel) and *marr* (to take), and two new little words: **me** (with, by) and **për** (for, to a destination).",
+        "sections": [
+          {
+            "heading": "Two verbs: udhëtoj and marr",
+            "body": "**udhëtoj** is regular, exactly like *shkoj*. **marr** is a little different: its **a** changes to **e** for *ti*, *ai/ajo* and *ju*.",
+            "table": {
+              "headers": [
+                "Who",
+                "udhëtoj (travel)",
+                "marr (take)"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "udhëtoj",
+                  "marr"
+                ],
+                [
+                  "ti",
+                  "udhëton",
+                  "merr"
+                ],
+                [
+                  "ai / ajo",
+                  "udhëton",
+                  "merr"
+                ],
+                [
+                  "ne",
+                  "udhëtojmë",
+                  "marrim"
+                ],
+                [
+                  "ju",
+                  "udhëtoni",
+                  "merrni"
+                ],
+                [
+                  "ata / ato",
+                  "udhëtojnë",
+                  "marrin"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "me = by, with",
+            "body": "For a vehicle, use **me** + the bare word (no ending): *me autobus*, *me tren*, *me makinë*, *me aeroplan*.\n\nFor a specific person, **me** needs the *object form* you met in Korçë (the 'the' form with *-n*): *miku* → **me mikun**. Word for word that is 'with the friend'; Albanian often leaves out 'my' when it is obvious whose friend it is.",
+            "examples": [
+              {
+                "sq": "Udhëtoj me tren.",
+                "en": "I travel by train."
+              },
+              {
+                "sq": "Shkojmë në plazh me makinë.",
+                "en": "We are going to the beach by car."
+              },
+              {
+                "sq": "Shkoj në stacion me mikun.",
+                "en": "I am going to the station with my friend."
+              }
+            ]
+          },
+          {
+            "heading": "marr + the thing you take",
+            "body": "The thing you take is the object of the sentence, so it gets the object form, just like food after *dua*: *autobusi* → **autobusin**, *treni* → **trenin**. With *një* nothing changes: *një biletë*.",
+            "examples": [
+              {
+                "sq": "Marr autobusin.",
+                "en": "I take the bus."
+              },
+              {
+                "sq": "Ajo merr një biletë.",
+                "en": "She gets a ticket."
+              }
+            ]
+          },
+          {
+            "heading": "për = for, to (a destination)",
+            "body": "A bus, a train or a ticket **to** a town uses **për**. In this course the town name takes the object form: *-a* becomes **-ën**, *-i* becomes **-in**.\n\nIn everyday speech you will also hear the bare name (*për Sarandë*) or *për në Sarandë*. All of these are understood.",
+            "table": {
+              "headers": [
+                "Town",
+                "After për",
+                "English"
+              ],
+              "rows": [
+                [
+                  "Saranda",
+                  "për Sarandën",
+                  "to Sarandë"
+                ],
+                [
+                  "Tirana",
+                  "për Tiranën",
+                  "to Tirana"
+                ],
+                [
+                  "Vlora",
+                  "për Vlorën",
+                  "to Vlorë"
+                ],
+                [
+                  "Berati",
+                  "për Beratin",
+                  "to Berat"
+                ],
+                [
+                  "Durrësi",
+                  "për Durrësin",
+                  "to Durrës"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Autobusi për Sarandën është në stacion.",
+                "en": "The bus to Sarandë is at the station."
+              },
+              {
+                "sq": "Një biletë për Tiranën.",
+                "en": "A ticket to Tirana."
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: saying *ti marr*. Remember the vowel swap: unë **marr**, but ti **merr**, ai **merr**, ju **merrni**."
+      },
+      "vocab": [
+        {
+          "sq": "udhëtoj",
+          "en": "to travel (I travel)",
+          "pron": "oo-thuh-TOY",
+          "note": "dh sounds like th in 'this'"
+        },
+        {
+          "sq": "marr",
+          "en": "to take (I take)",
+          "pron": "mahrr"
+        },
+        {
+          "sq": "me",
+          "en": "with, by",
+          "pron": "meh"
+        },
+        {
+          "sq": "për",
+          "en": "for, to (a destination)",
+          "pron": "puhr"
+        },
+        {
+          "sq": "autobus",
+          "en": "bus",
+          "gender": "m",
+          "pron": "ah-oo-toh-BOOS",
+          "emoji": "🚌"
+        },
+        {
+          "sq": "tren",
+          "en": "train",
+          "gender": "m",
+          "pron": "tren",
+          "emoji": "🚆"
+        },
+        {
+          "sq": "makinë",
+          "en": "car",
+          "gender": "f",
+          "pron": "mah-KEE-nuh",
+          "emoji": "🚗"
+        },
+        {
+          "sq": "aeroplan",
+          "en": "plane",
+          "gender": "m",
+          "pron": "ah-eh-roh-PLAHN",
+          "emoji": "✈️"
+        },
+        {
+          "sq": "biletë",
+          "en": "ticket",
+          "gender": "f",
+          "pron": "bee-LEH-tuh",
+          "emoji": "🎫"
+        },
+        {
+          "sq": "stacion",
+          "en": "station",
+          "gender": "m",
+          "pron": "stah-tsee-OHN",
+          "emoji": "🚏"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "autobus",
+              "en": "bus"
+            },
+            {
+              "sq": "tren",
+              "en": "train"
+            },
+            {
+              "sq": "makinë",
+              "en": "car"
+            },
+            {
+              "sq": "aeroplan",
+              "en": "plane"
+            },
+            {
+              "sq": "biletë",
+              "en": "ticket"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “by bus”?",
+          "options": [
+            "me autobus",
+            "për autobus",
+            "në autobus"
+          ],
+          "answer": 0,
+          "explain": "The way you travel is expressed with me + the bare word for the vehicle: me autobus. në autobus would mean inside the bus."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which form of marr fits? “Ti ___ trenin.” (You take the train.)",
+          "options": [
+            "marr",
+            "marrim",
+            "merr"
+          ],
+          "answer": 2,
+          "explain": "marr changes a to e for ti, ai/ajo and ju, so it is ti merr. marr is for unë and marrim for ne."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ me tren.",
+          "en": "We travel by train.",
+          "options": [
+            "udhëtojnë",
+            "udhëtojmë",
+            "udhëton"
+          ],
+          "answer": 1,
+          "explain": "udhëtoj is a regular -oj verb like shkoj, so the ne form ends in -jmë: udhëtojmë."
+        },
+        {
+          "type": "truefalse",
+          "statement": "With marr, the a changes to e for ti, ai/ajo and ju: merr, merr, merrni.",
+          "answer": true,
+          "explain": "Only those three forms swap the vowel. unë marr, ne marrim and ata marrin keep the a."
+        },
+        {
+          "type": "fill",
+          "sentence": "Shkoj në stacion me ___.",
+          "en": "I am going to the station with my friend.",
+          "options": [
+            "miku",
+            "mikun",
+            "mik"
+          ],
+          "answer": 1,
+          "explain": "A specific person after me takes the object form (the 'the' form with -n): miku becomes mikun."
+        },
+        {
+          "type": "listen",
+          "sq": "Udhëtoj me makinë.",
+          "en": "I travel by car.",
+          "explain": "udhëtoj is the unë form, and a vehicle after me has no ending: me makinë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Autobusi për ___ është në stacion.",
+          "en": "The bus to Sarandë is at the station.",
+          "options": [
+            "Sarandën",
+            "Saranda",
+            "Sarandës"
+          ],
+          "answer": 0,
+          "explain": "After për the town name takes the object form: Saranda becomes Sarandën."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "Një biletë për Tiranën.",
+          "options": [
+            "A ticket from Tirana.",
+            "A ticket to Tirana.",
+            "A ticket in Tirana."
+          ],
+          "answer": 1,
+          "explain": "për with a town names the destination, so a biletë për Tiranën is a ticket to Tirana."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ata marrin autobusin për Vlorën.",
+          "answer": "They take the bus to Vlorë",
+          "distractors": [
+            "train",
+            "from",
+            "takes"
+          ],
+          "explain": "marrin is the ata (they) form of marr. autobusin is the object form of autobusi, and për Vlorën gives the destination."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Udhëtoj me tren.",
+          "answers": [
+            "I travel by train",
+            "I am travelling by train",
+            "I'm travelling by train",
+            "I am traveling by train",
+            "I'm traveling by train"
+          ],
+          "explain": "udhëtoj is the unë form of 'to travel', and me + a vehicle means 'by': me tren = by train."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We are travelling by plane.",
+          "answer": "Ne udhëtojmë me aeroplan",
+          "distractors": [
+            "udhëtojnë",
+            "marr",
+            "aeroplani"
+          ],
+          "explain": "ne takes udhëtojmë, and the vehicle after me stays bare: me aeroplan, not me aeroplani."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I take the train.",
+          "answers": [
+            "Marr trenin",
+            "Unë marr trenin",
+            "Po marr trenin",
+            "Unë po marr trenin"
+          ],
+          "explain": "The unë form is marr (no vowel change). The train is what you take, so it gets the object form: treni becomes trenin."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Agim gets a ticket to Sarandë.",
+          "answer": "Agimi merr një biletë për Sarandën",
+          "distractors": [
+            "marr",
+            "Saranda",
+            "me"
+          ],
+          "explain": "For ai (Agimi) marr changes its vowel: merr. The destination follows për in the object form: për Sarandën."
+        }
+      ]
+    },
+    {
+      "id": "u08l3",
+      "title": "Coming from…",
+      "goal": "You can say where you are coming from and whose place you are going to, using vij, nga and te.",
+      "rule": {
+        "title": "vij + nga and te: the noun keeps its 'the' ending",
+        "intro": "**vij** (to come) is the partner of *shkoj*. With it come two little words, **nga** (from) and **te** (to or at a person or a spot). They behave the opposite way to *në*: after them the noun **keeps** its 'the' ending.",
+        "sections": [
+          {
+            "heading": "The verb vij (to come)",
+            "body": "**vij** is irregular. Look at the *ti* and *ai/ajo* forms: the **i** turns into **je**.",
+            "table": {
+              "headers": [
+                "Who",
+                "Form",
+                "English"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "vij",
+                  "I come"
+                ],
+                [
+                  "ti",
+                  "vjen",
+                  "you come"
+                ],
+                [
+                  "ai / ajo",
+                  "vjen",
+                  "he / she comes"
+                ],
+                [
+                  "ne",
+                  "vijmë",
+                  "we come"
+                ],
+                [
+                  "ju",
+                  "vini",
+                  "you come (plural or polite)"
+                ],
+                [
+                  "ata / ato",
+                  "vijnë",
+                  "they come"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Nga vjen?",
+                "en": "Where are you coming from?"
+              },
+              {
+                "sq": "Vij nga aeroporti.",
+                "en": "I am coming from the airport."
+              }
+            ]
+          },
+          {
+            "heading": "nga = from: use the 'the' form",
+            "body": "After **nga** the noun stands in its ordinary 'the' form, the one you learned in Shkodër (*qyteti*, *stacioni*, *Tirana*). You already know this pattern from *Jam nga Belgjika*. (With *një* there is of course no 'the' ending: *nga një qytet* = from a city.)\n\nCountry names are normally used in their 'the' form (*Shqipëria*, *Kosova*, *Belgjika*), but after **në** they lose the ending like every other place.",
+            "table": {
+              "headers": [
+                "nga + 'the' form",
+                "në + bare form"
+              ],
+              "rows": [
+                [
+                  "nga qyteti (from the city)",
+                  "në qytet (in / to the city)"
+                ],
+                [
+                  "nga aeroporti (from the airport)",
+                  "në aeroport (at / to the airport)"
+                ],
+                [
+                  "nga Tirana (from Tirana)",
+                  "në Tiranë (in / to Tirana)"
+                ],
+                [
+                  "nga Shqipëria (from Albania)",
+                  "në Shqipëri (in / to Albania)"
+                ],
+                [
+                  "nga Kosova (from Kosovo)",
+                  "në Kosovë (in / to Kosovo)"
+                ],
+                [
+                  "nga Belgjika (from Belgium)",
+                  "në Belgjikë (in / to Belgium)"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "te / tek = to or at a person or a spot",
+            "body": "For going to a **person**, or being at their place, Albanian uses **te**, not *në*. It also takes the 'the' form: *te mjeku* (to / at the doctor's), *te miku* (to / at my friend's), *te shtëpia* (to / at the house).\n\n**tek** is the same word. Many speakers prefer it before a vowel: *tek Arta*. Both are correct.",
+            "examples": [
+              {
+                "sq": "Shkoj te mjeku.",
+                "en": "I am going to the doctor."
+              },
+              {
+                "sq": "Jam te miku.",
+                "en": "I am at my friend's place."
+              },
+              {
+                "sq": "Ata vijnë tek Arta.",
+                "en": "They are coming to Arta's."
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: treating nga like në and saying *nga Tiranë* or *nga Shqipëri*. Think: **në** strips the ending, **nga** and **te** keep it. në Shqipëri, but nga Shqipëria."
+      },
+      "vocab": [
+        {
+          "sq": "vij",
+          "en": "to come (I come)",
+          "pron": "veey"
+        },
+        {
+          "sq": "nga",
+          "en": "from",
+          "pron": "ngah"
+        },
+        {
+          "sq": "te",
+          "en": "to, at (a person or a spot)",
+          "pron": "teh"
+        },
+        {
+          "sq": "tek",
+          "en": "to, at (same as te)",
+          "pron": "tek"
+        },
+        {
+          "sq": "Shqipëria",
+          "en": "Albania",
+          "gender": "f",
+          "pron": "shchee-puh-REE-ah",
+          "emoji": "🇦🇱"
+        },
+        {
+          "sq": "Kosova",
+          "en": "Kosovo",
+          "gender": "f",
+          "pron": "koh-SOH-vah",
+          "emoji": "🇽🇰"
+        },
+        {
+          "sq": "aeroport",
+          "en": "airport",
+          "gender": "m",
+          "pron": "ah-eh-roh-PORT",
+          "emoji": "🛫"
+        },
+        {
+          "sq": "mjek",
+          "en": "doctor",
+          "gender": "m",
+          "pron": "myek",
+          "emoji": "🩺"
+        },
+        {
+          "sq": "mik",
+          "en": "friend (male)",
+          "gender": "m",
+          "pron": "meek",
+          "emoji": "🤝"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this question mean?",
+          "sq": "Nga vjen?",
+          "options": [
+            "Where are you going?",
+            "Where are you?",
+            "Where are you coming from?"
+          ],
+          "answer": 2,
+          "explain": "nga means 'from' and vjen is the ti form of vij (to come), so the question asks where you are coming from."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "vij",
+              "en": "I come"
+            },
+            {
+              "sq": "nga",
+              "en": "from"
+            },
+            {
+              "sq": "te",
+              "en": "to, at (a person)"
+            },
+            {
+              "sq": "mjek",
+              "en": "doctor"
+            },
+            {
+              "sq": "aeroport",
+              "en": "airport"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is right for “from Albania”?",
+          "options": [
+            "nga Shqipëri",
+            "nga Shqipëria",
+            "nga Shqipërinë"
+          ],
+          "answer": 1,
+          "explain": "After nga the noun stands in its ordinary 'the' form, so the country keeps its ending: nga Shqipëria."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ajo ___ nga Kosova.",
+          "en": "She comes from Kosovo.",
+          "options": [
+            "vij",
+            "vijnë",
+            "vjen"
+          ],
+          "answer": 2,
+          "explain": "vij is irregular: for ai/ajo (and ti) the i turns into je, giving vjen."
+        },
+        {
+          "type": "truefalse",
+          "statement": "After nga, a town name loses its ending: nga Tiranë.",
+          "answer": false,
+          "explain": "It is the other way round: nga keeps the 'the' form (nga Tirana). It is në that strips the ending (në Tiranë)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Jam në ___.",
+          "en": "I am in Albania.",
+          "options": [
+            "Shqipëria",
+            "Shqipëri",
+            "Shqipërisë"
+          ],
+          "answer": 1,
+          "explain": "Country names lose their 'the' ending after në, like all places: Shqipëria becomes në Shqipëri."
+        },
+        {
+          "type": "listen",
+          "sq": "Ata vijnë tek Arta.",
+          "en": "They are coming to Arta's.",
+          "explain": "vijnë is the ata (they) form of vij. Going to a person uses te, and before a vowel many speakers say tek: tek Arta."
+        },
+        {
+          "type": "fill",
+          "sentence": "Sot shkoj te ___.",
+          "en": "Today I am going to my friend's.",
+          "options": [
+            "mik",
+            "mikun",
+            "miku"
+          ],
+          "answer": 2,
+          "explain": "te (or tek) is followed by the ordinary 'the' form, so mik becomes miku. mikun is the object form, used after me."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "Jam te miku.",
+          "options": [
+            "I am at my friend's place.",
+            "I come from my friend.",
+            "I am travelling with my friend."
+          ],
+          "answer": 0,
+          "explain": "te + a person means 'at (or to) that person's place', so jam te miku = I am at my friend's."
+        },
+        {
+          "type": "truefalse",
+          "statement": "te and tek mean the same thing.",
+          "answer": true,
+          "explain": "tek is just another shape of te, often preferred before a vowel (tek Arta). Both take the 'the' form of the noun."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ata vijnë nga Kosova.",
+          "answer": "They are coming from Kosovo",
+          "distractors": [
+            "to",
+            "comes",
+            "We"
+          ],
+          "explain": "vijnë is the ata (they) form of vij, and nga means 'from'."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Vij nga Shqipëria.",
+          "answers": [
+            "I come from Albania",
+            "I am coming from Albania",
+            "I'm coming from Albania",
+            "I am from Albania",
+            "I'm from Albania"
+          ],
+          "explain": "vij is the unë form of 'to come'. nga = from, and the country keeps its 'the' form: Shqipëria."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I am coming from the airport.",
+          "answers": [
+            "Vij nga aeroporti",
+            "Unë vij nga aeroporti",
+            "Po vij nga aeroporti",
+            "Unë po vij nga aeroporti"
+          ],
+          "explain": "The unë form is vij. After nga the noun keeps its 'the' ending: aeroporti, not aeroport."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Drita is going to the doctor.",
+          "answer": "Drita shkon te mjeku",
+          "distractors": [
+            "mjekun",
+            "shkoj",
+            "vij"
+          ],
+          "explain": "Going to a person uses te, and te is followed by the ordinary 'the' form: mjeku. Drita = ajo, so the verb is shkon."
+        }
+      ]
+    },
+    {
+      "id": "u08l4",
+      "title": "Left, right, straight ahead",
+      "goal": "You can ask where a place is and understand and give simple directions.",
+      "rule": {
+        "title": "Ku është…? and the direction words",
+        "intro": "Time to find your way around Sarandë. You ask with **Ku është…?** (Where is…?) and you answer with a handful of direction words that never change their form. At the end you get the whole unit in one table.",
+        "sections": [
+          {
+            "heading": "Asking: Ku është…?",
+            "body": "The thing you are looking for is a specific one, so it takes its 'the' form: *stacioni*, *plazhi*, *ura*.",
+            "examples": [
+              {
+                "sq": "Ku është stacioni?",
+                "en": "Where is the station?"
+              },
+              {
+                "sq": "Ku është ura?",
+                "en": "Where is the bridge?"
+              }
+            ]
+          },
+          {
+            "heading": "Direction words",
+            "body": "These words stay the same whatever the noun is: no gender, no endings.\n\nTo send someone somewhere, use **Shko…** (Go…) to one person you know well, or **Shkoni…** to several people or politely.\n\n*far from* is **larg nga** + the 'the' form: *larg nga qyteti*.",
+            "table": {
+              "headers": [
+                "Albanian",
+                "English"
+              ],
+              "rows": [
+                [
+                  "majtas",
+                  "left, on the left"
+                ],
+                [
+                  "djathtas",
+                  "right, on the right"
+                ],
+                [
+                  "drejt",
+                  "straight, straight ahead"
+                ],
+                [
+                  "afër",
+                  "near, nearby"
+                ],
+                [
+                  "larg",
+                  "far, far away"
+                ],
+                [
+                  "këtu",
+                  "here"
+                ],
+                [
+                  "atje",
+                  "there"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Hoteli është majtas.",
+                "en": "The hotel is on the left."
+              },
+              {
+                "sq": "Plazhi është afër.",
+                "en": "The beach is near."
+              },
+              {
+                "sq": "Shko drejt, pastaj djathtas.",
+                "en": "Go straight, then right.",
+                "note": "pastaj = then"
+              },
+              {
+                "sq": "Aeroporti është larg nga qyteti.",
+                "en": "The airport is far from the city."
+              },
+              {
+                "sq": "Kjo rrugë shkon në qendër.",
+                "en": "This road goes to the centre."
+              }
+            ]
+          },
+          {
+            "heading": "The whole unit in one table",
+            "body": "Each little word decides the form of the noun that follows it.",
+            "table": {
+              "headers": [
+                "Word",
+                "Meaning",
+                "Noun form",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "në",
+                  "in, at, to",
+                  "bare form",
+                  "në plazh"
+                ],
+                [
+                  "me",
+                  "by (vehicle)",
+                  "bare form",
+                  "me autobus"
+                ],
+                [
+                  "me",
+                  "with (person)",
+                  "object form",
+                  "me mikun"
+                ],
+                [
+                  "nga",
+                  "from",
+                  "'the' form",
+                  "nga hoteli"
+                ],
+                [
+                  "te / tek",
+                  "to, at (a person)",
+                  "'the' form",
+                  "te mjeku"
+                ],
+                [
+                  "për",
+                  "to (destination)",
+                  "object form",
+                  "për Sarandën"
+                ]
+              ]
+            }
+          }
+        ],
+        "tip": "Trap: **drejt** and **djathtas** both start with d, but **drejt** means **straight** and **djathtas** means **right**. And for now use *afër* on its own (*Është afër*): 'near the…' needs a noun form you will learn later."
+      },
+      "vocab": [
+        {
+          "sq": "majtas",
+          "en": "left, on the left",
+          "pron": "MAHY-tahs",
+          "emoji": "⬅️"
+        },
+        {
+          "sq": "djathtas",
+          "en": "right, on the right",
+          "pron": "DYAHTH-tahs",
+          "emoji": "➡️"
+        },
+        {
+          "sq": "drejt",
+          "en": "straight, straight ahead",
+          "pron": "dreyt",
+          "emoji": "⬆️"
+        },
+        {
+          "sq": "afër",
+          "en": "near, nearby",
+          "pron": "AH-fuhr"
+        },
+        {
+          "sq": "larg",
+          "en": "far, far away",
+          "pron": "lahrg"
+        },
+        {
+          "sq": "këtu",
+          "en": "here",
+          "pron": "kuh-TOO"
+        },
+        {
+          "sq": "atje",
+          "en": "there",
+          "pron": "aht-YEH"
+        },
+        {
+          "sq": "rrugë",
+          "en": "road, street",
+          "gender": "f",
+          "pron": "RROO-guh",
+          "emoji": "🛣️"
+        },
+        {
+          "sq": "urë",
+          "en": "bridge",
+          "gender": "f",
+          "pron": "OO-ruh",
+          "emoji": "🌉"
+        },
+        {
+          "sq": "pastaj",
+          "en": "then, after that",
+          "pron": "pahs-TAHY"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "majtas",
+              "en": "left"
+            },
+            {
+              "sq": "djathtas",
+              "en": "right"
+            },
+            {
+              "sq": "drejt",
+              "en": "straight"
+            },
+            {
+              "sq": "afër",
+              "en": "near"
+            },
+            {
+              "sq": "larg",
+              "en": "far"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you ask “Where is the bridge?”",
+          "options": [
+            "Ku është urë?",
+            "Ku shkon ura?",
+            "Ku është ura?"
+          ],
+          "answer": 2,
+          "explain": "Ku është…? means 'Where is…?', and the thing you look for takes its 'the' form: urë becomes ura."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "këtu",
+              "en": "here"
+            },
+            {
+              "sq": "atje",
+              "en": "there"
+            },
+            {
+              "sq": "rrugë",
+              "en": "road"
+            },
+            {
+              "sq": "urë",
+              "en": "bridge"
+            },
+            {
+              "sq": "pastaj",
+              "en": "then"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct? (I am coming from the hotel by car.)",
+          "options": [
+            "Vij nga hotel me makina.",
+            "Vij nga hoteli me makinë.",
+            "Vij në hoteli me makinë."
+          ],
+          "answer": 1,
+          "explain": "nga keeps the 'the' form (nga hoteli), while a vehicle after me stays bare (me makinë)."
+        },
+        {
+          "type": "truefalse",
+          "statement": "drejt means “right”, the opposite of left.",
+          "answer": false,
+          "explain": "drejt means 'straight ahead'. The word for right is djathtas, and left is majtas."
+        },
+        {
+          "type": "fill",
+          "sentence": "___ drejt, pastaj djathtas.",
+          "en": "Go straight, then right. (said politely, or to several people)",
+          "options": [
+            "Shko",
+            "Shkoni",
+            "Shkojnë"
+          ],
+          "answer": 1,
+          "explain": "To send someone somewhere politely, or to send several people, use Shkoni. Shko is only for one person you know well, and shkojnë means 'they go'."
+        },
+        {
+          "type": "listen",
+          "sq": "Hoteli është atje, majtas.",
+          "en": "The hotel is there, on the left.",
+          "explain": "atje = there and majtas = on the left. Direction words never change their form."
+        },
+        {
+          "type": "fill",
+          "sentence": "Aeroporti është larg ___ qyteti.",
+          "en": "The airport is far from the city.",
+          "options": [
+            "nga",
+            "në",
+            "me"
+          ],
+          "answer": 0,
+          "explain": "'Far from' is larg nga, and nga is the word that is followed by the 'the' form qyteti."
+        },
+        {
+          "type": "fill",
+          "sentence": "Plazhi është ___, djathtas.",
+          "en": "The beach is here, on the right.",
+          "options": [
+            "larg",
+            "pastaj",
+            "këtu"
+          ],
+          "answer": 2,
+          "explain": "këtu means 'here'. larg means 'far' and pastaj means 'then', so they do not match the English sentence."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Kjo rrugë shkon në plazh.",
+          "answer": "This road goes to the beach",
+          "distractors": [
+            "bridge",
+            "from",
+            "far"
+          ],
+          "explain": "kjo rrugë = this road (rrugë is feminine, so kjo). shkon në plazh = goes to the beach, with the bare form after në."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Plazhi është afër.",
+          "answers": [
+            "The beach is near",
+            "The beach is nearby",
+            "The beach is close",
+            "The beach is close by"
+          ],
+          "explain": "afër means 'near'. plazhi has the 'the' ending because it is the subject of the sentence."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "The bridge is far from the hotel.",
+          "answer": "Ura është larg nga hoteli",
+          "distractors": [
+            "afër",
+            "hotel",
+            "në"
+          ],
+          "explain": "'Far from' is larg nga, and after nga the noun keeps its 'the' form: hoteli."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Where is the hotel?",
+          "answers": [
+            "Ku është hoteli",
+            "Hoteli ku është"
+          ],
+          "explain": "Ku është…? = Where is…? The hotel is a specific one, so it takes the 'the' form: hoteli."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Go straight, then left.",
+          "answer": "Shko drejt pastaj majtas",
+          "distractors": [
+            "djathtas",
+            "larg",
+            "këtu"
+          ],
+          "explain": "drejt = straight, pastaj = then, majtas = left. djathtas would send the person to the right."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "Lost in Sarandë",
+    "intro": "Luan has just stepped off the bus in Sarandë and asks Besa, a local, for directions.",
+    "lines": [
+      {
+        "speaker": "Luan",
+        "sq": "Mirëdita! Më fal, ku është hoteli “Butrinti”?",
+        "en": "Good afternoon! Excuse me, where is the hotel 'Butrinti'?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Mirëdita! Është afër. Nga vjen?",
+        "en": "Good afternoon! It is near. Where are you coming from?"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Vij nga Tirana me autobus.",
+        "en": "I am coming from Tirana by bus."
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Shko drejt, pastaj majtas. Hoteli është atje.",
+        "en": "Go straight, then left. The hotel is there."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Faleminderit! Dhe plazhi, është larg?",
+        "en": "Thank you! And the beach, is it far?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Jo, plazhi është këtu, djathtas. Deti është shumë i bukur!",
+        "en": "No, the beach is here, on the right. The sea is very beautiful!"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Sot shkoj në plazh. Pastaj marr autobusin për Ksamilin.",
+        "en": "Today I am going to the beach. Then I take the bus to Ksamil."
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Autobusi për Ksamilin është në qendër.",
+        "en": "The bus to Ksamil is in the centre."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Shumë mirë. Unë jam Luani. Faleminderit!",
+        "en": "Very good. I am Luan. Thank you!"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Mirupafshim, Luan! Udhëtim të mbarë!",
+        "en": "Goodbye, Luan! Have a good trip!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "Where is Luan coming from?",
+        "options": [
+          "From Ksamil",
+          "From Tirana",
+          "From Kosovo"
+        ],
+        "answer": 1,
+        "explain": "He says 'Vij nga Tirana': vij = I come, and nga + the 'the' form Tirana = from Tirana."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How did Luan travel?",
+        "options": [
+          "By bus",
+          "By train",
+          "By car"
+        ],
+        "answer": 0,
+        "explain": "He says 'me autobus': me + a vehicle tells how you travel, and autobus is a bus."
+      },
+      {
+        "type": "truefalse",
+        "statement": "The beach is far from where Luan and Besa are standing.",
+        "answer": false,
+        "explain": "Besa answers 'Jo, plazhi është këtu, djathtas': no, the beach is here, on the right."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you get to the hotel?",
+        "options": [
+          "Straight, then right",
+          "Left, then straight",
+          "Straight, then left"
+        ],
+        "answer": 2,
+        "explain": "Besa says 'Shko drejt, pastaj majtas': drejt = straight, pastaj = then, majtas = left."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "fill",
+        "sentence": "Ata ___ në Sarandë.",
+        "en": "They are going to Sarandë.",
+        "options": [
+          "shkojmë",
+          "shkojnë",
+          "shkoni"
+        ],
+        "answer": 1,
+        "explain": "The ata (they) form of an -oj verb ends in -jnë: shkojnë. shkojmë is for ne and shkoni for ju."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which is right for “from Kosovo”?",
+        "options": [
+          "nga Kosova",
+          "nga Kosovë",
+          "në Kosova"
+        ],
+        "answer": 0,
+        "explain": "nga means 'from' and keeps the 'the' form of the noun: nga Kosova. The bare form Kosovë is only used after në."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ju ___ një biletë.",
+        "en": "You (plural) get a ticket.",
+        "options": [
+          "merrni",
+          "marrin",
+          "marrim"
+        ],
+        "answer": 0,
+        "explain": "marr changes a to e for ti, ai/ajo and ju, so with ju it is merrni. marrin is for ata/ato and marrim for ne."
+      },
+      {
+        "type": "truefalse",
+        "statement": "në is followed by the bare form (në qytet), but nga is followed by the 'the' form (nga qyteti).",
+        "answer": true,
+        "explain": "në strips the ending from the place word, while nga (like te) keeps the ordinary 'the' form."
+      },
+      {
+        "type": "fill",
+        "sentence": "Udhëtojmë me ___.",
+        "en": "We travel by car.",
+        "options": [
+          "makina",
+          "makinës",
+          "makinë"
+        ],
+        "answer": 2,
+        "explain": "To say how you travel, the vehicle after me stays in its bare form with no ending: me makinë."
+      },
+      {
+        "type": "listen",
+        "sq": "Ku është stacioni?",
+        "en": "Where is the station?",
+        "explain": "Ku është…? = Where is…? The place you ask about takes its 'the' form: stacioni."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does this mean?",
+        "sq": "Stacioni është djathtas.",
+        "options": [
+          "The station is on the left.",
+          "The station is straight ahead.",
+          "The station is on the right.",
+          "The station is far away."
+        ],
+        "answer": 2,
+        "explain": "djathtas means 'on the right'. Left is majtas, straight ahead is drejt and far is larg."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ju ___ nga Belgjika.",
+        "en": "You (plural) come from Belgium.",
+        "options": [
+          "vijnë",
+          "vini",
+          "vjen"
+        ],
+        "answer": 1,
+        "explain": "The ju form of vij is vini. vijnë is for ata/ato and vjen is for ti or ai/ajo."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Marrim trenin për Durrësin.",
+        "answer": "We take the train to Durrës",
+        "distractors": [
+          "bus",
+          "from",
+          "They"
+        ],
+        "explain": "marrim is the ne (we) form of marr. trenin is the object form of treni, and për Durrësin gives the destination."
+      },
+      {
+        "type": "fill",
+        "sentence": "Besa është te ___.",
+        "en": "Besa is at the doctor's.",
+        "options": [
+          "mjek",
+          "mjekun",
+          "mjeku"
+        ],
+        "answer": 2,
+        "explain": "te is followed by the ordinary 'the' form of the noun, so mjek becomes mjeku."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "Ata vijnë nga qyteti.",
+        "answers": [
+          "They are coming from the city",
+          "They come from the city",
+          "They are coming from the town",
+          "They come from the town",
+          "They're coming from the city",
+          "They're coming from the town"
+        ],
+        "explain": "vijnë is the ata (they) form of vij, and nga + the 'the' form qyteti means 'from the city'."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which sentence is correct? (I am going to Albania.)",
+        "options": [
+          "Shkoj në Shqipëria.",
+          "Shkoj në Shqipëri.",
+          "Shkoj nga Shqipëri."
+        ],
+        "answer": 1,
+        "explain": "After në a country name loses its 'the' ending like any other place: në Shqipëri."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "This road goes to the centre.",
+        "answer": "Kjo rrugë shkon në qendër",
+        "distractors": [
+          "rruga",
+          "qendra",
+          "nga"
+        ],
+        "explain": "After kjo the noun stays bare (kjo rrugë), and after në the place stays bare too: në qendër."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "They travel by plane.",
+        "answers": [
+          "Ata udhëtojnë me aeroplan",
+          "Udhëtojnë me aeroplan",
+          "Ato udhëtojnë me aeroplan",
+          "Ata udhëtojnë me avion",
+          "Udhëtojnë me avion",
+          "Ato udhëtojnë me avion"
+        ],
+        "explain": "udhëtojnë is the ata/ato (they) form of udhëtoj, and 'by' + a vehicle is me + the bare word: me aeroplan."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Ku shkon?” asks where someone is coming from.",
+        "answer": false,
+        "explain": "shkon comes from shkoj (to go), so Ku shkon? asks where someone is going. 'Where are you coming from?' is Nga vjen?"
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "Agim is coming from the station.",
+        "answer": "Agimi vjen nga stacioni",
+        "distractors": [
+          "stacion",
+          "vij",
+          "vijnë"
+        ],
+        "explain": "Agimi = ai, so the verb is vjen. After nga the noun keeps its 'the' form: stacioni."
+      }
+    ]
+  }
+}

@@ -1,0 +1,1850 @@
+{
+  "id": "u11",
+  "place": "Theth",
+  "title": "What happened",
+  "subtitle": "The simple past, plus isha and kisha",
+  "emoji": "🏔️",
+  "color": "#2e7d5b",
+  "cefr": "A2",
+  "culture": {
+    "title": "Theth and the Accursed Mountains",
+    "emoji": "🏔️",
+    "text": "Theth is a small village deep in the Albanian Alps, north of Shkodër. The peaks around it are called Bjeshkët e Nemuna, the “Accursed Mountains”. In the village stands the Lock-in Tower (Kulla e Ngujimit), a stone tower where men caught up in a blood feud used to shelter while the families tried to reach an agreement. Hikers come for the Grunas waterfall, the bright blue pool called Syri i Kaltër (the Blue Eye), and the famous day walk over the Valbona Pass, about 1,800 metres high, to the next valley. In winter, heavy snow can cut the village off from the rest of the country."
+  },
+  "lessons": [
+    {
+      "id": "u11l1",
+      "title": "Yesterday I worked",
+      "goal": "You can say what you and others did in the past with -oj verbs like punoj, shkoj and mësoj.",
+      "rule": {
+        "title": "The past of -oj verbs",
+        "intro": "Until now everything happened now: punoj means “I work”. To talk about something that is finished (yesterday, last year), Albanian changes the ending of the verb. For the big family of verbs that end in -oj, the past is completely regular. Learn one verb and you know them all.",
+        "sections": [
+          {
+            "heading": "Take off -oj, add the past ending",
+            "body": "Start from the dictionary form, for example **punoj** (I work). Remove **-oj** and you get **pun-**. Then add the past ending for each person.\n\nLook closely at the plural: for *ne*, *ju* and *ata/ato* the **o** turns into **ua**.",
+            "table": {
+              "headers": [
+                "Person",
+                "Ending",
+                "punoj (work)",
+                "English"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "-ova",
+                  "punova",
+                  "I worked"
+                ],
+                [
+                  "ti",
+                  "-ove",
+                  "punove",
+                  "you worked"
+                ],
+                [
+                  "ai / ajo",
+                  "-oi",
+                  "punoi",
+                  "he / she worked"
+                ],
+                [
+                  "ne",
+                  "-uam",
+                  "punuam",
+                  "we worked"
+                ],
+                [
+                  "ju",
+                  "-uat",
+                  "punuat",
+                  "you (plural or formal) worked"
+                ],
+                [
+                  "ata / ato",
+                  "-uan",
+                  "punuan",
+                  "they worked"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Dje punova shumë.",
+                "en": "Yesterday I worked a lot."
+              },
+              {
+                "sq": "Agimi punoi në Tiranë.",
+                "en": "Agim worked in Tirana."
+              },
+              {
+                "sq": "Ne punuam pardje.",
+                "en": "We worked the day before yesterday."
+              }
+            ]
+          },
+          {
+            "heading": "The same endings on every -oj verb",
+            "body": "All these verbs you already know work the same way. As always, you can leave out the pronoun (*unë*, *ti*…), because the ending already shows who did it.",
+            "table": {
+              "headers": [
+                "Now (I …)",
+                "Past (I …)",
+                "he / she …",
+                "we …"
+              ],
+              "rows": [
+                [
+                  "shkoj (go)",
+                  "shkova",
+                  "shkoi",
+                  "shkuam"
+                ],
+                [
+                  "mësoj (learn)",
+                  "mësova",
+                  "mësoi",
+                  "mësuam"
+                ],
+                [
+                  "jetoj (live)",
+                  "jetova",
+                  "jetoi",
+                  "jetuam"
+                ],
+                [
+                  "udhëtoj (travel)",
+                  "udhëtova",
+                  "udhëtoi",
+                  "udhëtuam"
+                ],
+                [
+                  "shikoj (watch)",
+                  "shikova",
+                  "shikoi",
+                  "shikuam"
+                ],
+                [
+                  "lexoj (read)",
+                  "lexova",
+                  "lexoi",
+                  "lexuam"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Shkova në Shkodër.",
+                "en": "I went to Shkodër."
+              },
+              {
+                "sq": "Ti mësove shqip në Tiranë.",
+                "en": "You learned Albanian in Tirana."
+              },
+              {
+                "sq": "Besa lexoi një libër.",
+                "en": "Besa read a book."
+              },
+              {
+                "sq": "Ata udhëtuan me autobus.",
+                "en": "They travelled by bus."
+              }
+            ]
+          },
+          {
+            "heading": "Words that point to the past",
+            "body": "**dje** means yesterday and **pardje** means the day before yesterday. They can stand at the beginning or at the end of the sentence.",
+            "examples": [
+              {
+                "sq": "Dje shikova një film.",
+                "en": "Yesterday I watched a film."
+              },
+              {
+                "sq": "Shkuam në Durrës pardje.",
+                "en": "We went to Durrës the day before yesterday."
+              }
+            ]
+          }
+        ],
+        "tip": "Two typical mistakes: (1) forgetting that o becomes ua in the plural. It is punuam, punuat, punuan, never “punoam”. (2) Mixing up punova (I worked) and punoi (he or she worked). The -va ending is only for “I”."
+      },
+      "vocab": [
+        {
+          "sq": "dje",
+          "en": "yesterday",
+          "pron": "dyeh",
+          "emoji": "⬅️"
+        },
+        {
+          "sq": "pardje",
+          "en": "the day before yesterday",
+          "pron": "par-DYEH",
+          "emoji": "⏪"
+        },
+        {
+          "sq": "punova",
+          "en": "I worked",
+          "pron": "poo-NO-vah",
+          "emoji": "💼",
+          "note": "past of punoj"
+        },
+        {
+          "sq": "shkova",
+          "en": "I went",
+          "pron": "SHKO-vah",
+          "emoji": "🚶",
+          "note": "past of shkoj"
+        },
+        {
+          "sq": "mësova",
+          "en": "I learned",
+          "pron": "muh-SO-vah",
+          "emoji": "🎓",
+          "note": "past of mësoj"
+        },
+        {
+          "sq": "jetova",
+          "en": "I lived",
+          "pron": "yeh-TO-vah",
+          "emoji": "🏠",
+          "note": "past of jetoj"
+        },
+        {
+          "sq": "udhëtova",
+          "en": "I travelled",
+          "pron": "oo-thuh-TO-vah",
+          "emoji": "🧳",
+          "note": "past of udhëtoj; dh sounds like th in “this”"
+        },
+        {
+          "sq": "shikova",
+          "en": "I watched, I looked",
+          "pron": "shee-KO-vah",
+          "emoji": "👀",
+          "note": "past of shikoj"
+        },
+        {
+          "sq": "lexova",
+          "en": "I read (past)",
+          "pron": "leh-DZO-vah",
+          "emoji": "📖",
+          "note": "past of lexoj"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does “dje” mean?",
+          "sq": "dje",
+          "options": [
+            "today",
+            "yesterday",
+            "every day"
+          ],
+          "answer": 1,
+          "explain": "Dje means yesterday. It points to finished time, so the verb beside it takes a past ending, as in “Dje punova”."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "punova",
+              "en": "I worked"
+            },
+            {
+              "sq": "shkova",
+              "en": "I went"
+            },
+            {
+              "sq": "mësova",
+              "en": "I learned"
+            },
+            {
+              "sq": "lexova",
+              "en": "I read (past)"
+            },
+            {
+              "sq": "shikova",
+              "en": "I watched"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "“Punoj” means “I work”. Which form means “I worked”?",
+          "options": [
+            "punon",
+            "punojmë",
+            "punova"
+          ],
+          "answer": 2,
+          "explain": "For “I” in the past, take off -oj and add -ova: punoj → punova. Punon and punojmë are present forms (you work / we work)."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "dje",
+              "en": "yesterday"
+            },
+            {
+              "sq": "pardje",
+              "en": "the day before yesterday"
+            },
+            {
+              "sq": "jetova",
+              "en": "I lived"
+            },
+            {
+              "sq": "udhëtova",
+              "en": "I travelled"
+            },
+            {
+              "sq": "punuam",
+              "en": "we worked"
+            }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "Dje unë ___ shumë.",
+          "en": "Yesterday I worked a lot.",
+          "options": [
+            "punoi",
+            "punova",
+            "punove"
+          ],
+          "answer": 1,
+          "explain": "The subject is unë (I), and the past ending for unë is -ova: punova. Punove is for ti and punoi for ai/ajo."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ti ___ në Shkodër pardje.",
+          "en": "You went to Shkodër the day before yesterday.",
+          "options": [
+            "shkove",
+            "shkova",
+            "shkuan"
+          ],
+          "answer": 0,
+          "explain": "With ti the past ending is -ove: shkoj → shkove. Shkova is “I went” and shkuan is “they went”."
+        },
+        {
+          "type": "truefalse",
+          "statement": "In the past of -oj verbs, the forms for ne, ju and ata change o to ua: punuam, punuat, punuan.",
+          "answer": true,
+          "explain": "Yes. The singular keeps o (punova, punove, punoi), but all three plural forms have ua: punuam, punuat, punuan."
+        },
+        {
+          "type": "fill",
+          "sentence": "Agimi ___ një libër dje.",
+          "en": "Agim read a book yesterday.",
+          "options": [
+            "lexova",
+            "lexuan",
+            "lexoi"
+          ],
+          "answer": 2,
+          "explain": "Agimi is one person (he), so the ending is -oi: lexoj → lexoi. Lexova is only for “I”, and lexuan is for “they”."
+        },
+        {
+          "type": "listen",
+          "sq": "Dje shikova një film.",
+          "en": "Yesterday I watched a film.",
+          "explain": "Shikova is the “I” past form of shikoj (to watch): take off -oj, add -ova. Dje tells you it happened yesterday."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ju ___ shqip në Tiranë.",
+          "en": "You (plural) learned Albanian in Tirana.",
+          "options": [
+            "mësuat",
+            "mësuan",
+            "mësove"
+          ],
+          "answer": 0,
+          "explain": "With ju the past ending is -uat: mësoj → mësuat. Mësuan belongs to ata (they), and mësove to ti (one person, informal)."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ata jetuan në Tiranë.",
+          "answer": "They lived in Tirana",
+          "distractors": [
+            "live",
+            "we",
+            "worked"
+          ],
+          "explain": "Jetuan is the “they” past form of jetoj (to live): jetova → jetuan, with -uan for ata. So it is “they lived”, not “they live”."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Dje mësova shqip.",
+          "answers": [
+            "Yesterday I learned Albanian",
+            "I learned Albanian yesterday",
+            "Yesterday I learnt Albanian",
+            "I learnt Albanian yesterday",
+            "Yesterday I studied Albanian",
+            "I studied Albanian yesterday"
+          ],
+          "explain": "Mësova ends in -ova, the past ending for “I”, so it means “I learned”. Dje is yesterday."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I went to Tirana.",
+          "answers": [
+            "Shkova në Tiranë",
+            "Unë shkova në Tiranë"
+          ],
+          "explain": "Shkoj → shkova: for “I” in the past, -oj becomes -ova. The pronoun unë is optional because the ending already says “I”."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We travelled by bus.",
+          "answer": "Ne udhëtuam me autobus",
+          "distractors": [
+            "udhëtuan",
+            "udhëtova",
+            "shkoi"
+          ],
+          "explain": "“We” needs the ending -uam: udhëtoj → udhëtuam. Udhëtova is “I travelled” and udhëtuan is “they travelled”."
+        }
+      ]
+    },
+    {
+      "id": "u11l2",
+      "title": "It was cold",
+      "goal": "You can say “was” and “had” with isha and kisha, and describe yesterday's weather.",
+      "rule": {
+        "title": "isha (I was) and kisha (I had)",
+        "intro": "The two most important verbs, jam (I am) and kam (I have), do not follow the -ova pattern. For “was” and “had”, everyday Albanian uses two special sets of forms: isha and kisha. (Other past forms of these two verbs exist, but they are much rarer, so you can wait with them.) The good news: the two sets rhyme, so you really learn only one.",
+        "sections": [
+          {
+            "heading": "The forms",
+            "body": "**isha** is the past of *jam*. Put a **k** in front and you get **kisha**, the past of *kam*. The endings are the same in both columns.",
+            "table": {
+              "headers": [
+                "Person",
+                "was / were",
+                "had"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "isha",
+                  "kisha"
+                ],
+                [
+                  "ti",
+                  "ishe",
+                  "kishe"
+                ],
+                [
+                  "ai / ajo",
+                  "ishte",
+                  "kishte"
+                ],
+                [
+                  "ne",
+                  "ishim",
+                  "kishim"
+                ],
+                [
+                  "ju",
+                  "ishit",
+                  "kishit"
+                ],
+                [
+                  "ata / ato",
+                  "ishin",
+                  "kishin"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Isha në Theth.",
+                "en": "I was in Theth."
+              },
+              {
+                "sq": "A ishe në Tiranë?",
+                "en": "Were you in Tirana?"
+              },
+              {
+                "sq": "Kisha një qen.",
+                "en": "I had a dog."
+              },
+              {
+                "sq": "Ata kishin një shtëpi në Theth.",
+                "en": "They had a house in Theth."
+              }
+            ]
+          },
+          {
+            "heading": "Talking about the weather",
+            "body": "For cold and warm, use **ishte** (it was) with *ftohtë* (cold) or *ngrohtë* (warm). There is no word for “it”.\n\nFor sun, rain and snow, the simplest way is **kishte**: literally “it had sun”. This is also how you say “there was”.\n\n*Mot* means weather; “the weather” is **moti**.",
+            "table": {
+              "headers": [
+                "Albanian",
+                "Word for word",
+                "English"
+              ],
+              "rows": [
+                [
+                  "Ishte ftohtë.",
+                  "was cold",
+                  "It was cold."
+                ],
+                [
+                  "Ishte ngrohtë.",
+                  "was warm",
+                  "It was warm."
+                ],
+                [
+                  "Kishte diell.",
+                  "had sun",
+                  "It was sunny."
+                ],
+                [
+                  "Kishte shi.",
+                  "had rain",
+                  "It was rainy. / There was rain."
+                ],
+                [
+                  "Kishte borë.",
+                  "had snow",
+                  "There was snow."
+                ],
+                [
+                  "Moti ishte i mirë.",
+                  "the weather was good",
+                  "The weather was good."
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Last week, last year",
+            "body": "Two more time expressions for the past: **javën e kaluar** (last week) and **vitin e kaluar** (last year). *E kaluar* means “past, gone by”. Learn each one as a single block.",
+            "examples": [
+              {
+                "sq": "Javën e kaluar ishim në Shkodër.",
+                "en": "Last week we were in Shkodër."
+              },
+              {
+                "sq": "Vitin e kaluar kishte shumë borë.",
+                "en": "Last year there was a lot of snow."
+              }
+            ]
+          }
+        ],
+        "tip": "Watch the he/she form: it is ishte and kishte, with -te. Learners often say “isha” for everybody. Isha and kisha are only “I”. And do not translate “it”: “It was cold” is just “Ishte ftohtë”."
+      },
+      "vocab": [
+        {
+          "sq": "isha",
+          "en": "I was",
+          "pron": "EE-shah",
+          "note": "past of jam"
+        },
+        {
+          "sq": "kisha",
+          "en": "I had",
+          "pron": "KEE-shah",
+          "note": "past of kam"
+        },
+        {
+          "sq": "mot",
+          "en": "weather",
+          "gender": "m",
+          "pron": "moht",
+          "emoji": "🌤️",
+          "note": "moti = the weather"
+        },
+        {
+          "sq": "shi",
+          "en": "rain",
+          "gender": "m",
+          "pron": "shee",
+          "emoji": "🌧️"
+        },
+        {
+          "sq": "diell",
+          "en": "sun",
+          "gender": "m",
+          "pron": "DEE-ell",
+          "emoji": "☀️"
+        },
+        {
+          "sq": "borë",
+          "en": "snow",
+          "gender": "f",
+          "pron": "BO-ruh",
+          "emoji": "❄️"
+        },
+        {
+          "sq": "ftohtë",
+          "en": "cold",
+          "pron": "FTOH-tuh",
+          "emoji": "🥶",
+          "note": "Ishte ftohtë = it was cold. Describing a noun it needs the linking word: Uji ishte i ftohtë (the water was cold)"
+        },
+        {
+          "sq": "ngrohtë",
+          "en": "warm",
+          "pron": "NGROH-tuh",
+          "emoji": "🌡️",
+          "note": "Ishte ngrohtë = it was warm"
+        },
+        {
+          "sq": "javën e kaluar",
+          "en": "last week",
+          "pron": "YAH-vuhn eh kah-LOO-ar",
+          "emoji": "📅"
+        },
+        {
+          "sq": "vitin e kaluar",
+          "en": "last year",
+          "pron": "VEE-teen eh kah-LOO-ar",
+          "emoji": "🗓️"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Isha në Theth.",
+          "options": [
+            "I am in Theth.",
+            "I was in Theth.",
+            "I work in Theth."
+          ],
+          "answer": 1,
+          "explain": "Isha is the past of jam: jam = I am, isha = I was."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "mot",
+              "en": "weather"
+            },
+            {
+              "sq": "shi",
+              "en": "rain"
+            },
+            {
+              "sq": "diell",
+              "en": "sun"
+            },
+            {
+              "sq": "borë",
+              "en": "snow"
+            },
+            {
+              "sq": "ftohtë",
+              "en": "cold"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "isha",
+              "en": "I was"
+            },
+            {
+              "sq": "kisha",
+              "en": "I had"
+            },
+            {
+              "sq": "ngrohtë",
+              "en": "warm"
+            },
+            {
+              "sq": "javën e kaluar",
+              "en": "last week"
+            },
+            {
+              "sq": "vitin e kaluar",
+              "en": "last year"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "“Kam” means “I have”. Which form means “I had”?",
+          "options": [
+            "kisha",
+            "isha",
+            "kemi"
+          ],
+          "answer": 0,
+          "explain": "The past of kam is kisha: it is isha (I was) with a k in front. Kemi is present: “we have”."
+        },
+        {
+          "type": "fill",
+          "sentence": "Dje moti ___ i mirë.",
+          "en": "Yesterday the weather was good.",
+          "options": [
+            "kishte",
+            "është",
+            "ishte"
+          ],
+          "answer": 2,
+          "explain": "“Was” for one thing (moti, the weather) is ishte, the ai/ajo form of isha. Është is present (“is”), and kishte means “had”."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ në Shkodër javën e kaluar.",
+          "en": "We were in Shkodër last week.",
+          "options": [
+            "ishin",
+            "ishim",
+            "ishit"
+          ],
+          "answer": 1,
+          "explain": "With ne (we) the form is ishim, ending in -m like most “we” forms. Ishin is for ata (they) and ishit for ju."
+        },
+        {
+          "type": "truefalse",
+          "statement": "To say “It was sunny”, Albanian says “Kishte diell”, literally “it had sun”.",
+          "answer": true,
+          "explain": "Sun, rain and snow use kishte (had / there was): Kishte diell, kishte shi, kishte borë. Ishte is used with ftohtë and ngrohtë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Vitin e kaluar ___ shumë borë në Theth.",
+          "en": "Last year there was a lot of snow in Theth.",
+          "options": [
+            "kishte",
+            "ishte",
+            "kisha"
+          ],
+          "answer": 0,
+          "explain": "“There was” snow, rain or sun is kishte, the he/she/it form of kisha. Kisha would mean “I had”."
+        },
+        {
+          "type": "listen",
+          "sq": "Dje ishte ftohtë.",
+          "en": "Yesterday it was cold.",
+          "explain": "Ishte is “it was”. Albanian has no separate word for “it”, so “it was cold” is simply ishte ftohtë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Sot është ngrohtë, por dje ishte ___.",
+          "en": "Today it is warm, but yesterday it was cold.",
+          "options": [
+            "mot",
+            "ngrohtë",
+            "ftohtë"
+          ],
+          "answer": 2,
+          "explain": "Por (but) signals a contrast with ngrohtë (warm), and the English says cold: ftohtë. Mot means weather, so it does not fit after ishte here."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "A ishe në Tiranë javën e kaluar?",
+          "answer": "Were you in Tirana last week",
+          "distractors": [
+            "was",
+            "had",
+            "year"
+          ],
+          "explain": "Ishe is the ti form of isha, so it is “were you”. Javën e kaluar is “last week” (vitin e kaluar would be “last year”)."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Dje kishte diell.",
+          "answers": [
+            "Yesterday it was sunny",
+            "It was sunny yesterday",
+            "Yesterday there was sun",
+            "There was sun yesterday",
+            "Yesterday was sunny",
+            "Yesterday the sun was shining",
+            "The sun was shining yesterday"
+          ],
+          "explain": "Kishte diell is literally “it had sun”: the Albanian way to say it was sunny."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I was in Theth.",
+          "answers": [
+            "Isha në Theth",
+            "Unë isha në Theth"
+          ],
+          "explain": "“I was” is isha, the past of jam. The pronoun unë is optional."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We had a lot of rain and it was cold.",
+          "answer": "Ne kishim shumë shi dhe ishte ftohtë",
+          "distractors": [
+            "ishim",
+            "kishin",
+            "ngrohtë"
+          ],
+          "explain": "“We had” is kishim (kisha with the “we” ending -im); ishim would be “we were” and kishin “they had”. “It was cold” is ishte ftohtë, with no word for “it”."
+        }
+      ]
+    },
+    {
+      "id": "u11l3",
+      "title": "I came, I saw, I did",
+      "goal": "You can use the irregular past of bëj, vij and shoh and say what you saw in the mountains.",
+      "rule": {
+        "title": "Three verbs that change completely",
+        "intro": "Just like English go → went, some very common Albanian verbs get a brand-new shape in the past. You cannot build these forms, you have to know them. Here are the first three: bëj (do, make), vij (come) and shoh (see).",
+        "sections": [
+          {
+            "heading": "The three sets",
+            "body": "Learn each column like a little song. Notice that the endings are not the -ova set of the -oj verbs, and that the past of *shoh* starts with **p**, not with sh.",
+            "table": {
+              "headers": [
+                "Person",
+                "bëj → did",
+                "vij → came",
+                "shoh → saw"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "bëra",
+                  "erdha",
+                  "pashë"
+                ],
+                [
+                  "ti",
+                  "bëre",
+                  "erdhe",
+                  "pe"
+                ],
+                [
+                  "ai / ajo",
+                  "bëri",
+                  "erdhi",
+                  "pa"
+                ],
+                [
+                  "ne",
+                  "bëmë",
+                  "erdhëm",
+                  "pamë"
+                ],
+                [
+                  "ju",
+                  "bëtë",
+                  "erdhët",
+                  "patë"
+                ],
+                [
+                  "ata / ato",
+                  "bënë",
+                  "erdhën",
+                  "panë"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Çfarë bëre dje?",
+                "en": "What did you do yesterday?"
+              },
+              {
+                "sq": "Erdha në Theth pardje.",
+                "en": "I came to Theth the day before yesterday."
+              },
+              {
+                "sq": "Pashë një liqen.",
+                "en": "I saw a lake."
+              },
+              {
+                "sq": "Ata erdhën nga Shkodra.",
+                "en": "They came from Shkodër."
+              }
+            ]
+          },
+          {
+            "heading": "What you see in the mountains",
+            "body": "Six new nouns, all masculine. After *në* (in, on, to) they usually stay in the short form: **në mal** (on / to the mountain), **në pyll** (in the forest), **në fshat** (in the village).\n\nWhen the thing you saw is “the …”, it takes the object ending you know from the café: **-in** (or **-un** after k, g or h, as in *shteg → shtegun*).",
+            "table": {
+              "headers": [
+                "Word",
+                "Meaning",
+                "the …",
+                "I saw the …"
+              ],
+              "rows": [
+                [
+                  "mal",
+                  "mountain",
+                  "mali",
+                  "Pashë malin."
+                ],
+                [
+                  "lumë",
+                  "river",
+                  "lumi",
+                  "Pashë lumin."
+                ],
+                [
+                  "liqen",
+                  "lake",
+                  "liqeni",
+                  "Pashë liqenin."
+                ],
+                [
+                  "pyll",
+                  "forest",
+                  "pylli",
+                  "Pashë pyllin."
+                ],
+                [
+                  "fshat",
+                  "village",
+                  "fshati",
+                  "Pashë fshatin."
+                ],
+                [
+                  "shteg",
+                  "path, trail",
+                  "shtegu",
+                  "Pashë shtegun."
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Pamë një lumë në pyll.",
+                "en": "We saw a river in the forest."
+              },
+              {
+                "sq": "Agimi erdhi nga fshati.",
+                "en": "Agim came from the village."
+              }
+            ]
+          }
+        ],
+        "tip": "Do not try to build these with -ova: “vijova” and “shohva” do not exist. Also, the tiny word pa has two jobs: it means “he / she saw” and also “without” (kafe pa sheqer). The sentence around it tells you which one it is."
+      },
+      "vocab": [
+        {
+          "sq": "bëra",
+          "en": "I did, I made",
+          "pron": "BUH-rah",
+          "note": "past of bëj"
+        },
+        {
+          "sq": "erdha",
+          "en": "I came",
+          "pron": "ER-thah",
+          "note": "past of vij; dh sounds like th in “this”"
+        },
+        {
+          "sq": "pashë",
+          "en": "I saw",
+          "pron": "PAH-shuh",
+          "emoji": "👁️",
+          "note": "past of shoh"
+        },
+        {
+          "sq": "mal",
+          "en": "mountain",
+          "gender": "m",
+          "pron": "mahl",
+          "emoji": "⛰️"
+        },
+        {
+          "sq": "lumë",
+          "en": "river",
+          "gender": "m",
+          "pron": "LOO-muh",
+          "emoji": "🏞️"
+        },
+        {
+          "sq": "liqen",
+          "en": "lake",
+          "gender": "m",
+          "pron": "lee-CHEN",
+          "emoji": "💧"
+        },
+        {
+          "sq": "pyll",
+          "en": "forest",
+          "gender": "m",
+          "pron": "pewl",
+          "emoji": "🌲",
+          "note": "y is like the French u"
+        },
+        {
+          "sq": "fshat",
+          "en": "village",
+          "gender": "m",
+          "pron": "fshaht",
+          "emoji": "🏡"
+        },
+        {
+          "sq": "shteg",
+          "en": "path, trail",
+          "gender": "m",
+          "pron": "shtehg",
+          "emoji": "🥾"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "mal",
+              "en": "mountain"
+            },
+            {
+              "sq": "lumë",
+              "en": "river"
+            },
+            {
+              "sq": "liqen",
+              "en": "lake"
+            },
+            {
+              "sq": "pyll",
+              "en": "forest"
+            },
+            {
+              "sq": "fshat",
+              "en": "village"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “shteg” mean?",
+          "sq": "shteg",
+          "options": [
+            "path, trail",
+            "river",
+            "weather"
+          ],
+          "answer": 0,
+          "explain": "Shteg is a path or trail, the thing you follow when you hike. River is lumë and weather is mot."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "bëra",
+              "en": "I did"
+            },
+            {
+              "sq": "erdha",
+              "en": "I came"
+            },
+            {
+              "sq": "pashë",
+              "en": "I saw"
+            },
+            {
+              "sq": "shteg",
+              "en": "path"
+            },
+            {
+              "sq": "pamë",
+              "en": "we saw"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "“Shoh” means “I see”. Which form means “I saw”?",
+          "options": [
+            "erdha",
+            "bëra",
+            "pashë"
+          ],
+          "answer": 2,
+          "explain": "Shoh is irregular: its past starts with p. Pashë = I saw. Erdha is “I came” (from vij) and bëra is “I did” (from bëj)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Çfarë ___ dje, Arta?",
+          "en": "What did you do yesterday, Arta?",
+          "options": [
+            "bëra",
+            "bëre",
+            "bëri"
+          ],
+          "answer": 1,
+          "explain": "You are speaking to Arta, so you need the ti form: bëre. Bëra is “I did” and bëri is “he / she did”."
+        },
+        {
+          "type": "fill",
+          "sentence": "Unë ___ në Theth pardje.",
+          "en": "I came to Theth the day before yesterday.",
+          "options": [
+            "erdha",
+            "erdhi",
+            "erdhe"
+          ],
+          "answer": 0,
+          "explain": "The past of vij for unë is erdha. Erdhe is for ti and erdhi for ai/ajo."
+        },
+        {
+          "type": "truefalse",
+          "statement": "The past of “vij” (I come) is “vijova”.",
+          "answer": false,
+          "explain": "Vij is irregular and gets a completely new shape in the past: erdha, erdhe, erdhi… The -ova ending is only for -oj verbs."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ një liqen në mal.",
+          "en": "We saw a lake on the mountain.",
+          "options": [
+            "panë",
+            "pamë",
+            "patë"
+          ],
+          "answer": 1,
+          "explain": "For ne (we) the past of shoh is pamë, with the “we” letter m. Patë is for ju and panë for ata."
+        },
+        {
+          "type": "listen",
+          "sq": "Pashë një lumë.",
+          "en": "I saw a river.",
+          "explain": "Pashë is the “I” past form of shoh (to see). Lumë is a river."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ata ___ nga fshati.",
+          "en": "They came from the village.",
+          "options": [
+            "erdhëm",
+            "erdhët",
+            "erdhën"
+          ],
+          "answer": 2,
+          "explain": "With ata (they) the form ends in -n: erdhën. Erdhëm is “we came” and erdhët is “you (plural) came”."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Agimi pa një pyll.",
+          "answer": "Agim saw a forest",
+          "distractors": [
+            "came",
+            "lake",
+            "without"
+          ],
+          "explain": "Here pa is the he/she past form of shoh: “he saw”. It cannot be “without”, because the sentence would then have no verb. Pyll is a forest."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Çfarë bëre dje?",
+          "answers": [
+            "What did you do yesterday",
+            "What did you make yesterday",
+            "Yesterday what did you do"
+          ],
+          "explain": "Bëre is the ti past form of bëj (to do): bëra, bëre, bëri. Çfarë is “what” and dje is “yesterday”."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I saw the path.",
+          "answers": [
+            "Pashë shtegun",
+            "Unë pashë shtegun",
+            "E pashë shtegun",
+            "Unë e pashë shtegun"
+          ],
+          "explain": "“I saw” is pashë, the irregular past of shoh. “The path” is the thing you saw, so it takes the object ending: shteg → shtegun (-un because the word ends in g)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We came to the village and saw the lake.",
+          "answer": "Ne erdhëm në fshat dhe pamë liqenin",
+          "distractors": [
+            "erdhën",
+            "panë",
+            "liqeni"
+          ],
+          "explain": "“We” forms end in -m: erdhëm (we came), pamë (we saw). After në the noun stays short (në fshat), but the thing you saw takes the object ending -in: liqenin."
+        }
+      ]
+    },
+    {
+      "id": "u11l4",
+      "title": "Telling the whole story",
+      "goal": "You can use the past of ha, pi and marr, say what did not happen, and ask people about their day.",
+      "rule": {
+        "title": "Ate, drank, took, and putting it all together",
+        "intro": "Three more everyday verbs have their own past shape: ha (eat), pi (drink) and marr (take). After that you have everything you need to tell a little story: what you did, what you did not do, and questions for the other person.",
+        "sections": [
+          {
+            "heading": "ha, pi, marr in the past",
+            "body": "The past of *ha* looks nothing like it: **hëngra**. *Pi* adds a v: **piva**. *Marr* changes a to o: **mora**.",
+            "table": {
+              "headers": [
+                "Person",
+                "ha → ate",
+                "pi → drank",
+                "marr → took"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "hëngra",
+                  "piva",
+                  "mora"
+                ],
+                [
+                  "ti",
+                  "hëngre",
+                  "pive",
+                  "more"
+                ],
+                [
+                  "ai / ajo",
+                  "hëngri",
+                  "piu",
+                  "mori"
+                ],
+                [
+                  "ne",
+                  "hëngrëm",
+                  "pimë",
+                  "morëm"
+                ],
+                [
+                  "ju",
+                  "hëngrët",
+                  "pitë",
+                  "morët"
+                ],
+                [
+                  "ata / ato",
+                  "hëngrën",
+                  "pinë",
+                  "morën"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Hëngra bukë me djathë.",
+                "en": "I ate bread with cheese."
+              },
+              {
+                "sq": "Sot në mëngjes piva një kafe.",
+                "en": "This morning I drank a coffee."
+              },
+              {
+                "sq": "Besa mori autobusin.",
+                "en": "Besa took the bus."
+              }
+            ]
+          },
+          {
+            "heading": "What did NOT happen",
+            "body": "Nothing new here: put **nuk** in front of the verb, exactly as in the present. (Only the short pronouns from Prizren, such as *e* or *më*, can slip in between.)\n\nFor “nothing / not anything” add **asgjë** after the verb. Albanian keeps *both* negative words. In English a double negative is wrong; in Albanian it is the rule.",
+            "examples": [
+              {
+                "sq": "Nuk shkova në mal.",
+                "en": "I did not go to the mountain."
+              },
+              {
+                "sq": "Nuk hëngra asgjë.",
+                "en": "I did not eat anything.",
+                "note": "word for word: “not I-ate nothing”"
+              },
+              {
+                "sq": "Dje nuk bëra asgjë.",
+                "en": "Yesterday I did nothing."
+              }
+            ]
+          },
+          {
+            "heading": "Asking about the past",
+            "body": "Use the question words you know and put the verb in the **ti** form (or the **ju** form to be polite). For yes/no questions you can start with **A**, as in the present.",
+            "table": {
+              "headers": [
+                "Question",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "Çfarë bëre dje?",
+                  "What did you do yesterday?"
+                ],
+                [
+                  "Ku shkove?",
+                  "Where did you go?"
+                ],
+                [
+                  "Çfarë hëngre?",
+                  "What did you eat?"
+                ],
+                [
+                  "Kur erdhe?",
+                  "When did you come?"
+                ],
+                [
+                  "A pive kafe?",
+                  "Did you drink coffee?"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Words that order a story",
+            "body": "**sot në mëngjes** = this morning · **mbrëmë** = last night, yesterday evening · **më parë** = earlier, before · **pastaj** = then, after that.",
+            "examples": [
+              {
+                "sq": "Hëngrëm bukë, pastaj pimë çaj.",
+                "en": "We ate bread, then we drank tea."
+              },
+              {
+                "sq": "Isha këtu më parë.",
+                "en": "I was here before."
+              },
+              {
+                "sq": "Mbrëmë pamë një film.",
+                "en": "Last night we watched (saw) a film."
+              }
+            ]
+          }
+        ],
+        "tip": "Pimë and pinë look exactly like the present (“we drink”, “they drink”). Only words such as dje or mbrëmë, or the rest of the story, show that it is the past. And remember the double negative: “Nuk hëngra asgjë”, never just “Hëngra asgjë”."
+      },
+      "vocab": [
+        {
+          "sq": "hëngra",
+          "en": "I ate",
+          "pron": "HUHN-grah",
+          "emoji": "🍽️",
+          "note": "past of ha"
+        },
+        {
+          "sq": "piva",
+          "en": "I drank",
+          "pron": "PEE-vah",
+          "emoji": "🥤",
+          "note": "past of pi"
+        },
+        {
+          "sq": "mora",
+          "en": "I took",
+          "pron": "MO-rah",
+          "emoji": "✋",
+          "note": "past of marr"
+        },
+        {
+          "sq": "sot në mëngjes",
+          "en": "this morning",
+          "pron": "soht nuh muhn-JES",
+          "emoji": "🌅"
+        },
+        {
+          "sq": "mbrëmë",
+          "en": "last night, yesterday evening",
+          "pron": "MBRUH-muh",
+          "emoji": "🌙"
+        },
+        {
+          "sq": "më parë",
+          "en": "earlier, before",
+          "pron": "muh PAH-ruh",
+          "emoji": "↩️"
+        },
+        {
+          "sq": "asgjë",
+          "en": "nothing, not anything",
+          "pron": "ahs-JUH",
+          "emoji": "🚫",
+          "note": "inside a sentence it goes together with nuk"
+        },
+        {
+          "sq": "pastaj",
+          "en": "then, after that",
+          "pron": "pahs-TIE",
+          "emoji": "➡️"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "hëngra",
+              "en": "I ate"
+            },
+            {
+              "sq": "piva",
+              "en": "I drank"
+            },
+            {
+              "sq": "mora",
+              "en": "I took"
+            },
+            {
+              "sq": "asgjë",
+              "en": "nothing"
+            },
+            {
+              "sq": "pastaj",
+              "en": "then"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "sot në mëngjes",
+              "en": "this morning"
+            },
+            {
+              "sq": "mbrëmë",
+              "en": "last night"
+            },
+            {
+              "sq": "më parë",
+              "en": "earlier, before"
+            },
+            {
+              "sq": "hëngrëm",
+              "en": "we ate"
+            },
+            {
+              "sq": "morën",
+              "en": "they took"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "“Ha” means “I eat”. Which form means “I ate”?",
+          "options": [
+            "piva",
+            "hëngra",
+            "mora"
+          ],
+          "answer": 1,
+          "explain": "Ha is irregular and its past looks completely different: hëngra. Piva is “I drank” (from pi) and mora is “I took” (from marr)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Sot në mëngjes unë ___ një kafe.",
+          "en": "This morning I drank a coffee.",
+          "options": [
+            "piva",
+            "piu",
+            "pive"
+          ],
+          "answer": 0,
+          "explain": "For unë the past of pi is piva. Pive is for ti, and piu is for ai/ajo."
+        },
+        {
+          "type": "fill",
+          "sentence": "Çfarë ___ ti mbrëmë?",
+          "en": "What did you eat last night?",
+          "options": [
+            "hëngra",
+            "hëngri",
+            "hëngre"
+          ],
+          "answer": 2,
+          "explain": "The subject is ti, and ti forms in the past end in -e: hëngre. Hëngra is “I ate”, hëngri is “he / she ate”."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Nuk bëra asgjë” is wrong, because it has two negative words.",
+          "answer": false,
+          "explain": "It is correct. Albanian needs both nuk before the verb and asgjë after it: “Nuk bëra asgjë” = I did nothing."
+        },
+        {
+          "type": "mcq",
+          "prompt": "A friend asks you this. Which answer fits?",
+          "sq": "Ku shkove dje?",
+          "options": [
+            "Hëngra bukë me djathë.",
+            "Shkova në mal.",
+            "Shkove në mal."
+          ],
+          "answer": 1,
+          "explain": "Ku shkove? means “Where did you go?”. You answer about yourself with the “I” form shkova. Shkove is the ti form (“you went”), and “Hëngra bukë” would answer “Çfarë hëngre?”."
+        },
+        {
+          "type": "listen",
+          "sq": "Mbrëmë hëngra bukë me djathë.",
+          "en": "Last night I ate bread with cheese.",
+          "explain": "Hëngra is the “I” past form of ha (to eat). Mbrëmë places it last night."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence correctly says “Besa did not take the bus”?",
+          "options": [
+            "Nuk Besa mori autobusin.",
+            "Besa mori nuk autobusin.",
+            "Besa nuk mori autobusin."
+          ],
+          "answer": 2,
+          "explain": "Nuk stands in front of the verb, in the past just as in the present: nuk mori. It cannot go before the subject or after the verb."
+        },
+        {
+          "type": "fill",
+          "sentence": "Hëngrëm bukë, ___ pimë çaj.",
+          "en": "We ate bread, then we drank tea.",
+          "options": [
+            "pastaj",
+            "asgjë",
+            "më parë"
+          ],
+          "answer": 0,
+          "explain": "Pastaj means “then, after that” and links two actions in order. Më parë means “earlier”, which is the opposite idea."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ata morën autobusin dhe pinë një kafe.",
+          "answer": "They took the bus and drank a coffee",
+          "distractors": [
+            "ate",
+            "we",
+            "saw"
+          ],
+          "explain": "Morën is the “they” past form of marr (to take). Pinë looks the same in the present and the past, but after morën the story is clearly in the past: “drank”."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Nuk piva asgjë.",
+          "answers": [
+            "I didn't drink anything",
+            "I did not drink anything",
+            "I drank nothing",
+            "I didnt drink anything"
+          ],
+          "explain": "Piva is “I drank”. Nuk … asgjë is the Albanian double negative, which English says with one negative: “not … anything”."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I was here before.",
+          "answers": [
+            "Isha këtu më parë",
+            "Unë isha këtu më parë",
+            "Më parë isha këtu",
+            "Më parë unë isha këtu",
+            "Unë më parë isha këtu"
+          ],
+          "explain": "“I was” is isha, and “before / earlier” is më parë. The pronoun unë is optional."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Besa took the bus and did not eat anything.",
+          "answer": "Besa mori autobusin dhe nuk hëngri asgjë",
+          "distractors": [
+            "hëngra",
+            "mora",
+            "piu"
+          ],
+          "explain": "Besa is “she”, so the forms are mori (took) and hëngri (ate); mora and hëngra are only for “I”. “Not … anything” is the double negative nuk … asgjë."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "A day in Theth",
+    "intro": "Besa arrived in Theth yesterday. This afternoon she meets her friend Luan in the village.",
+    "lines": [
+      {
+        "speaker": "Luan",
+        "sq": "Mirëdita, Besa! Kur erdhe në Theth?",
+        "en": "Good afternoon, Besa! When did you come to Theth?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Erdha dje me autobus nga Shkodra.",
+        "en": "I came yesterday by bus from Shkodër."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Si ishte moti dje?",
+        "en": "How was the weather yesterday?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Ishte ftohtë dhe kishte shi. Por sot ka diell!",
+        "en": "It was cold and rainy. But today it is sunny!"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Çfarë bëre sot në mëngjes?",
+        "en": "What did you do this morning?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Shkova në mal. Mora shtegun në pyll.",
+        "en": "I went to the mountain. I took the path in the forest."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Çfarë pe atje?",
+        "en": "What did you see there?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Pashë një lumë dhe një liqen të vogël. Uji ishte shumë i ftohtë!",
+        "en": "I saw a river and a small lake. The water was very cold!"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "A hëngre në mal?",
+        "en": "Did you eat on the mountain?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Po, hëngra bukë me djathë dhe piva ujë. Po ti, çfarë bëre?",
+        "en": "Yes, I ate bread with cheese and drank water. And you, what did you do?"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Unë nuk bëra asgjë. Isha në fshat dhe piva kafe.",
+        "en": "I did nothing. I was in the village and drank coffee."
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Bravo, Luan! Punove shumë sot!",
+        "en": "Bravo, Luan! You worked a lot today!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "How did Besa come to Theth?",
+        "options": [
+          "By car from Tirana",
+          "By bus from Shkodër",
+          "On foot from the village"
+        ],
+        "answer": 1,
+        "explain": "She says “Erdha dje me autobus nga Shkodra”: erdha = I came, me autobus = by bus, nga Shkodra = from Shkodër."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Yesterday the weather in Theth was warm and sunny.",
+        "answer": false,
+        "explain": "Besa says “Ishte ftohtë dhe kishte shi”: it was cold and rainy. The sun (diell) is only out today."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What did Besa see on her walk?",
+        "options": [
+          "A river and a small lake",
+          "A village and a lot of snow",
+          "Nothing"
+        ],
+        "answer": 0,
+        "explain": "“Pashë një lumë dhe një liqen të vogël”: pashë = I saw, lumë = river, liqen = lake."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Luan stayed in the village and drank coffee.",
+        "answer": true,
+        "explain": "Luan says “Unë nuk bëra asgjë. Isha në fshat dhe piva kafe”: I did nothing, I was in the village and drank coffee."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "Which word tells you the sentence is about the past?",
+        "options": [
+          "tani",
+          "dje",
+          "çdo ditë"
+        ],
+        "answer": 1,
+        "explain": "Dje means yesterday, so the action is finished. Tani is “now” and çdo ditë is “every day”, which go with the present."
+      },
+      {
+        "type": "fill",
+        "sentence": "Vitin e kaluar unë ___ në Tiranë.",
+        "en": "Last year I lived in Tirana.",
+        "options": [
+          "jetova",
+          "jetoi",
+          "jetuam"
+        ],
+        "answer": 0,
+        "explain": "For unë, -oj verbs take -ova in the past: jetoj → jetova. Jetoi is for ai/ajo and jetuam for ne."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ata ___ shumë javën e kaluar.",
+        "en": "They worked a lot last week.",
+        "options": [
+          "punuam",
+          "punoi",
+          "punuan"
+        ],
+        "answer": 2,
+        "explain": "With ata the ending is -uan: punuan. Punuam (with m) is “we worked” and punoi is “he / she worked”."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does this sentence mean?",
+        "sq": "Kishte borë në mal.",
+        "options": [
+          "I had snow on the mountain.",
+          "He was on the mountain.",
+          "There was snow on the mountain."
+        ],
+        "answer": 2,
+        "explain": "Kishte (literally “it had”) is how Albanian says “there was” for snow, rain and sun. “I had” would be kisha."
+      },
+      {
+        "type": "fill",
+        "sentence": "Dje ne ___ në pyll.",
+        "en": "Yesterday we were in the forest.",
+        "options": [
+          "ishin",
+          "ishim",
+          "kishim"
+        ],
+        "answer": 1,
+        "explain": "“We were” is ishim, the ne form of isha. Ishin is “they were”, and kishim means “we had”."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Punuam” means “they worked”.",
+        "answer": false,
+        "explain": "Punuam ends in -m, the “we” ending: we worked. “They worked” is punuan, with -n."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ku ___ ti pardje?",
+        "en": "Where did you go the day before yesterday?",
+        "options": [
+          "shkove",
+          "shkova",
+          "shkoi"
+        ],
+        "answer": 0,
+        "explain": "The subject is ti, so the past ending is -ove: shkove. Shkova is “I went” and shkoi is “he / she went”."
+      },
+      {
+        "type": "listen",
+        "sq": "Çfarë bëre dje?",
+        "en": "What did you do yesterday?",
+        "explain": "Bëre is the ti past form of the irregular verb bëj (to do): bëra, bëre, bëri."
+      },
+      {
+        "type": "fill",
+        "sentence": "Drita ___ një liqen të bukur.",
+        "en": "Drita saw a beautiful lake.",
+        "options": [
+          "pashë",
+          "pe",
+          "pa"
+        ],
+        "answer": 2,
+        "explain": "Drita is “she”, and the he/she past form of shoh is the short word pa. Pashë is “I saw” and pe is “you saw”."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Someone asks you “Çfarë bëre mbrëmë?”. Which answer fits?",
+        "options": [
+          "Lexoj një libër.",
+          "Lexova një libër.",
+          "Lexove një libër."
+        ],
+        "answer": 1,
+        "explain": "The question is about last night and about you, so you answer with the “I” past form: lexova. Lexoj is present, and lexove means “you read”."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Ne nuk hëngrëm asgjë, por pimë çaj.",
+        "answer": "We did not eat anything but we drank tea",
+        "distractors": [
+          "they",
+          "took",
+          "coffee"
+        ],
+        "explain": "Hëngrëm is the “we” past form of ha (to eat), and nuk … asgjë is the double negative: “not … anything”. Pimë is past here (“we drank”), as the rest of the sentence shows."
+      },
+      {
+        "type": "fill",
+        "sentence": "Agimi ___ autobusin nga Shkodra.",
+        "en": "Agim took the bus from Shkodër.",
+        "options": [
+          "mori",
+          "mora",
+          "morën"
+        ],
+        "answer": 0,
+        "explain": "Agimi is “he”, so the past of marr is mori. Mora is “I took” and morën is “they took”."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Ishte ftohtë” means “It was cold”.",
+        "answer": true,
+        "explain": "Ishte is “it was” (the ai/ajo form of isha), and ftohtë is cold. Albanian needs no word for “it”."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "Erdhëm me autobus.",
+        "answers": [
+          "We came by bus",
+          "We came with the bus",
+          "We came on the bus",
+          "We arrived by bus"
+        ],
+        "explain": "Erdhëm is the “we” past form of vij (to come): erdha → erdhëm. Me autobus is “by bus”."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "I drank a coffee.",
+        "answers": [
+          "Piva një kafe",
+          "Unë piva një kafe",
+          "Piva kafe",
+          "Unë piva kafe"
+        ],
+        "explain": "The past of pi for “I” is piva. The pronoun unë is optional because the ending already shows who drank."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "What did you see? (informal)",
+        "answers": [
+          "Çfarë pe",
+          "Çfarë pe ti",
+          "Ti çfarë pe",
+          "Ç'pe",
+          "Çka pe"
+        ],
+        "explain": "Informal “you” is ti, and the ti past form of shoh is the very short pe: pashë, pe, pa."
+      }
+    ]
+  }
+}

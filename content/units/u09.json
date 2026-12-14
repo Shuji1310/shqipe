@@ -1,0 +1,896 @@
+{
+  "id": "u09",
+  "place": "Prishtinë",
+  "title": "Daily routine and time",
+  "subtitle": "Saying “not”, asking questions, telling the time, -hem verbs",
+  "emoji": "🆕",
+  "color": "#1f6fb2",
+  "cefr": "A2",
+  "culture": {
+    "title": "NEWBORN and a library with 99 domes",
+    "emoji": "📚",
+    "text": "Prishtinë is the capital of Kosovo, which declared independence on 17 February 2008. On that same day the giant NEWBORN monument was unveiled in the city centre, and in later years its letters have often been repainted with a new design for the anniversary. Nearby stands the National Library of Kosovo, opened in 1982: it has 99 domes and is wrapped in a metal net, and people still argue whether it is beautiful or ugly. Kosovo has one of the youngest populations in Europe, so the cafés along the car-free Mother Teresa Boulevard are busy from morning till night — locals are very proud of their macchiato. People here speak the Gheg variety of Albanian, so you will hear “çka” where this course teaches “çfarë”."
+  },
+  "lessons": [
+    {
+      "id": "u09l1",
+      "title": "I don't: nuk and s'",
+      "goal": "You can say what you do and do not do on a normal day.",
+      "rule": {
+        "title": "Saying “not” with nuk and s'",
+        "intro": "English needs helper words to say no to an action: “I do not work”. Albanian is simpler. You put one small word, **nuk**, in front of the verb (the action word) and nothing else changes. In this lesson you also get a few verbs for an ordinary day.",
+        "sections": [
+          {
+            "heading": "nuk + verb",
+            "body": "**nuk** means “not”. It stands **in front of the verb**, and the verb keeps exactly the form it had before. (Later you will meet a few tiny pronoun words that slip in between *nuk* and the verb; for now nothing comes between them.)\n\nDo not translate English “do” or “does” — Albanian has no such helper.",
+            "table": {
+              "headers": ["Yes", "No", "English"],
+              "rows": [
+                ["Punoj.", "Nuk punoj.", "I work. / I don't work."],
+                ["Arta lexon.", "Arta nuk lexon.", "Arta reads. / Arta doesn't read."],
+                ["Jam nga Tirana.", "Nuk jam nga Tirana.", "I am / I am not from Tirana."],
+                ["Kemi kafe.", "Nuk kemi kafe.", "We have / We don't have coffee."]
+              ]
+            },
+            "examples": [
+              { "sq": "Sot nuk punoj.", "en": "I am not working today.", "note": "The present tense covers both “I don't work” and “I am not working”." },
+              { "sq": "A punon sot? — Jo, nuk punoj.", "en": "Are you working today? — No, I'm not.", "note": "jo = “no” as an answer; nuk = “not” before a verb." }
+            ]
+          },
+          {
+            "heading": "The short form s'",
+            "body": "In everyday speech **nuk** is often squeezed into **s'**. It is written with an apostrophe and glued to the verb, with no space. The meaning is the same.",
+            "examples": [
+              { "sq": "S'kam bukë.", "en": "I don't have bread.", "note": "= Nuk kam bukë." },
+              { "sq": "S'jam nga Prishtina.", "en": "I'm not from Prishtina." },
+              { "sq": "S'punoj sot.", "en": "I'm not working today." }
+            ]
+          },
+          {
+            "heading": "Verbs for your day",
+            "body": "**lexoj** (to read) and **shikoj** (to watch, to look at) are regular -oj verbs like *punoj*: lexoj, lexon, lexon, lexojmë, lexoni, lexojnë.\n\n**fle** (to sleep) and **ha** (to eat) are short and a bit special: the first three forms are all the same, so the pronoun or the context tells you who is meant.\n\n**ha mëngjes** means “to have breakfast” (word for word: “eat breakfast”). The word **mëngjes** means both “morning” and “breakfast”, so **në mëngjes** is “in the morning”.",
+            "table": {
+              "headers": ["Person", "fle (sleep)", "ha (eat)"],
+              "rows": [
+                ["unë", "fle", "ha"],
+                ["ti", "fle", "ha"],
+                ["ai / ajo", "fle", "ha"],
+                ["ne", "flemë", "hamë"],
+                ["ju", "flini", "hani"],
+                ["ata / ato", "flenë", "hanë"]
+              ]
+            },
+            "examples": [
+              { "sq": "Në mëngjes ha mëngjes.", "en": "In the morning I have breakfast." },
+              { "sq": "Nuk shikoj televizor çdo ditë.", "en": "I don't watch TV every day." },
+              { "sq": "Ne nuk flemë shumë.", "en": "We don't sleep much." }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: putting jo in front of a verb (“Unë jo punoj”). Jo is the answer “No!”. To make a verb negative you need nuk (or s') before the verb: Jo, nuk punoj."
+      },
+      "vocab": [
+        { "sq": "nuk", "en": "not (before a verb)", "pron": "nook", "emoji": "🚫" },
+        { "sq": "s'", "en": "not (short form of nuk, glued to the verb)", "pron": "s", "note": "s'kam = nuk kam" },
+        { "sq": "fle", "en": "to sleep (I sleep)", "pron": "fleh", "emoji": "😴" },
+        { "sq": "lexoj", "en": "to read (I read)", "pron": "leh-DZOY", "emoji": "📖" },
+        { "sq": "shikoj", "en": "to watch, to look at (I watch)", "pron": "shee-KOY", "emoji": "👀" },
+        { "sq": "televizor", "en": "television, TV", "gender": "m", "pron": "teh-leh-vee-ZOR", "emoji": "📺" },
+        { "sq": "ha mëngjes", "en": "to have breakfast (I have breakfast)", "pron": "hah muhn-GYES", "emoji": "🥐" },
+        { "sq": "sot", "en": "today", "pron": "sot", "emoji": "📅" },
+        { "sq": "çdo ditë", "en": "every day", "pron": "chdo DEE-tuh", "emoji": "🔁" },
+        { "sq": "në mëngjes", "en": "in the morning", "pron": "nuh muhn-GYES", "emoji": "🌅" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Which word goes in front of a verb to mean “not”?",
+          "options": ["jo", "nuk", "po"],
+          "answer": 1,
+          "explain": "nuk is “not” and stands before the verb. Jo is the answer “no” and cannot make a verb negative, and po means “yes”."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "fle", "en": "I sleep" },
+            { "sq": "lexoj", "en": "I read" },
+            { "sq": "shikoj televizor", "en": "I watch TV" },
+            { "sq": "ha mëngjes", "en": "I have breakfast" },
+            { "sq": "çdo ditë", "en": "every day" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Sot nuk punoj.",
+          "options": ["I am working today.", "I work every day.", "I am not working today."],
+          "answer": 2,
+          "explain": "nuk before the verb punoj makes it negative, and sot means “today”: “Today I am not working.”"
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Unë nuk ha mëngjes” is correct for “I don't have breakfast”: nuk stands directly in front of the verb.",
+          "answer": true,
+          "explain": "To say “not”, put nuk right before the verb (here ha). Nothing else in the sentence changes."
+        },
+        {
+          "type": "fill",
+          "sentence": "Arta ___ lexon sot.",
+          "en": "Arta is not reading today.",
+          "options": ["jo", "një", "nuk"],
+          "answer": 2,
+          "explain": "To make a verb negative, put nuk before it: nuk lexon. Jo is the answer “No” and cannot stand before a verb; një means “a / one”."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ shumë.",
+          "en": "We sleep a lot.",
+          "options": ["flemë", "fle", "flenë"],
+          "answer": 0,
+          "explain": "With ne (we) the verb fle takes -më: ne flemë. Fle is for unë, ti and ai/ajo; flenë is for ata/ato."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is the short, everyday way to say “nuk kam” (I don't have)?",
+          "options": ["jo kam", "s'kam", "kam s'"],
+          "answer": 1,
+          "explain": "nuk can shrink to s', written with an apostrophe and glued to the front of the verb: s'kam."
+        },
+        {
+          "type": "listen",
+          "sq": "Nuk shikoj televizor.",
+          "en": "I don't watch TV.",
+          "explain": "nuk comes first, right before the verb shikoj (I watch); televizor is what you watch."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "sot", "en": "today" },
+            { "sq": "në mëngjes", "en": "in the morning" },
+            { "sq": "nuk", "en": "not" },
+            { "sq": "televizor", "en": "television" },
+            { "sq": "s'kam", "en": "I don't have" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "Në mëngjes unë ___ mëngjes.",
+          "en": "In the morning I have breakfast.",
+          "options": ["fle", "ha", "lexoj"],
+          "answer": 1,
+          "explain": "“To have breakfast” is ha mëngjes, literally “eat breakfast” (mëngjes means both “morning” and “breakfast”). With unë the form of ha is simply ha."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Unë nuk fle shumë.",
+          "answer": "I do not sleep a lot",
+          "distractors": ["read", "today", "every"],
+          "explain": "nuk before fle makes it “do not sleep”. English needs “do”; Albanian only needs nuk."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "I don't watch TV every day.",
+          "answer": "Nuk shikoj televizor çdo ditë",
+          "distractors": ["jo", "lexoj", "sot"],
+          "explain": "nuk goes directly before the verb shikoj. “Every day” is çdo ditë; jo would be wrong because it is the answer “No” and cannot make a verb negative."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I am not reading today.",
+          "answers": ["Sot nuk lexoj", "Nuk lexoj sot", "Unë nuk lexoj sot", "Sot unë nuk lexoj", "Unë sot nuk lexoj", "Sot s'lexoj", "S'lexoj sot", "Unë s'lexoj sot", "Sot unë s'lexoj", "Unë sot s'lexoj"],
+          "explain": "nuk (or the short s') stands right before the verb lexoj. Sot (today) can go at the start or the end."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "We don't sleep in the morning.",
+          "answers": ["Nuk flemë në mëngjes", "Ne nuk flemë në mëngjes", "Në mëngjes nuk flemë", "Në mëngjes ne nuk flemë", "Ne në mëngjes nuk flemë", "S'flemë në mëngjes", "Ne s'flemë në mëngjes", "Në mëngjes s'flemë", "Në mëngjes ne s'flemë"],
+          "explain": "The “we” form of fle is flemë, and nuk goes right before it. “In the morning” is në mëngjes."
+        }
+      ]
+    },
+    {
+      "id": "u09l2",
+      "title": "Who? What? When? Why?",
+      "goal": "You can ask and answer questions with who, what, when, why and which.",
+      "rule": {
+        "title": "Question words",
+        "intro": "You already know **ku** (where), **si** (how) and **sa** (how many). Now you get the rest of the set. The pattern is easy: the question word comes first and the verb usually comes right after it. No “do” or “does” is needed.",
+        "sections": [
+          {
+            "heading": "The question words",
+            "body": "Put the question word at the start, then the verb. (With **sa** and **cili / cila** the noun comes right after the question word, and then the verb: *Sa libra ke?*) If you name the person, the name comes after the verb: **Ku punon Arta?** (Where does Arta work?)",
+            "table": {
+              "headers": ["Albanian", "English", "Example"],
+              "rows": [
+                ["kush", "who", "Kush punon sot?"],
+                ["çfarë / ç'", "what", "Çfarë lexon?"],
+                ["ku", "where", "Ku fle?"],
+                ["kur", "when", "Kur punon?"],
+                ["si", "how", "Si je?"],
+                ["pse", "why", "Pse nuk ha?"],
+                ["sa", "how many / how much", "Sa libra ke?"],
+                ["cili / cila", "which", "Cili libër? Cila shtëpi?"]
+              ]
+            },
+            "examples": [
+              { "sq": "Kush shikon televizor?", "en": "Who is watching TV?", "note": "After kush the verb is usually in the he/she form." },
+              { "sq": "Çfarë lexon tani?", "en": "What are you reading now?" },
+              { "sq": "Kur punon? — Nesër.", "en": "When do you work? — Tomorrow." }
+            ]
+          },
+          {
+            "heading": "ç', pse – sepse, cili – cila",
+            "body": "**çfarë** has a short form **ç'**, glued to the next word just like s': *Ç'lexon?* = *Çfarë lexon?*\n\n**pse** asks “why”. The answer usually starts with **sepse** (“because”) — you can see *pse* hiding inside it.\n\n“Which” (for one thing or person) has two forms because nouns have gender: **cili** with masculine nouns, **cila** with feminine nouns.\n\nUse *cili / cila* when the “which …” is the one that **is** or **does** something: *Cili libër është i ri?* Just so you recognise it: when it is the thing you read, want or have, the form changes a little (*cilin libër*, *cilën shtëpi*). You will practise that later.",
+            "examples": [
+              { "sq": "Pse nuk fle? — Sepse lexoj.", "en": "Why aren't you sleeping? — Because I'm reading." },
+              { "sq": "Cili libër?", "en": "Which book?", "note": "libër is masculine → cili" },
+              { "sq": "Cila shtëpi?", "en": "Which house?", "note": "shtëpi is feminine → cila" },
+              { "sq": "Ç'është kjo?", "en": "What is this?" }
+            ]
+          },
+          {
+            "heading": "Answers to “kur?”",
+            "body": "Useful answers to **kur?** (when?): **dje** (yesterday), **sot** (today), **nesër** (tomorrow), **tani** (now), **në mëngjes** (in the morning), **në mbrëmje** (in the evening).\n\nAlbanian often uses the present tense with *nesër* for something already planned: *Nesër punoj* = I'm working tomorrow.\n\n**In Kosovo** you will hear Gheg forms in the street: **çka** instead of *çfarë*, and **qysh je?** instead of *si je?* Everyone understands the standard forms you are learning here.",
+            "examples": [
+              { "sq": "Kur shikon televizor? — Në mbrëmje.", "en": "When do you watch TV? — In the evening." },
+              { "sq": "Nesër nuk punoj.", "en": "I'm not working tomorrow." }
+            ]
+          }
+        ],
+        "tip": "Don't mix up ku (where), kur (when) and kush (who) — they differ by one letter. Memory trick: kuR has an R like “houR” (time), kuSH has SH like “SHe” (a person)."
+      },
+      "vocab": [
+        { "sq": "kush", "en": "who", "pron": "koosh", "emoji": "🧑" },
+        { "sq": "çfarë", "en": "what", "pron": "CHFAH-ruh", "emoji": "❓", "note": "short form: ç'" },
+        { "sq": "kur", "en": "when", "pron": "koor", "emoji": "⏳" },
+        { "sq": "pse", "en": "why", "pron": "pseh", "emoji": "🤔" },
+        { "sq": "sepse", "en": "because", "pron": "seh-PSEH" },
+        { "sq": "cili / cila", "en": "which (masculine / feminine)", "pron": "TSEE-lee / TSEE-lah" },
+        { "sq": "nesër", "en": "tomorrow", "pron": "NEH-suhr", "emoji": "➡️" },
+        { "sq": "dje", "en": "yesterday", "pron": "dyeh", "emoji": "⬅️" },
+        { "sq": "tani", "en": "now", "pron": "tah-NEE", "emoji": "⏱️" },
+        { "sq": "në mbrëmje", "en": "in the evening", "pron": "nuh MBRUHM-yeh", "emoji": "🌙" }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "kush", "en": "who" },
+            { "sq": "çfarë", "en": "what" },
+            { "sq": "kur", "en": "when" },
+            { "sq": "pse", "en": "why" },
+            { "sq": "ku", "en": "where" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "ç' is the short form of which question word?",
+          "sq": "Ç'lexon?",
+          "options": ["kush", "cili", "çfarë"],
+          "answer": 2,
+          "explain": "çfarë (what) shrinks to ç', glued to the next word: Ç'lexon? = Çfarë lexon? — “What are you reading?”"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "dje", "en": "yesterday" },
+            { "sq": "sot", "en": "today" },
+            { "sq": "nesër", "en": "tomorrow" },
+            { "sq": "tani", "en": "now" },
+            { "sq": "në mbrëmje", "en": "in the evening" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which answer fits this question?",
+          "sq": "Pse nuk fle?",
+          "options": ["Sepse lexoj.", "Në mbrëmje.", "Në Prishtinë."],
+          "answer": 0,
+          "explain": "pse asks “why”, so the answer gives a reason, and a reason usually starts with sepse (because): “Because I'm reading.”"
+        },
+        {
+          "type": "fill",
+          "sentence": "___ punon sot? — Arta.",
+          "en": "Who is working today? — Arta.",
+          "options": ["Kur", "Kush", "Ku"],
+          "answer": 1,
+          "explain": "The answer is a person (Arta), so the question word is kush (who). Kur asks about time, ku about place."
+        },
+        {
+          "type": "fill",
+          "sentence": "___ libër është i ri?",
+          "en": "Which book is new?",
+          "options": ["Cili", "Cila", "Kush"],
+          "answer": 0,
+          "explain": "“Which” must match the noun's gender. Libër is masculine, so it is cili; cila is for feminine nouns."
+        },
+        {
+          "type": "truefalse",
+          "statement": "Cili goes with masculine nouns (cili libër?) and cila goes with feminine nouns (cila shtëpi?).",
+          "answer": true,
+          "explain": "“Which” (for one thing) has two forms because Albanian nouns have gender: cili for masculine, cila for feminine."
+        },
+        {
+          "type": "fill",
+          "sentence": "___ shikon televizor? — Në mbrëmje.",
+          "en": "When do you watch TV? — In the evening.",
+          "options": ["Ku", "Kush", "Kur"],
+          "answer": 2,
+          "explain": "The answer is a time (in the evening), so the question word is kur (when), not ku (where) or kush (who)."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which line goes in order from the past to the future?",
+          "options": ["nesër – sot – dje", "dje – sot – nesër", "sot – dje – nesër"],
+          "answer": 1,
+          "explain": "dje is yesterday, sot is today and nesër is tomorrow, so the order is dje – sot – nesër."
+        },
+        {
+          "type": "listen",
+          "sq": "Çfarë lexon tani?",
+          "en": "What are you reading now?",
+          "explain": "The question word çfarë (what) comes first, the verb lexon follows directly, and tani means “now”."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Pse nuk punon nesër?",
+          "answer": "Why are you not working tomorrow",
+          "distractors": ["when", "who", "yesterday"],
+          "explain": "pse is “why”, nuk punon is “you are not working”, and nesër is “tomorrow” (dje would be yesterday)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Who watches TV in the evening?",
+          "answer": "Kush shikon televizor në mbrëmje",
+          "distractors": ["Kur", "Çfarë", "mëngjes"],
+          "explain": "“Who” is kush, and after kush the verb is usually in the he/she form: shikon. “In the evening” is në mbrëmje."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "When do you sleep? (informal)",
+          "answers": ["Kur fle", "Kur fle ti", "Ti kur fle"],
+          "explain": "“When” is kur, and the verb follows directly. The ti form of fle is also fle. No word for “do” is needed."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Because I work tomorrow.",
+          "answers": ["Sepse nesër punoj", "Sepse punoj nesër", "Sepse unë punoj nesër", "Sepse nesër unë punoj", "Sepse unë nesër punoj"],
+          "explain": "A reason starts with sepse (because). Albanian uses the present tense punoj with nesër for a planned future."
+        }
+      ]
+    },
+    {
+      "id": "u09l3",
+      "title": "What time is it?",
+      "goal": "You can ask and tell the time, say at what time you do something, and name the days of the week.",
+      "rule": {
+        "title": "The clock and the week",
+        "intro": "**orë** means “hour”, and **ora** (“the hour”) is how Albanian says “the time”. To tell the time you only need the numbers you already know plus three little words: **e** (a short word for “and”, used like *dhe*), **pa** (without, minus) and **në** (in, and here “at”).",
+        "sections": [
+          {
+            "heading": "Asking and telling the time",
+            "body": "The question is **Sa është ora?** — word for word “How much is the hour?”\n\nThe answer is **Ora është** + a number. You can also turn it round: **Është ora** + number. Both are normal.\n\nFor three o'clock you will hear both **tre** and **tri** (*ora tre*, *ora tri*). Grammar books prefer *tri*, because *orë* is a feminine word, but *tre* is very common in everyday speech. Both are understood; this course uses *tre*.",
+            "examples": [
+              { "sq": "Sa është ora?", "en": "What time is it?" },
+              { "sq": "Ora është një.", "en": "It is one o'clock." },
+              { "sq": "Ora është dy.", "en": "It is two o'clock." },
+              { "sq": "Është ora tetë.", "en": "It is eight o'clock." }
+            ]
+          },
+          {
+            "heading": "Half, quarter, minutes",
+            "body": "After the hour you **add** with **e** (and) or **take away** with **pa** (without).\n\n**gjysmë** = half, **një çerek** = a quarter (people also say just *e çerek*).\n\nWatch out for **pa**: you name the hour that is *coming* and take the minutes away from it. *Pesë pa një çerek* is “five minus a quarter” = 4:45.",
+            "table": {
+              "headers": ["Clock", "Albanian", "Word for word"],
+              "rows": [
+                ["3:00", "Ora është tre.", "the hour is three"],
+                ["3:30", "Ora është tre e gjysmë.", "three and half"],
+                ["4:15", "Ora është katër e një çerek.", "four and a quarter"],
+                ["4:45", "Ora është pesë pa një çerek.", "five without a quarter"],
+                ["8:10", "Ora është tetë e dhjetë.", "eight and ten"],
+                ["9:50", "Ora është dhjetë pa dhjetë.", "ten without ten"]
+              ]
+            }
+          },
+          {
+            "heading": "At what time? — në orën …",
+            "body": "To say **at** a time, use **në orën** + number. (*orën* is the form of *ora* that follows *në*.)\n\nTo ask, say **Në ç'orë?** (At what time?) or simply **Kur?**",
+            "examples": [
+              { "sq": "Ha mëngjes në orën tetë.", "en": "I have breakfast at eight o'clock." },
+              { "sq": "Në ç'orë punon? — Në orën nëntë e gjysmë.", "en": "At what time do you work? — At half past nine." }
+            ]
+          },
+          {
+            "heading": "The days of the week",
+            "body": "The days are written with a **small letter** and all start with the little word **e**. The week starts on Monday.\n\nUse them like this: **Sot është e hënë.** (Today is Monday.) **Nesër është e martë.** (Tomorrow is Tuesday.)\n\nJust so you recognise it: “*on* Monday” changes the form a little — *të hënën*, *të shtunën*. For now, stick to *Sot është …* and *Nesër është …*.",
+            "table": {
+              "headers": ["Albanian", "English"],
+              "rows": [
+                ["e hënë", "Monday"],
+                ["e martë", "Tuesday"],
+                ["e mërkurë", "Wednesday"],
+                ["e enjte", "Thursday"],
+                ["e premte", "Friday"],
+                ["e shtunë", "Saturday"],
+                ["e diel", "Sunday"]
+              ]
+            }
+          }
+        ],
+        "tip": "Typical mistake: reading “tre e gjysmë” as half past two. In Albanian the half is added to the hour you say: tre e gjysmë = 3:30. Only pa counts backwards: katër pa një çerek = 3:45."
+      },
+      "vocab": [
+        { "sq": "Sa është ora?", "en": "What time is it?", "pron": "sah UHSH-tuh OH-rah", "emoji": "🕒", "note": "orë = hour, ora = the hour / the time" },
+        { "sq": "gjysmë", "en": "half", "gender": "f", "pron": "GYÜS-muh", "note": "y = “ee” with rounded lips", "emoji": "🕞" },
+        { "sq": "çerek", "en": "quarter", "gender": "m", "pron": "cheh-REK", "emoji": "🕒" },
+        { "sq": "e hënë", "en": "Monday", "gender": "f", "pron": "eh HUH-nuh" },
+        { "sq": "e martë", "en": "Tuesday", "gender": "f", "pron": "eh MAR-tuh" },
+        { "sq": "e mërkurë", "en": "Wednesday", "gender": "f", "pron": "eh muhr-KOO-ruh" },
+        { "sq": "e enjte", "en": "Thursday", "gender": "f", "pron": "eh EHNY-teh" },
+        { "sq": "e premte", "en": "Friday", "gender": "f", "pron": "eh PREM-teh" },
+        { "sq": "e shtunë", "en": "Saturday", "gender": "f", "pron": "eh SHTOO-nuh" },
+        { "sq": "e diel", "en": "Sunday", "gender": "f", "pron": "eh DEE-el" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "How do you ask “What time is it?”",
+          "options": ["Kur është ora?", "Ku është ora?", "Sa është ora?"],
+          "answer": 2,
+          "explain": "Albanian asks “How much is the hour?”, so the question word is sa: Sa është ora?"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "e hënë", "en": "Monday" },
+            { "sq": "e martë", "en": "Tuesday" },
+            { "sq": "e mërkurë", "en": "Wednesday" },
+            { "sq": "e enjte", "en": "Thursday" },
+            { "sq": "e premte", "en": "Friday" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What time is it?",
+          "sq": "Ora është tre e gjysmë.",
+          "options": ["3:30", "2:30", "3:15"],
+          "answer": 0,
+          "explain": "e means “and”, so the half is added to the hour you hear: tre e gjysmë = three and a half = 3:30."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What time is it?",
+          "sq": "Ora është pesë pa një çerek.",
+          "options": ["5:15", "4:45", "5:45"],
+          "answer": 1,
+          "explain": "pa means “without”: you take a quarter away from five, which gives 4:45."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ora është dy e ___.",
+          "en": "It is half past two.",
+          "options": ["pa", "çerek", "gjysmë"],
+          "answer": 2,
+          "explain": "“Half” is gjysmë, and it is added with e: dy e gjysmë = 2:30. A quarter would be një çerek."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which two days are Saturday and Sunday?",
+          "options": ["e hënë dhe e martë", "e shtunë dhe e diel", "e enjte dhe e premte"],
+          "answer": 1,
+          "explain": "The week ends with e shtunë (Saturday) and e diel (Sunday). The other pairs are Monday–Tuesday and Thursday–Friday."
+        },
+        {
+          "type": "fill",
+          "sentence": "Sot është e martë. Nesër është ___.",
+          "en": "Today is Tuesday. Tomorrow is Wednesday.",
+          "options": ["e hënë", "e diel", "e mërkurë"],
+          "answer": 2,
+          "explain": "The day after e martë (Tuesday) is e mërkurë (Wednesday). E hënë is Monday and e diel is Sunday."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Ora është gjashtë pa një çerek” means 6:15.",
+          "answer": false,
+          "explain": "pa takes away: six minus a quarter is 5:45. For 6:15 you add with e: gjashtë e një çerek."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ha mëngjes ___ orën tetë.",
+          "en": "I have breakfast at eight o'clock.",
+          "options": ["në", "pa", "e"],
+          "answer": 0,
+          "explain": "“At” a time is në orën + number. Pa and e are only used between the hour and the minutes."
+        },
+        {
+          "type": "listen",
+          "sq": "Sa është ora?",
+          "en": "What time is it?",
+          "explain": "This is the fixed question for the time: sa (how much) + është (is) + ora (the hour)."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ora është shtatë e një çerek.",
+          "answer": "It is a quarter past seven",
+          "distractors": ["to", "half", "eight"],
+          "explain": "e adds to the hour, so shtatë e një çerek is seven and a quarter: a quarter past seven, 7:15."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Today is Saturday.",
+          "answer": "Sot është e shtunë",
+          "distractors": ["nesër", "diel", "ora"],
+          "explain": "Sot është + the day. Saturday is e shtunë — with the little word e and a small letter. E diel would be Sunday."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "It is half past ten.",
+          "answers": ["Ora është dhjetë e gjysmë", "Është ora dhjetë e gjysmë", "Është dhjetë e gjysmë", "Dhjetë e gjysmë"],
+          "explain": "Start with Ora është (or Është ora), then the hour dhjetë, then add the half with e: e gjysmë."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "at a quarter past six",
+          "answers": ["në orën gjashtë e një çerek", "në orën gjashtë e çerek", "në gjashtë e një çerek", "në gjashtë e çerek", "në orën gjashtë e pesëmbëdhjetë", "në orën 6 e një çerek", "në orën 6 e çerek"],
+          "explain": "“At” a time is në orën + the hour, and the quarter is added with e: në orën gjashtë e një çerek."
+        }
+      ]
+    },
+    {
+      "id": "u09l4",
+      "title": "My day: verbs in -hem",
+      "goal": "You can describe your whole day, from waking up to going to sleep, with times.",
+      "rule": {
+        "title": "Verbs that end in -hem",
+        "intro": "Some Albanian verbs end in **-hem** instead of -j. They usually describe something you do **to yourself**, something that happens **to you**, or something people do **with each other**: waking up, washing, getting dressed, meeting up. You already know one: **quhem** — “I am called”. This lesson gives you the whole pattern and then puts the unit together into one daily routine.",
+        "sections": [
+          {
+            "heading": "The pattern",
+            "body": "Take off **-hem** and add the ending for each person. The endings are the same for every verb of this kind.\n\nIf the part before the ending finishes in a consonant, the **h** drops: **vish-em** (I get dressed), vishesh, vishet, vishemi, visheni, vishen.",
+            "table": {
+              "headers": ["Person", "Ending", "zgjohem (wake up)", "lahem (wash)"],
+              "rows": [
+                ["unë", "-hem", "zgjohem", "lahem"],
+                ["ti", "-hesh", "zgjohesh", "lahesh"],
+                ["ai / ajo", "-het", "zgjohet", "lahet"],
+                ["ne", "-hemi", "zgjohemi", "lahemi"],
+                ["ju", "-heni", "zgjoheni", "laheni"],
+                ["ata / ato", "-hen", "zgjohen", "lahen"]
+              ]
+            },
+            "examples": [
+              { "sq": "Zgjohem në orën shtatë.", "en": "I wake up at seven o'clock." },
+              { "sq": "Si quhesh? — Quhem Besa.", "en": "What is your name? — My name is Besa.", "note": "Word for word: How are you called? — I am called Besa." },
+              { "sq": "Arta vishet.", "en": "Arta gets dressed." }
+            ]
+          },
+          {
+            "heading": "No extra word for “myself”",
+            "body": "English says “I wash **myself**”. In Albanian the ending already carries that meaning, so you add nothing: **lahem**.\n\n**takohem** means “to meet up”. The person you meet comes after **me** (with): *Takohem me Artën.*\n\n“Not” works as always — **nuk** (or s') right before the verb.",
+            "examples": [
+              { "sq": "Takohemi në orën pesë.", "en": "We meet at five o'clock." },
+              { "sq": "Nuk zgjohem herët.", "en": "I don't wake up early." },
+              { "sq": "Ata zgjohen vonë.", "en": "They wake up late." }
+            ]
+          },
+          {
+            "heading": "Putting your day together",
+            "body": "Now you can tell your whole day. Link the steps with **pastaj** (then, after that) and use **herët** (early) and **vonë** (late).",
+            "examples": [
+              { "sq": "Zgjohem herët, në orën gjashtë e gjysmë.", "en": "I wake up early, at half past six." },
+              { "sq": "Pastaj lahem dhe vishem.", "en": "Then I wash and get dressed." },
+              { "sq": "Në orën tetë ha mëngjes.", "en": "At eight o'clock I have breakfast." },
+              { "sq": "Në mbrëmje takohem me Artën.", "en": "In the evening I meet up with Arta." },
+              { "sq": "Nuk fle vonë.", "en": "I don't go to sleep late." }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: mixing up the last two forms. -heni is for ju (you, plural or polite), -hen is for ata/ato (they). And he/she always ends in -t: ai zgjohet, never “ai zgjohen”."
+      },
+      "vocab": [
+        { "sq": "zgjohem", "en": "to wake up (I wake up)", "pron": "ZGYO-hem", "emoji": "⏰" },
+        { "sq": "lahem", "en": "to wash oneself (I wash)", "pron": "LAH-hem", "emoji": "🚿" },
+        { "sq": "vishem", "en": "to get dressed (I get dressed)", "pron": "VEE-shem", "emoji": "👕" },
+        { "sq": "takohem", "en": "to meet up (I meet up)", "pron": "tah-KO-hem", "emoji": "🤝", "note": "takohem me … = I meet up with …" },
+        { "sq": "quhem", "en": "to be called (I am called, my name is)", "pron": "CHOO-hem", "emoji": "🏷️" },
+        { "sq": "herët", "en": "early", "pron": "HEH-ruht", "emoji": "🐓" },
+        { "sq": "vonë", "en": "late", "pron": "VO-nuh", "emoji": "🦉" },
+        { "sq": "pastaj", "en": "then, after that", "pron": "pahs-TAY", "emoji": "➡️" }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "zgjohem", "en": "I wake up" },
+            { "sq": "lahem", "en": "I wash (myself)" },
+            { "sq": "vishem", "en": "I get dressed" },
+            { "sq": "takohem", "en": "I meet up" },
+            { "sq": "quhem", "en": "my name is" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which answer fits this question?",
+          "sq": "Në ç'orë zgjohesh?",
+          "options": ["Quhem Arta.", "Zgjohem në orën shtatë.", "Zgjohem në Prishtinë."],
+          "answer": 1,
+          "explain": "Në ç'orë asks “at what time”, so the answer needs a time with në orën: “I wake up at seven o'clock.”"
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "herët", "en": "early" },
+            { "sq": "vonë", "en": "late" },
+            { "sq": "pastaj", "en": "then, after that" },
+            { "sq": "zgjohesh", "en": "you wake up" },
+            { "sq": "zgjohet", "en": "he / she wakes up" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "Ti ___ në orën shtatë.",
+          "en": "You wake up at seven o'clock.",
+          "options": ["zgjohesh", "zgjohem", "zgjohet"],
+          "answer": 0,
+          "explain": "With ti the ending is -hesh: ti zgjohesh. Zgjohem is for unë and zgjohet for ai/ajo."
+        },
+        {
+          "type": "fill",
+          "sentence": "Arta ___ dhe pastaj ha mëngjes.",
+          "en": "Arta gets dressed and then has breakfast.",
+          "options": ["vishem", "vishen", "vishet"],
+          "answer": 2,
+          "explain": "Arta is “she”, and the he/she form ends in -t: vishet. Vishem is “I”, vishen is “they”."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which form goes with ne (we)?",
+          "options": ["laheni", "lahemi", "lahen"],
+          "answer": 1,
+          "explain": "The “we” ending is -hemi: ne lahemi. Laheni is for ju and lahen for ata/ato."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Ata zgjohet vonë” is correct for “They wake up late”.",
+          "answer": false,
+          "explain": "With ata (they) the ending is -hen: Ata zgjohen vonë. Zgjohet is only for ai/ajo."
+        },
+        {
+          "type": "fill",
+          "sentence": "Si ___ ti? — Quhem Besa.",
+          "en": "What is your name? — My name is Besa.",
+          "options": ["quhem", "quhesh", "quhet"],
+          "answer": 1,
+          "explain": "The question is to ti, so the ending is -hesh: Si quhesh? The answer uses the unë form, quhem."
+        },
+        {
+          "type": "listen",
+          "sq": "Pastaj lahem dhe vishem.",
+          "en": "Then I wash and get dressed.",
+          "explain": "Both verbs are in the unë form of the -hem pattern (lahem, vishem). Pastaj means “then”."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ me Besën në orën pesë.",
+          "en": "We meet up with Besa at five o'clock.",
+          "options": ["takohen", "takoheni", "takohemi"],
+          "answer": 2,
+          "explain": "With ne (we) the ending is -hemi: takohemi. Takoheni is for ju and takohen for ata/ato."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ata nuk zgjohen herët.",
+          "answer": "They do not wake up early",
+          "distractors": ["late", "we", "sleep"],
+          "explain": "zgjohen is the “they” form of zgjohem, nuk makes it negative, and herët means “early” (vonë is “late”)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "I wake up at six o'clock.",
+          "answer": "Zgjohem në orën gjashtë",
+          "distractors": ["zgjohet", "ora", "pa"],
+          "explain": "The unë form is zgjohem, and “at” a time is në orën + number. No extra word for “up” or “myself” is needed."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "We wake up early.",
+          "answers": ["Zgjohemi herët", "Ne zgjohemi herët", "Herët zgjohemi", "Ne herët zgjohemi"],
+          "explain": "The “we” ending is -hemi: zgjohemi. “Early” is herët and usually comes after the verb."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "She doesn't wake up late.",
+          "answers": ["Ajo nuk zgjohet vonë", "Nuk zgjohet vonë", "Ajo s'zgjohet vonë", "S'zgjohet vonë"],
+          "explain": "The she form ends in -het: zgjohet. Nuk (or s') goes right before the verb, and “late” is vonë."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "Saturday on the boulevard",
+    "intro": "Genti meets Drita at a café on Mother Teresa Boulevard in Prishtinë.",
+    "lines": [
+      { "speaker": "Genti", "sq": "Mirëmëngjes, Drita! Sa është ora?", "en": "Good morning, Drita! What time is it?" },
+      { "speaker": "Drita", "sq": "Mirëmëngjes! Ora është nëntë e gjysmë.", "en": "Good morning! It's half past nine." },
+      { "speaker": "Genti", "sq": "Pse nuk punon sot?", "en": "Why aren't you working today?" },
+      { "speaker": "Drita", "sq": "Sepse sot është e shtunë. Nuk punoj.", "en": "Because today is Saturday. I'm not working." },
+      { "speaker": "Genti", "sq": "Në ç'orë zgjohesh çdo ditë?", "en": "At what time do you wake up every day?" },
+      { "speaker": "Drita", "sq": "Zgjohem në orën shtatë. Pastaj lahem, vishem dhe ha mëngjes.", "en": "I wake up at seven o'clock. Then I wash, get dressed and have breakfast." },
+      { "speaker": "Genti", "sq": "Unë zgjohem vonë dhe s'ha mëngjes. Pi një makiato.", "en": "I wake up late and don't have breakfast. I drink a macchiato." },
+      { "speaker": "Drita", "sq": "Dhe në mbrëmje? Lexon?", "en": "And in the evening? Do you read?" },
+      { "speaker": "Genti", "sq": "Jo, nuk lexoj. Takohem me Artën dhe shikojmë televizor.", "en": "No, I don't read. I meet up with Arta and we watch TV." },
+      { "speaker": "Drita", "sq": "Kur takohemi ne?", "en": "When are we meeting?" },
+      { "speaker": "Genti", "sq": "Nesër, në orën pesë, në bulevard.", "en": "Tomorrow, at five o'clock, on the boulevard." },
+      { "speaker": "Drita", "sq": "Shumë mirë. Takohemi nesër!", "en": "Very good. We'll meet tomorrow!" }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "What time is it when Genti and Drita meet?",
+        "options": ["8:30", "9:30", "9:15"],
+        "answer": 1,
+        "explain": "Drita says “Ora është nëntë e gjysmë”: nine and a half, so 9:30."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Drita is working today.",
+        "answer": false,
+        "explain": "She says “Sot është e shtunë. Nuk punoj” — today is Saturday and, with nuk, she is not working."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does Genti do in the evening?",
+        "options": ["He reads a book.", "He sleeps early.", "He meets Arta and they watch TV."],
+        "answer": 2,
+        "explain": "He says “Jo, nuk lexoj. Takohem me Artën dhe shikojmë televizor” — he does not read; he meets up with Arta and they watch TV."
+      },
+      {
+        "type": "mcq",
+        "prompt": "When will Drita and Genti meet again?",
+        "options": ["Tomorrow at five o'clock", "Today at five o'clock", "Tomorrow at seven o'clock"],
+        "answer": 0,
+        "explain": "Genti answers “Nesër, në orën pesë”: nesër is tomorrow and në orën pesë is at five o'clock."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "What does this sentence mean?",
+        "sq": "S'kam bukë.",
+        "options": ["I have bread.", "It is not bread.", "I don't have bread."],
+        "answer": 2,
+        "explain": "s' is the short form of nuk (not), glued to the verb: s'kam = nuk kam = I don't have."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ju ___ shumë.",
+        "en": "You (plural) sleep a lot.",
+        "options": ["fle", "flini", "flenë"],
+        "answer": 1,
+        "explain": "With ju the verb fle becomes flini. Fle is for unë, ti and ai/ajo; flenë is for ata/ato."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which answer fits this question?",
+        "sq": "Kur punon?",
+        "options": ["Nesër në mëngjes.", "Në Prishtinë.", "Arta."],
+        "answer": 0,
+        "explain": "kur asks “when”, so the answer must be a time: “Tomorrow in the morning.” A place would answer ku, a person kush."
+      },
+      {
+        "type": "fill",
+        "sentence": "___ shtëpi është e madhe?",
+        "en": "Which house is big?",
+        "options": ["Cili", "Cila", "Kush"],
+        "answer": 1,
+        "explain": "“Which” matches the noun's gender. Shtëpi is feminine, so it is cila; cili is for masculine nouns."
+      },
+      {
+        "type": "fill",
+        "sentence": "___ nuk ha mëngjes? — Sepse zgjohem vonë.",
+        "en": "Why don't you have breakfast? — Because I wake up late.",
+        "options": ["Kur", "Çfarë", "Pse"],
+        "answer": 2,
+        "explain": "The answer starts with sepse (because), so the question asks for a reason: pse (why)."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What time is it?",
+        "sq": "Ora është tetë e një çerek.",
+        "options": ["7:45", "8:30", "8:15"],
+        "answer": 2,
+        "explain": "e adds to the hour and një çerek is a quarter: eight and a quarter = 8:15."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What time is it?",
+        "sq": "Ora është dhjetë pa dhjetë.",
+        "options": ["9:50", "10:10", "10:50"],
+        "answer": 0,
+        "explain": "pa means “without”: ten minus ten minutes is 9:50. With e it would be 10:10."
+      },
+      {
+        "type": "truefalse",
+        "statement": "The day after e enjte is e premte.",
+        "answer": true,
+        "explain": "E enjte is Thursday and e premte is Friday, so Friday follows directly."
+      },
+      {
+        "type": "fill",
+        "sentence": "Genti ___ në orën gjashtë.",
+        "en": "Genti wakes up at six o'clock.",
+        "options": ["zgjohem", "zgjohet", "zgjohen"],
+        "answer": 1,
+        "explain": "Genti is “he”, and the he/she form of -hem verbs ends in -het: zgjohet."
+      },
+      {
+        "type": "fill",
+        "sentence": "Kur ___ ju me Artën?",
+        "en": "When are you (plural) meeting up with Arta?",
+        "options": ["takoheni", "takohemi", "takohen"],
+        "answer": 0,
+        "explain": "With ju the ending is -heni: takoheni. Takohemi is for ne and takohen for ata/ato."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Tre e gjysmë” means 2:30.",
+        "answer": false,
+        "explain": "The half is added to the hour you say: tre e gjysmë is three and a half, 3:30."
+      },
+      {
+        "type": "listen",
+        "sq": "Sot është e diel.",
+        "en": "Today is Sunday.",
+        "explain": "Sot është + the day. E diel is Sunday, written with the little word e and a small letter."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "Arta wakes up at seven o'clock.",
+        "answer": "Arta zgjohet në orën shtatë",
+        "distractors": ["zgjohem", "ora", "pa"],
+        "explain": "Arta is “she”, so the verb ends in -het: zgjohet. “At” a time is në orën + number."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Në mbrëmje nuk shikoj televizor.",
+        "answer": "In the evening I do not watch TV",
+        "distractors": ["morning", "read", "every"],
+        "explain": "në mbrëmje is “in the evening”, and nuk before shikoj makes it “I do not watch”."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "I don't sleep.",
+        "answers": ["Nuk fle", "Unë nuk fle", "S'fle", "Unë s'fle"],
+        "explain": "“Not” is nuk (or the short s'), placed right before the verb. The unë form of fle is fle."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "What time is it?",
+        "answers": ["Sa është ora", "Sa është ora tani", "Tani sa është ora", "Ç'orë është", "Çfarë ore është"],
+        "explain": "Albanian asks “How much is the hour?”: sa (how much) + është (is) + ora (the hour)."
+      }
+    ]
+  }
+}

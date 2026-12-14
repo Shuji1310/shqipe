@@ -1,0 +1,1710 @@
+{
+  "id": "u06",
+  "place": "Korçë",
+  "title": "Food and café",
+  "subtitle": "Present tense, ha · pi · dua, and the object form",
+  "emoji": "☕",
+  "color": "#c2571a",
+  "cefr": "A1",
+  "culture": {
+    "title": "Korçë: beer, serenades and the first school",
+    "emoji": "🍺",
+    "text": "Korçë, in the south-east of Albania, sits about 850 metres above sea level, so winters are cold and often snowy. A school teaching in the Albanian language, the Mësonjëtorja, opened here on 7 March 1887; it is generally regarded as the first secular school to teach in Albanian, and 7 March is still Teachers' Day in Albania. The Birra Korça brewery was founded in the city in 1928, and in summer Korçë holds a big beer festival. The city is also famous for its serenades, love songs sung with guitars and mandolins. A local dish to try is lakror, a thin pie traditionally baked under a metal lid covered with hot embers."
+  },
+  "lessons": [
+    {
+      "id": "u06l1",
+      "title": "I work, you work",
+      "goal": "You can say what you and other people do with verbs like punoj, jetoj, mësoj, shkoj and flas.",
+      "rule": {
+        "title": "Verbs change their ending",
+        "intro": "A verb is an action word: work, live, speak. In English the verb hardly changes (I work, you work, we work). In Albanian the **ending** of the verb changes to show WHO is doing the action. The good news: a huge group of verbs ends in **-oj** and they follow the same pattern.",
+        "sections": [
+          {
+            "heading": "The -oj pattern",
+            "body": "The dictionary form is the *I* form: **punoj** = I work. To talk about someone else, take off **-j** and add a new ending.\n\nThe same form covers *I work* and *I am working*. (To stress that something is happening right now, Albanians often put **po** in front: *po punoj*. You do not need it yet.)",
+            "table": {
+              "headers": [
+                "Who",
+                "Verb",
+                "English"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "punoj",
+                  "I work"
+                ],
+                [
+                  "ti",
+                  "punon",
+                  "you work (one person)"
+                ],
+                [
+                  "ai / ajo",
+                  "punon",
+                  "he / she works"
+                ],
+                [
+                  "ne",
+                  "punojmë",
+                  "we work"
+                ],
+                [
+                  "ju",
+                  "punoni",
+                  "you work (polite or several people)"
+                ],
+                [
+                  "ata / ato",
+                  "punojnë",
+                  "they work"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Unë punoj këtu.",
+                "en": "I work here."
+              },
+              {
+                "sq": "Ajo punon në Korçë.",
+                "en": "She works in Korçë."
+              },
+              {
+                "sq": "Ne punojmë këtu.",
+                "en": "We work here."
+              }
+            ]
+          },
+          {
+            "heading": "Same endings, other verbs",
+            "body": "**jetoj** (I live), **mësoj** (I learn) and **shkoj** (I go) work exactly like punoj: jetoj, jeton, jeton, jetojmë, jetoni, jetojnë.\n\nBecause the ending already shows who is acting, you can leave out the pronoun: **Jetoj në Tiranë** = *I live in Tirana*. The little word **në** means *in* (and *to* after shkoj).",
+            "examples": [
+              {
+                "sq": "Jetoj në Tiranë.",
+                "en": "I live in Tirana."
+              },
+              {
+                "sq": "Ata mësojnë shqip.",
+                "en": "They learn Albanian."
+              },
+              {
+                "sq": "Ne shkojmë në Korçë.",
+                "en": "We go to Korçë."
+              }
+            ]
+          },
+          {
+            "heading": "The odd one: flas",
+            "body": "**flas** (I speak) does not end in -oj and changes its middle vowel. Learn it as a set.",
+            "table": {
+              "headers": [
+                "Who",
+                "Verb",
+                "English"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "flas",
+                  "I speak"
+                ],
+                [
+                  "ti",
+                  "flet",
+                  "you speak"
+                ],
+                [
+                  "ai / ajo",
+                  "flet",
+                  "he / she speaks"
+                ],
+                [
+                  "ne",
+                  "flasim",
+                  "we speak"
+                ],
+                [
+                  "ju",
+                  "flisni",
+                  "you speak (polite / plural)"
+                ],
+                [
+                  "ata / ato",
+                  "flasin",
+                  "they speak"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Unë flas shqip.",
+                "en": "I speak Albanian."
+              },
+              {
+                "sq": "Ajo flet anglisht.",
+                "en": "She speaks English."
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: using the dictionary form for everybody (“ti punoj”). Only **unë** takes -oj. **Ti** and **ai/ajo** share one form: punon. And watch one letter: ne puno**jmë** (we), ata puno**jnë** (they)."
+      },
+      "vocab": [
+        {
+          "sq": "punoj",
+          "en": "to work (I work)",
+          "pron": "poo-NOY",
+          "emoji": "💼"
+        },
+        {
+          "sq": "jetoj",
+          "en": "to live (I live)",
+          "pron": "yeh-TOY",
+          "emoji": "🏠"
+        },
+        {
+          "sq": "mësoj",
+          "en": "to learn (I learn)",
+          "pron": "muh-SOY",
+          "emoji": "📖"
+        },
+        {
+          "sq": "shkoj",
+          "en": "to go (I go)",
+          "pron": "SHKOY",
+          "emoji": "🚶"
+        },
+        {
+          "sq": "flas",
+          "en": "to speak (I speak)",
+          "pron": "FLAHS",
+          "emoji": "🗣️",
+          "note": "Irregular: flas, flet, flet, flasim, flisni, flasin."
+        },
+        {
+          "sq": "shqip",
+          "en": "Albanian (the language)",
+          "pron": "SHCHEEP",
+          "emoji": "🇦🇱"
+        },
+        {
+          "sq": "anglisht",
+          "en": "English (the language)",
+          "pron": "ahn-GLEESHT",
+          "emoji": "🇬🇧"
+        },
+        {
+          "sq": "këtu",
+          "en": "here",
+          "pron": "kuh-TOO",
+          "emoji": "📍"
+        },
+        {
+          "sq": "në",
+          "en": "in, to",
+          "pron": "nuh",
+          "emoji": "➡️"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this verb mean?",
+          "sq": "punoj",
+          "options": [
+            "I work",
+            "I live",
+            "I speak"
+          ],
+          "answer": 0,
+          "explain": "Punoj is the dictionary form, and the ending -oj tells you that “I” is the one acting: I work."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "punoj",
+              "en": "I work"
+            },
+            {
+              "sq": "jetoj",
+              "en": "I live"
+            },
+            {
+              "sq": "mësoj",
+              "en": "I learn"
+            },
+            {
+              "sq": "shkoj",
+              "en": "I go"
+            },
+            {
+              "sq": "flas",
+              "en": "I speak"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which form of “punoj” goes with “ne” (we)?",
+          "options": [
+            "punon",
+            "punojmë",
+            "punojnë"
+          ],
+          "answer": 1,
+          "explain": "The “we” ending is -jmë: ne punojmë. Punon is for ti/ai/ajo and punojnë is for ata/ato."
+        },
+        {
+          "type": "fill",
+          "sentence": "Unë ___ në Korçë.",
+          "en": "I live in Korçë.",
+          "options": [
+            "jeton",
+            "jetojmë",
+            "jetoj"
+          ],
+          "answer": 2,
+          "explain": "With unë the verb keeps its dictionary ending -oj: unë jetoj. Jeton is for ti/ai/ajo, jetojmë for ne."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Ti punon” and “ai punon” use the same verb form.",
+          "answer": true,
+          "explain": "In the -oj pattern, ti and ai/ajo both take the ending -on. The pronoun tells you who is meant."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ata ___ shqip.",
+          "en": "They learn Albanian.",
+          "options": [
+            "mësojnë",
+            "mëson",
+            "mësoni"
+          ],
+          "answer": 0,
+          "explain": "Ata (they) needs the ending -jnë: mësojnë. Mëson is for one person, mësoni goes with ju."
+        },
+        {
+          "type": "listen",
+          "sq": "Unë flas shqip.",
+          "en": "I speak Albanian.",
+          "explain": "Flas is the “I” form of the irregular verb flas (flas, flet, flet, flasim, flisni, flasin)."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence means “She speaks English”?",
+          "options": [
+            "Ajo flas anglisht.",
+            "Ajo flet anglisht.",
+            "Ajo flasin anglisht."
+          ],
+          "answer": 1,
+          "explain": "Flas is irregular: for ai/ajo the form is flet. Flas is only for unë, flasin for ata/ato."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ju ___ anglisht.",
+          "en": "You (plural) speak English.",
+          "options": [
+            "flasim",
+            "flasin",
+            "flisni"
+          ],
+          "answer": 2,
+          "explain": "With ju the irregular verb flas becomes flisni — the vowel changes to i. Flasim is “we speak”, flasin “they speak”."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence means “We go to Korçë”?",
+          "options": [
+            "Ne shkojmë në Korçë.",
+            "Ne shkojnë në Korçë.",
+            "Ne shkoni në Korçë."
+          ],
+          "answer": 0,
+          "explain": "Shkoj follows the -oj pattern, and “we” takes -jmë: ne shkojmë. Shkojnë is for “they”, shkoni for ju."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ai punon këtu.",
+          "answer": "He works here",
+          "distractors": [
+            "She",
+            "lives",
+            "work"
+          ],
+          "explain": "Ai = he, and punon is the he/she form of punoj (ending -on). Këtu means here."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Ne jetojmë këtu.",
+          "answers": [
+            "We live here",
+            "We are living here"
+          ],
+          "explain": "The ending -jmë marks “we”: jetojmë = we live. The same Albanian form can be translated “we live” or “we are living”."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "They speak Albanian.",
+          "answer": "Ata flasin shqip",
+          "distractors": [
+            "flet",
+            "flasim",
+            "anglisht"
+          ],
+          "explain": "The “they” form of the irregular verb flas is flasin. Flet is for ti/ai/ajo and flasim is for ne."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I am learning Albanian.",
+          "answers": [
+            "Unë mësoj shqip",
+            "Mësoj shqip",
+            "Unë po mësoj shqip",
+            "Po mësoj shqip",
+            "Unë mësoj shqipen",
+            "Mësoj shqipen",
+            "Po mësoj shqipen",
+            "Unë po mësoj shqipen"
+          ],
+          "explain": "The plain present mësoj covers both “I learn” and “I am learning”. The -oj ending already means “I”, so unë is optional (po mësoj is also accepted)."
+        }
+      ]
+    },
+    {
+      "id": "u06l2",
+      "title": "Eating and drinking",
+      "goal": "You can say what people eat and drink with ha and pi.",
+      "rule": {
+        "title": "Two tiny verbs: ha and pi",
+        "intro": "**ha** (I eat) and **pi** (I drink) are two of the shortest and most useful verbs in Albanian. They do not follow the -oj pattern, but they are easy: for *I*, *you* and *he/she* the verb does not change at all.",
+        "sections": [
+          {
+            "heading": "ha — to eat, pi — to drink",
+            "body": "Only the plural forms get an ending. They are the endings you already met in punoj**më**, puno**ni**, punoj**në** — just without the j.",
+            "table": {
+              "headers": [
+                "Who",
+                "eat",
+                "drink"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "ha",
+                  "pi"
+                ],
+                [
+                  "ti",
+                  "ha",
+                  "pi"
+                ],
+                [
+                  "ai / ajo",
+                  "ha",
+                  "pi"
+                ],
+                [
+                  "ne",
+                  "hamë",
+                  "pimë"
+                ],
+                [
+                  "ju",
+                  "hani",
+                  "pini"
+                ],
+                [
+                  "ata / ato",
+                  "hanë",
+                  "pinë"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Unë ha bukë.",
+                "en": "I eat bread."
+              },
+              {
+                "sq": "Ajo pi çaj.",
+                "en": "She drinks tea."
+              },
+              {
+                "sq": "Ne hamë mish.",
+                "en": "We eat meat."
+              },
+              {
+                "sq": "Ata pinë kafe.",
+                "en": "They drink coffee."
+              }
+            ]
+          },
+          {
+            "heading": "Food words stay plain",
+            "body": "When you talk about food or drink in general, just put the plain word after the verb — no ending and no word for *some*: **Pi ujë** = *I drink water*, **Ha djathë** = *I eat cheese*.\n\nJoin two things with **dhe** (and): **bukë dhe djathë**.\n\nCareful: **ujë** (water) and **djathë** (cheese) end in -ë but are masculine: *uji*, *djathi*.",
+            "examples": [
+              {
+                "sq": "Ha bukë dhe djathë.",
+                "en": "I eat bread and cheese."
+              },
+              {
+                "sq": "Ata pinë qumësht.",
+                "en": "They drink milk."
+              },
+              {
+                "sq": "Ju hani byrek.",
+                "en": "You (plural) eat byrek."
+              }
+            ]
+          }
+        ],
+        "tip": "Because ha and pi look the same for unë, ti and ai/ajo, keep the pronoun when it is not clear who you mean: **Ti pi kafe, unë pi çaj.** Typical mistake: mixing up ha**më** (we) and ha**në** (they) — remember *m* as in “me and my friends”."
+      },
+      "vocab": [
+        {
+          "sq": "ha",
+          "en": "to eat (I eat)",
+          "pron": "HAH",
+          "emoji": "🍽️",
+          "note": "ha, ha, ha, hamë, hani, hanë"
+        },
+        {
+          "sq": "pi",
+          "en": "to drink (I drink)",
+          "pron": "PEE",
+          "emoji": "🥤",
+          "note": "pi, pi, pi, pimë, pini, pinë"
+        },
+        {
+          "sq": "bukë",
+          "en": "bread",
+          "gender": "f",
+          "pron": "BOO-kuh",
+          "emoji": "🍞"
+        },
+        {
+          "sq": "ujë",
+          "en": "water",
+          "gender": "m",
+          "pron": "OO-yuh",
+          "emoji": "💧",
+          "note": "Masculine although it ends in -ë: uji = the water."
+        },
+        {
+          "sq": "kafe",
+          "en": "coffee",
+          "gender": "f",
+          "pron": "kah-FEH",
+          "emoji": "☕"
+        },
+        {
+          "sq": "çaj",
+          "en": "tea",
+          "gender": "m",
+          "pron": "CHAI",
+          "emoji": "🍵"
+        },
+        {
+          "sq": "qumësht",
+          "en": "milk",
+          "gender": "m",
+          "pron": "CHOO-muhsht",
+          "emoji": "🥛"
+        },
+        {
+          "sq": "mish",
+          "en": "meat",
+          "gender": "m",
+          "pron": "MEESH",
+          "emoji": "🥩"
+        },
+        {
+          "sq": "djathë",
+          "en": "cheese",
+          "gender": "m",
+          "pron": "DYAH-thuh",
+          "emoji": "🧀",
+          "note": "Masculine although it ends in -ë: djathi = the cheese."
+        },
+        {
+          "sq": "byrek",
+          "en": "byrek (savoury pie)",
+          "gender": "m",
+          "pron": "bew-REK",
+          "emoji": "🥧",
+          "note": "Thin layers of pastry filled with cheese, meat or spinach."
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What is this?",
+          "sq": "bukë",
+          "options": [
+            "bread",
+            "water",
+            "cheese"
+          ],
+          "answer": 0,
+          "explain": "Bukë means bread. It is a feminine word: buka = the bread."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "ujë",
+              "en": "water"
+            },
+            {
+              "sq": "kafe",
+              "en": "coffee"
+            },
+            {
+              "sq": "çaj",
+              "en": "tea"
+            },
+            {
+              "sq": "qumësht",
+              "en": "milk"
+            },
+            {
+              "sq": "mish",
+              "en": "meat"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "djathë",
+              "en": "cheese"
+            },
+            {
+              "sq": "byrek",
+              "en": "savoury pie"
+            },
+            {
+              "sq": "bukë",
+              "en": "bread"
+            },
+            {
+              "sq": "ha",
+              "en": "I eat"
+            },
+            {
+              "sq": "pi",
+              "en": "I drink"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which form of “ha” goes with “ne” (we)?",
+          "options": [
+            "ha",
+            "hanë",
+            "hamë"
+          ],
+          "answer": 2,
+          "explain": "The “we” ending is -më: ne hamë. Ha is for one person and hanë is for ata/ato (they)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ata ___ kafe.",
+          "en": "They drink coffee.",
+          "options": [
+            "pi",
+            "pinë",
+            "pimë"
+          ],
+          "answer": 1,
+          "explain": "Ata (they) takes the ending -në: pinë. Pimë would be “we drink”, and pi is only for one person."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Ne hanë bukë” is the correct way to say “We eat bread”.",
+          "answer": false,
+          "explain": "Ne (we) needs the ending -më: Ne hamë bukë. Hanë, with -në, belongs to ata/ato (they)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ju ___ mish.",
+          "en": "You (plural) eat meat.",
+          "options": [
+            "hani",
+            "hamë",
+            "ha"
+          ],
+          "answer": 0,
+          "explain": "Ju takes the ending -ni, just as in punoni: ju hani."
+        },
+        {
+          "type": "listen",
+          "sq": "Ne pimë çaj.",
+          "en": "We drink tea.",
+          "explain": "Pimë is the “we” form of pi (ending -më). Çaj stays plain because we speak about tea in general."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence means “She eats cheese”?",
+          "options": [
+            "Ajo pi djathë.",
+            "Ajo hanë djathë.",
+            "Ajo ha djathë."
+          ],
+          "answer": 2,
+          "explain": "For one person the verb is simply ha: ajo ha. Pi means drink, and hanë is the “they” form."
+        },
+        {
+          "type": "fill",
+          "sentence": "Unë ___ ujë.",
+          "en": "I drink water.",
+          "options": [
+            "pi",
+            "ha",
+            "pimë"
+          ],
+          "answer": 0,
+          "explain": "Drink is pi, and with unë it gets no ending. Ha means eat, and pimë is the “we” form."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ne hamë bukë dhe djathë.",
+          "answer": "We eat bread and cheese",
+          "distractors": [
+            "drink",
+            "They",
+            "milk"
+          ],
+          "explain": "Hamë has the “we” ending -më, so the sentence is about us. Bukë = bread, djathë = cheese, dhe = and."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Ata pinë qumësht.",
+          "answers": [
+            "They drink milk",
+            "They are drinking milk"
+          ],
+          "explain": "Pinë has the “they” ending -në. Qumësht (milk) stays plain after the verb."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "I eat byrek and drink tea.",
+          "answer": "Unë ha byrek dhe pi çaj",
+          "distractors": [
+            "hamë",
+            "pimë",
+            "kafe"
+          ],
+          "explain": "With unë, ha and pi take no ending. Hamë and pimë are the “we” forms."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "They eat meat.",
+          "answers": [
+            "Ata hanë mish",
+            "Ato hanë mish",
+            "Hanë mish"
+          ],
+          "explain": "“They” takes the ending -në: hanë. The food word mish stays plain when you speak in general."
+        }
+      ]
+    },
+    {
+      "id": "u06l3",
+      "title": "I want a coffee, please",
+      "goal": "You can order food and drink with dua, and say what you want it with or without.",
+      "rule": {
+        "title": "Ordering with dua",
+        "intro": "**dua** means *I want*. It is a normal way to order in an Albanian café — just add **ju lutem** (please) to keep it polite. Dua is irregular, so learn its six forms as a set.",
+        "sections": [
+          {
+            "heading": "dua — to want",
+            "body": "Notice that **do** serves both *you want* (ti) and *he/she wants*.",
+            "table": {
+              "headers": [
+                "Who",
+                "Verb",
+                "English"
+              ],
+              "rows": [
+                [
+                  "unë",
+                  "dua",
+                  "I want"
+                ],
+                [
+                  "ti",
+                  "do",
+                  "you want (one person, friendly)"
+                ],
+                [
+                  "ai / ajo",
+                  "do",
+                  "he / she wants"
+                ],
+                [
+                  "ne",
+                  "duam",
+                  "we want"
+                ],
+                [
+                  "ju",
+                  "doni",
+                  "you want (polite or several people)"
+                ],
+                [
+                  "ata / ato",
+                  "duan",
+                  "they want"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Dua një kafe, ju lutem.",
+                "en": "I want a coffee, please."
+              },
+              {
+                "sq": "Ajo do një mollë.",
+                "en": "She wants an apple."
+              },
+              {
+                "sq": "Ne duam fruta.",
+                "en": "We want fruit."
+              }
+            ]
+          },
+          {
+            "heading": "Dua një … — the word does not change",
+            "body": "After **një** (a / one) the food word stays exactly as it is in the dictionary: **një supë**, **një sallatë**, **një çaj**. Nothing is added.\n\nTo ask someone what they want, start with **çfarë** (what):\n\n**Çfarë do?** — to a friend or a child (ti)\n\n**Çfarë doni?** — to a stranger, a customer, or several people (ju)",
+            "examples": [
+              {
+                "sq": "Çfarë doni?",
+                "en": "What would you like? (polite)"
+              },
+              {
+                "sq": "Dua një supë, ju lutem.",
+                "en": "I want a soup, please."
+              }
+            ]
+          },
+          {
+            "heading": "me and pa — with and without",
+            "body": "**me** = with, **pa** = without. When you say what your food or drink comes with (or without), the word after them stays plain, with no ending.",
+            "examples": [
+              {
+                "sq": "kafe me sheqer",
+                "en": "coffee with sugar"
+              },
+              {
+                "sq": "çaj pa sheqer",
+                "en": "tea without sugar"
+              },
+              {
+                "sq": "Dua një kafe me qumësht.",
+                "en": "I want a coffee with milk."
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: saying “Çfarë do?” to a waiter or a stranger. That is the friendly ti form. With people you do not know, use **doni**. A waiter will normally use the ju form with you: **Çfarë doni?**"
+      },
+      "vocab": [
+        {
+          "sq": "dua",
+          "en": "to want (I want)",
+          "pron": "DOO-ah",
+          "emoji": "🙋",
+          "note": "dua, do, do, duam, doni, duan"
+        },
+        {
+          "sq": "çfarë",
+          "en": "what",
+          "pron": "CHFAH-ruh",
+          "emoji": "❓"
+        },
+        {
+          "sq": "peshk",
+          "en": "fish",
+          "gender": "m",
+          "pron": "PESHK",
+          "emoji": "🐟"
+        },
+        {
+          "sq": "supë",
+          "en": "soup",
+          "gender": "f",
+          "pron": "SOO-puh",
+          "emoji": "🍲"
+        },
+        {
+          "sq": "sallatë",
+          "en": "salad",
+          "gender": "f",
+          "pron": "sah-LLAH-tuh",
+          "emoji": "🥗"
+        },
+        {
+          "sq": "mollë",
+          "en": "apple",
+          "gender": "f",
+          "pron": "MOH-lluh",
+          "emoji": "🍎"
+        },
+        {
+          "sq": "fruta",
+          "en": "fruit",
+          "pron": "FROO-tah",
+          "emoji": "🍇",
+          "note": "A plural word: fruits."
+        },
+        {
+          "sq": "sheqer",
+          "en": "sugar",
+          "gender": "m",
+          "pron": "sheh-CHEHR",
+          "emoji": "🍬"
+        },
+        {
+          "sq": "me",
+          "en": "with",
+          "pron": "MEH",
+          "emoji": "➕"
+        },
+        {
+          "sq": "pa",
+          "en": "without",
+          "pron": "PAH",
+          "emoji": "➖"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Dua një kafe.",
+          "options": [
+            "I drink a coffee.",
+            "I want a coffee.",
+            "I have a coffee."
+          ],
+          "answer": 1,
+          "explain": "Dua is the “I” form of the verb to want. “I drink” would be pi and “I have” would be kam."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "peshk",
+              "en": "fish"
+            },
+            {
+              "sq": "supë",
+              "en": "soup"
+            },
+            {
+              "sq": "sallatë",
+              "en": "salad"
+            },
+            {
+              "sq": "mollë",
+              "en": "apple"
+            },
+            {
+              "sq": "fruta",
+              "en": "fruit"
+            }
+          ]
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "dua",
+              "en": "I want"
+            },
+            {
+              "sq": "çfarë",
+              "en": "what"
+            },
+            {
+              "sq": "me",
+              "en": "with"
+            },
+            {
+              "sq": "pa",
+              "en": "without"
+            },
+            {
+              "sq": "sheqer",
+              "en": "sugar"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "A waiter politely asks one customer what they want. What does he say?",
+          "options": [
+            "Çfarë doni?",
+            "Çfarë do?",
+            "Çfarë duan?"
+          ],
+          "answer": 0,
+          "explain": "To a stranger you use the polite ju form: doni. Do is the friendly ti form, and duan means “they want”."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ një sallatë.",
+          "en": "We want a salad.",
+          "options": [
+            "duan",
+            "doni",
+            "duam"
+          ],
+          "answer": 2,
+          "explain": "The “we” form of dua is duam. Duan is for ata/ato and doni for ju."
+        },
+        {
+          "type": "truefalse",
+          "statement": "In “kafe me sheqer” and “çaj pa sheqer”, the word after “me” / “pa” gets no ending.",
+          "answer": true,
+          "explain": "When you say what something comes with or without, me and pa are followed by the plain word: me sheqer, pa qumësht."
+        },
+        {
+          "type": "fill",
+          "sentence": "Dua një çaj ___ sheqer.",
+          "en": "I want a tea without sugar.",
+          "options": [
+            "me",
+            "pa",
+            "dhe"
+          ],
+          "answer": 1,
+          "explain": "Without is pa. Me means with and dhe means and."
+        },
+        {
+          "type": "listen",
+          "sq": "Dua një supë, ju lutem.",
+          "en": "I want a soup, please.",
+          "explain": "Dua një + the plain word is the standard way to order; ju lutem (please) makes it polite."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence means “They want fish”?",
+          "options": [
+            "Ata duam peshk.",
+            "Ata doni peshk.",
+            "Ata duan peshk."
+          ],
+          "answer": 2,
+          "explain": "Ata (they) takes duan. Duam, with m, is the “we” form and doni goes with ju."
+        },
+        {
+          "type": "fill",
+          "sentence": "Agim, çfarë ___?",
+          "en": "Agim, what do you want? (to a friend)",
+          "options": [
+            "do",
+            "doni",
+            "dua"
+          ],
+          "answer": 0,
+          "explain": "To a friend you use the ti form of dua, which is do. Doni is for strangers or several people; dua means “I want”."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ajo do një mollë.",
+          "answer": "She wants an apple",
+          "distractors": [
+            "He",
+            "eats",
+            "want"
+          ],
+          "explain": "Ajo = she, and do is the he/she form of dua. Një mollë = an apple; the word stays plain after një."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Ne duam fruta.",
+          "answers": [
+            "We want fruit",
+            "We want fruits",
+            "We want some fruit"
+          ],
+          "explain": "Duam is the “we” form of dua. Fruta is a plural word that English usually translates simply as fruit."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "I want a coffee with sugar.",
+          "answer": "Dua një kafe me sheqer",
+          "distractors": [
+            "pa",
+            "do",
+            "duam"
+          ],
+          "explain": "Dua = I want, and after një and after me the words stay plain: një kafe, me sheqer. Pa would mean without."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "What do you want? (polite)",
+          "answers": [
+            "Çfarë doni",
+            "Çfarë doni ju",
+            "Ju çfarë doni",
+            "Ç'doni",
+            "Çfarë dëshironi",
+            "Çka doni"
+          ],
+          "explain": "Polite “you” is ju, and the ju form of dua is doni. Questions about things start with çfarë (what)."
+        }
+      ]
+    },
+    {
+      "id": "u06l4",
+      "title": "The beer, the bill",
+      "goal": "You can say that you eat, drink or want THE thing, and ask for the bill in a café.",
+      "rule": {
+        "title": "The “the” ending changes for the object",
+        "intro": "In Shkodër you learned that *the* is an ending: **djathi** (the cheese), **buka** (the bread). That form is for the **subject** — the one doing something. When the thing is the **object** — what you eat, drink or want — the ending changes a little. Grammar books call this object form the *accusative*.",
+        "sections": [
+          {
+            "heading": "Masculine: add -n",
+            "body": "Take the *the* form and add **-n**. So **-i** becomes **-in** and **-u** becomes **-un**.",
+            "table": {
+              "headers": [
+                "Plain",
+                "the … (subject)",
+                "the … (object)"
+              ],
+              "rows": [
+                [
+                  "djathë",
+                  "djathi",
+                  "djathin"
+                ],
+                [
+                  "çaj",
+                  "çaji",
+                  "çajin"
+                ],
+                [
+                  "mish",
+                  "mishi",
+                  "mishin"
+                ],
+                [
+                  "peshk",
+                  "peshku",
+                  "peshkun"
+                ],
+                [
+                  "byrek",
+                  "byreku",
+                  "byrekun"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Djathi është këtu.",
+                "en": "The cheese is here.",
+                "note": "subject"
+              },
+              {
+                "sq": "Ai ha djathin.",
+                "en": "He eats the cheese.",
+                "note": "object"
+              },
+              {
+                "sq": "Ne hamë peshkun.",
+                "en": "We eat the fish."
+              }
+            ]
+          },
+          {
+            "heading": "Feminine: -n or -në",
+            "body": "Words that end in **-ë**: add **-n**, so the word ends in **-ën** (bukë → bukën).\n\nWords that end in an unstressed **-e**: also just add **-n** (akullore → akulloren).\n\nWords that end in a stressed vowel take **-në**: **llogari** (bill) → llogarinë. The word *kafe* belongs here too: careful Albanian says *kafenë*, though in everyday speech you will often hear *kafen*.",
+            "table": {
+              "headers": [
+                "Plain",
+                "the … (subject)",
+                "the … (object)"
+              ],
+              "rows": [
+                [
+                  "bukë",
+                  "buka",
+                  "bukën"
+                ],
+                [
+                  "supë",
+                  "supa",
+                  "supën"
+                ],
+                [
+                  "birrë",
+                  "birra",
+                  "birrën"
+                ],
+                [
+                  "verë",
+                  "vera",
+                  "verën"
+                ],
+                [
+                  "akullore",
+                  "akullorja",
+                  "akulloren"
+                ],
+                [
+                  "llogari",
+                  "llogaria",
+                  "llogarinë"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Ajo pi verën.",
+                "en": "She drinks the wine."
+              },
+              {
+                "sq": "Dua bukën.",
+                "en": "I want the bread."
+              },
+              {
+                "sq": "Llogarinë, ju lutem.",
+                "en": "The bill, please."
+              }
+            ]
+          },
+          {
+            "heading": "A coffee or the coffee?",
+            "body": "After **një** nothing changes — the object form is only for *the*.\n\n**Dua një birrë.** = I want a beer.\n\n**Dua birrën.** = I want the beer.\n\nHandy café phrase: **një gotë ujë** = a glass of water. Albanian needs no word for *of* here.",
+            "examples": [
+              {
+                "sq": "Dua një gotë verë.",
+                "en": "I want a glass of wine."
+              },
+              {
+                "sq": "Kamerieri punon në kafene.",
+                "en": "The waiter works in a café.",
+                "note": "subject, so no -n"
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: using the subject form for the thing you want — “Dua buka”. Ask yourself: is it doing the action, or is the action done to it? If it is being eaten, drunk or wanted, it needs the **n**: Dua buk**ën**."
+      },
+      "vocab": [
+        {
+          "sq": "birrë",
+          "en": "beer",
+          "gender": "f",
+          "pron": "BEE-rruh",
+          "emoji": "🍺"
+        },
+        {
+          "sq": "verë",
+          "en": "wine",
+          "gender": "f",
+          "pron": "VEH-ruh",
+          "emoji": "🍷"
+        },
+        {
+          "sq": "akullore",
+          "en": "ice cream",
+          "gender": "f",
+          "pron": "ah-koo-LLOH-reh",
+          "emoji": "🍨"
+        },
+        {
+          "sq": "llogari",
+          "en": "bill",
+          "gender": "f",
+          "pron": "llo-gah-REE",
+          "emoji": "🧾",
+          "note": "Object form: llogarinë."
+        },
+        {
+          "sq": "kamerier",
+          "en": "waiter",
+          "gender": "m",
+          "pron": "kah-meh-ree-EHR",
+          "emoji": "🤵"
+        },
+        {
+          "sq": "kafene",
+          "en": "café",
+          "gender": "f",
+          "pron": "kah-feh-NEH",
+          "emoji": "🏪"
+        },
+        {
+          "sq": "gotë",
+          "en": "glass",
+          "gender": "f",
+          "pron": "GOH-tuh",
+          "emoji": "🥛",
+          "note": "një gotë ujë = a glass of water"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "birrë",
+              "en": "beer"
+            },
+            {
+              "sq": "verë",
+              "en": "wine"
+            },
+            {
+              "sq": "akullore",
+              "en": "ice cream"
+            },
+            {
+              "sq": "llogari",
+              "en": "bill"
+            },
+            {
+              "sq": "gotë",
+              "en": "glass"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You are in a kafene (café) and want to pay. What do you say?",
+          "options": [
+            "Çfarë doni?",
+            "Llogarinë, ju lutem.",
+            "Dua një llogarinë."
+          ],
+          "answer": 1,
+          "explain": "You ask for THE bill, and it is the thing you want, so llogari takes the object ending: llogarinë. After një the ending would be wrong."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Kamerieri ha bukën.",
+          "options": [
+            "The waiter eats the bread.",
+            "The waiter eats bread.",
+            "The waiter wants the bread."
+          ],
+          "answer": 0,
+          "explain": "Bukën is the object form of buka (the bread): -ën means “the”. Plain “bread” would be bukë, and ha means eats."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ai ha ___.",
+          "en": "He eats the cheese.",
+          "options": [
+            "djathi",
+            "djathin",
+            "djathë"
+          ],
+          "answer": 1,
+          "explain": "The cheese is what is eaten, so it needs the object form: djathi + n = djathin. Djathi is only for the subject."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Dua buka” is the correct way to say “I want the bread”.",
+          "answer": false,
+          "explain": "Buka is the subject form. The bread is the thing wanted, so it takes the object ending -ën: Dua bukën."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne pimë ___.",
+          "en": "We drink the wine.",
+          "options": [
+            "vera",
+            "verë",
+            "verën"
+          ],
+          "answer": 2,
+          "explain": "The wine is what is drunk, so it needs the object form: feminine words in -ë add -n, verë → verën. Vera is the subject form and plain verë would just be “wine”."
+        },
+        {
+          "type": "listen",
+          "sq": "Llogarinë, ju lutem.",
+          "en": "The bill, please.",
+          "explain": "Llogarinë is the object form of llogaria (the bill): you are asking for it, so it gets -në."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is the object form of “peshku” (the fish)?",
+          "options": [
+            "peshkin",
+            "peshkun",
+            "peshkën"
+          ],
+          "answer": 1,
+          "explain": "Masculine words just add -n to the “the” form: peshku → peshkun. Peshkin is wrong because the “the” form is peshku, not peshki."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ata duan ___.",
+          "en": "They want the ice cream.",
+          "options": [
+            "akulloren",
+            "akullorja",
+            "akullore"
+          ],
+          "answer": 0,
+          "explain": "Akullore ends in an unstressed -e, so the object form simply adds -n: akulloren. Akullorja is the subject form."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence correctly says “The waiter works in a café”?",
+          "options": [
+            "Kamerierin punon në kafene.",
+            "Kamerier punojnë në kafene.",
+            "Kamerieri punon në kafene."
+          ],
+          "answer": 2,
+          "explain": "The waiter is the one doing the action (the subject), so he keeps the normal “the” ending -i. The -in form is only for objects."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Dua një gotë verë, ju lutem.",
+          "answer": "I want a glass of wine please",
+          "distractors": [
+            "beer",
+            "the",
+            "bill"
+          ],
+          "explain": "Një gotë verë = a glass of wine: Albanian uses no word for “of”. After një the words stay plain."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Ajo pi birrën.",
+          "answers": [
+            "She drinks the beer",
+            "She is drinking the beer"
+          ],
+          "explain": "Birrën is the object form of birra: the ending -ën means “the” for a feminine thing that is being drunk."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We eat the soup and the fish.",
+          "answer": "Ne hamë supën dhe peshkun",
+          "distractors": [
+            "supa",
+            "peshku",
+            "peshkin"
+          ],
+          "explain": "Both things are eaten, so both take the object form: feminine supë → supën, masculine peshku → peshkun."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I want the bill.",
+          "answers": [
+            "Dua llogarinë",
+            "Unë dua llogarinë",
+            "E dua llogarinë",
+            "Unë e dua llogarinë"
+          ],
+          "explain": "The bill is the thing wanted, so llogari takes the object ending -në: llogarinë."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "Në kafene",
+    "intro": "Arta and Genti sit down in a café in the Old Bazaar of Korçë.",
+    "lines": [
+      {
+        "speaker": "Kamerieri",
+        "sq": "Mirëdita! Çfarë doni?",
+        "en": "Good afternoon! What would you like?"
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Mirëdita! Dua një çaj me sheqer, ju lutem.",
+        "en": "Good afternoon! I want a tea with sugar, please."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Unë dua një birrë, ju lutem.",
+        "en": "I want a beer, please."
+      },
+      {
+        "speaker": "Kamerieri",
+        "sq": "Shumë mirë. A doni byrek?",
+        "en": "Very good. Do you want byrek?"
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Po, ne duam byrek me djathë.",
+        "en": "Yes, we want byrek with cheese."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Arta, a jeton këtu në Korçë?",
+        "en": "Arta, do you live here in Korçë?"
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Po, jetoj dhe punoj këtu. Mësoj anglisht.",
+        "en": "Yes, I live and work here. I am learning English."
+      },
+      {
+        "speaker": "Kamerieri",
+        "sq": "Ja çaji, birra dhe byreku.",
+        "en": "Here are the tea, the beer and the byrek."
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Faleminderit! Genti pi birrën dhe unë ha byrekun.",
+        "en": "Thank you! Genti drinks the beer and I eat the byrek."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Kamerier! Llogarinë, ju lutem.",
+        "en": "Waiter! The bill, please."
+      }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "What does Arta order to drink?",
+        "options": [
+          "A tea with sugar",
+          "A coffee with milk",
+          "A beer"
+        ],
+        "answer": 0,
+        "explain": "Arta says “Dua një çaj me sheqer”: çaj = tea, me sheqer = with sugar."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Genti orders a glass of wine.",
+        "answer": false,
+        "explain": "Genti says “Unë dua një birrë” — birrë is beer. Wine would be verë."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What kind of byrek do they want?",
+        "options": [
+          "With meat",
+          "Without cheese",
+          "With cheese"
+        ],
+        "answer": 2,
+        "explain": "Arta says “byrek me djathë”: me means with and djathë is cheese."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does Genti ask the waiter for at the end?",
+        "options": [
+          "More bread",
+          "The bill",
+          "A coffee"
+        ],
+        "answer": 1,
+        "explain": "“Llogarinë, ju lutem” means “The bill, please” — llogarinë is the object form of llogaria."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "Which form of “shkoj” (I go) goes with “ju” (you, polite or plural)?",
+        "options": [
+          "shkojmë",
+          "shkoni",
+          "shkojnë"
+        ],
+        "answer": 1,
+        "explain": "Ju takes the ending -ni: ju shkoni. Shkojmë is for ne (we) and shkojnë for ata/ato (they)."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ti ___ shqip shumë mirë.",
+        "en": "You speak Albanian very well.",
+        "options": [
+          "flas",
+          "flet",
+          "flisni"
+        ],
+        "answer": 1,
+        "explain": "Flas is irregular: with ti the form is flet. Flas is for unë and flisni for ju."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does this sentence mean?",
+        "sq": "Ne hamë byrek.",
+        "options": [
+          "We eat byrek.",
+          "They eat byrek.",
+          "We drink byrek."
+        ],
+        "answer": 0,
+        "explain": "Hamë has the “we” ending -më, and ha means eat. “They eat” would be hanë."
+      },
+      {
+        "type": "fill",
+        "sentence": "Arta dhe Genti ___ çaj.",
+        "en": "Arta and Genti drink tea.",
+        "options": [
+          "pi",
+          "pimë",
+          "pinë"
+        ],
+        "answer": 2,
+        "explain": "Arta and Genti are two people, so the verb takes the “they” form, as with ata: pinë. Pi is for one person and pimë means “we drink”."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Dua një birrën” is correct Albanian.",
+        "answer": false,
+        "explain": "After një the word stays plain: Dua një birrë. The ending -n means “the”, so it cannot follow një."
+      },
+      {
+        "type": "fill",
+        "sentence": "Genti pi kafe ___ sheqer.",
+        "en": "Genti drinks coffee without sugar.",
+        "options": [
+          "pa",
+          "me",
+          "në"
+        ],
+        "answer": 0,
+        "explain": "Without is pa, followed by the plain word. Me means with and në means in."
+      },
+      {
+        "type": "mcq",
+        "prompt": "A waiter asks two customers what they want. Which is right?",
+        "options": [
+          "Çfarë do?",
+          "Çfarë dua?",
+          "Çfarë doni?"
+        ],
+        "answer": 2,
+        "explain": "Several people (or a stranger) are addressed with ju, and the ju form of dua is doni."
+      },
+      {
+        "type": "listen",
+        "sq": "Dua një birrë, ju lutem.",
+        "en": "I want a beer, please.",
+        "explain": "Dua një + the plain word is how you order; birrë keeps its dictionary form after një."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ajo ha ___.",
+        "en": "She eats the salad.",
+        "options": [
+          "sallata",
+          "sallatën",
+          "sallatë"
+        ],
+        "answer": 1,
+        "explain": "The salad is what is eaten, so it takes the feminine object ending -ën: sallatën. Sallata is the subject form."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which is the object form of “çaji” (the tea)?",
+        "options": [
+          "çajin",
+          "çajun",
+          "çajën"
+        ],
+        "answer": 0,
+        "explain": "Masculine words add -n to their “the” form: çaji → çajin. The -un ending is only for words whose “the” form ends in -u, like peshku → peshkun."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Pi ujë” can mean “I drink water”, “you drink water” (ti) or “he/she drinks water”.",
+        "answer": true,
+        "explain": "Pi (like ha) has one form for unë, ti and ai/ajo. Only the pronoun or the situation shows who is meant; the plural forms get endings: pimë, pini, pinë."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Ata jetojnë në Korçë.",
+        "answer": "They live in Korçë",
+        "distractors": [
+          "work",
+          "We",
+          "lives"
+        ],
+        "explain": "The ending -jnë marks “they”, and jetoj means live. Në + a city name means “in”."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "Ata hanë supën.",
+        "answers": [
+          "They eat the soup",
+          "They are eating the soup"
+        ],
+        "explain": "Hanë is the “they” form of ha, and supën is the object form of supa: -ën means “the”."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "She wants a tea with milk.",
+        "answer": "Ajo do një çaj me qumësht",
+        "distractors": [
+          "pa",
+          "dua",
+          "çajin"
+        ],
+        "explain": "The he/she form of dua is do. After një and after me the words stay plain: një çaj, me qumësht."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "The bill, please.",
+        "answers": [
+          "Llogarinë, ju lutem",
+          "Llogarinë ju lutem",
+          "Llogarinë, të lutem",
+          "Llogarinë të lutem"
+        ],
+        "explain": "You are asking for the bill, so it takes the object form: llogari → llogarinë. Ju lutem means please."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "I eat the meat.",
+        "answers": [
+          "Unë ha mishin",
+          "Ha mishin",
+          "Unë e ha mishin",
+          "E ha mishin",
+          "Po ha mishin",
+          "Unë po ha mishin"
+        ],
+        "explain": "With unë the verb is simply ha, and the meat is the object: mishi + n = mishin."
+      }
+    ]
+  }
+}

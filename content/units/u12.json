@@ -1,0 +1,890 @@
+{
+  "id": "u12",
+  "place": "Ksamil",
+  "title": "Plans",
+  "subtitle": "The future with do të, and want / can / must",
+  "emoji": "🏝️",
+  "color": "#0096c7",
+  "cefr": "A2",
+  "culture": {
+    "title": "The islands of Ksamil",
+    "emoji": "🏝️",
+    "text": "Ksamil is a small seaside village in the far south of Albania, a short drive south of Sarandë. Just off its beaches lie four tiny green islands; the nearest ones are so close that people swim to them or go over in a small boat. The village itself is young: it was built in the 1960s, and olive and citrus trees were planted on the hills around it. Across the narrow strait you can see the Greek island of Corfu, and a few kilometres down the road is the ancient city of Butrint, a UNESCO World Heritage Site."
+  },
+  "lessons": [
+    {
+      "id": "u12l1",
+      "title": "Do të: I will",
+      "goal": "You can say “I will”, “we will”, “you all will” and “they will” do something, and say when.",
+      "rule": {
+        "title": "The future is two small words: do të",
+        "intro": "To say that something **will** happen, Albanian puts the two little words **do të** in front of the verb. **Do të** never changes, whoever is doing the action. In this lesson we take the four easy persons — *unë, ne, ju, ata/ato* — because for them the verb after **do të** usually looks exactly like the present you already know (only *jam* and *kam* are different — see the next lesson).",
+        "sections": [
+          {
+            "heading": "Present → future",
+            "body": "Take the present form and put **do të** in front of it. That is all.\n\n(The forms for *ti* and *ai/ajo* change a little. They come in the next lesson.)",
+            "table": {
+              "headers": ["Who", "Now", "Future", "English"],
+              "rows": [
+                ["unë", "punoj", "do të punoj", "I will work"],
+                ["ne", "punojmë", "do të punojmë", "we will work"],
+                ["ju", "punoni", "do të punoni", "you (all) will work"],
+                ["ata / ato", "punojnë", "do të punojnë", "they will work"]
+              ]
+            },
+            "examples": [
+              { "sq": "Do të shkoj në plazh.", "en": "I will go to the beach." },
+              { "sq": "Ne do të pushojmë.", "en": "We will rest." },
+              { "sq": "Ata do të notojnë në det.", "en": "They will swim in the sea.", "note": "det = sea" }
+            ]
+          },
+          {
+            "heading": "Saying when",
+            "body": "Future sentences usually come with a time word: **nesër** (tomorrow), **pasnesër** (the day after tomorrow), **sonte** (tonight), **më vonë** (later). You can put the time word at the beginning or at the end of the sentence.",
+            "examples": [
+              { "sq": "Nesër do të shkojmë në plazh.", "en": "Tomorrow we will go to the beach." },
+              { "sq": "Do të pushoj më vonë.", "en": "I will rest later." },
+              { "sq": "Sonte do të pushojmë.", "en": "Tonight we will rest." }
+            ]
+          },
+          {
+            "heading": "One future for everything",
+            "body": "English has *I will swim* and *I am going to swim*. Albanian uses **do të notoj** for both. As always, the pronoun (*unë, ne* …) can be left out, because the verb ending already shows who it is."
+          }
+        ],
+        "tip": "Typical mistake: dropping **të**. You know *do* from *dua* (*Do kafe?* = Do you want coffee?). Only the pair **do të** means *will*. In standard Albanian always use both words: **do të shkoj**. (In fast everyday speech you may hear \"do shkoj\", but do not write it.)"
+      },
+      "vocab": [
+        { "sq": "do të", "en": "will (makes the future)", "pron": "doh tuh" },
+        { "sq": "nesër", "en": "tomorrow", "pron": "NEH-suhr", "emoji": "➡️" },
+        { "sq": "pasnesër", "en": "the day after tomorrow", "pron": "pahs-NEH-suhr", "note": "pas (after) + nesër" },
+        { "sq": "sonte", "en": "tonight", "pron": "SOHN-teh", "emoji": "🌙" },
+        { "sq": "më vonë", "en": "later", "pron": "muh VOH-nuh" },
+        { "sq": "pushime", "en": "holidays, vacation", "gender": "m", "pron": "poo-SHEE-meh", "emoji": "🧳", "note": "plural of pushim (a break, a rest); jam me pushime = I am on holiday" },
+        { "sq": "plazh", "en": "beach", "gender": "m", "pron": "plahzh", "emoji": "🏖️" },
+        { "sq": "pushoj", "en": "to rest (I rest)", "pron": "poo-SHOY", "emoji": "😌" },
+        { "sq": "notoj", "en": "to swim (I swim)", "pron": "noh-TOY", "emoji": "🏊" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Jam me pushime.",
+          "options": ["I am at the beach.", "I am on holiday.", "I am tired."],
+          "answer": 1,
+          "explain": "Pushime means holidays, and the fixed phrase jam me pushime means 'I am on holiday'."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "nesër", "en": "tomorrow" },
+            { "sq": "pasnesër", "en": "the day after tomorrow" },
+            { "sq": "sonte", "en": "tonight" },
+            { "sq": "më vonë", "en": "later" },
+            { "sq": "plazh", "en": "beach" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Do të punoj.",
+          "options": ["I work.", "I worked.", "I will work."],
+          "answer": 2,
+          "explain": "Do të in front of the verb makes the future: punoj = I work, do të punoj = I will work."
+        },
+        {
+          "type": "truefalse",
+          "statement": "The words do të change for each person (unë, ne, ju, ata).",
+          "answer": false,
+          "explain": "Do të always stays the same. Only the verb after it shows the person: do të punoj, do të punojmë, do të punojnë."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "pushoj", "en": "to rest" },
+            { "sq": "notoj", "en": "to swim" },
+            { "sq": "pushime", "en": "holidays" },
+            { "sq": "do të shkoj", "en": "I will go" },
+            { "sq": "do të shkojmë", "en": "we will go" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "Nesër ne do të ___ në plazh.",
+          "en": "Tomorrow we will go to the beach.",
+          "options": ["shkoj", "shkojmë", "shkojnë"],
+          "answer": 1,
+          "explain": "The subject is ne (we), so the verb after do të takes the we-ending -jmë: do të shkojmë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Sonte unë ___ pushoj.",
+          "en": "Tonight I will rest.",
+          "options": ["do të", "do", "të"],
+          "answer": 0,
+          "explain": "The future needs both little words together: do të + verb. Do alone means 'you want' or 'he/she wants', and të alone does not make a future."
+        },
+        {
+          "type": "listen",
+          "sq": "Nesër do të pushoj.",
+          "en": "Tomorrow I will rest.",
+          "explain": "Nesër (tomorrow) + do të + pushoj. For unë the verb after do të is the same as in the present."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ata do të ___ në det pasnesër.",
+          "en": "They will swim in the sea the day after tomorrow.",
+          "options": ["notoj", "notoni", "notojnë"],
+          "answer": 2,
+          "explain": "Ata (they) needs the they-ending -jnë, just like in the present: ata notojnë → ata do të notojnë."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is about the future?",
+          "options": ["Notoj në det.", "Do të notoj në det.", "Notova në det."],
+          "answer": 1,
+          "explain": "Only do të notoj has the future marker do të. Notoj is the present (I swim) and notova is the past (I swam)."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Më vonë do të shkoni në plazh.",
+          "answer": "Later you will go to the beach",
+          "distractors": ["tomorrow", "we", "went"],
+          "explain": "Më vonë = later. Do të shkoni = you (all) will go: the ending -ni tells you it is ju, even without the pronoun."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "We will rest tonight.",
+          "answer": "Ne do të pushojmë sonte",
+          "distractors": ["pushoj", "nesër", "pushojnë"],
+          "explain": "Ne takes the ending -jmë: do të pushojmë. Tonight is sonte; nesër would be tomorrow."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I will swim",
+          "answers": ["Do të notoj", "Unë do të notoj"],
+          "explain": "Future = do të + verb. For unë the verb keeps its present form notoj, so: do të notoj."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Tomorrow we will rest",
+          "answers": ["Nesër do të pushojmë", "Nesër ne do të pushojmë", "Do të pushojmë nesër", "Ne do të pushojmë nesër"],
+          "explain": "Nesër = tomorrow, and 'we will rest' is do të + the we-form pushojmë. The time word can stand first or last."
+        }
+      ]
+    },
+    {
+      "id": "u12l2",
+      "title": "You will, she will",
+      "goal": "You can use the future for ti and ai/ajo, with jam and kam too, and say what will not happen.",
+      "rule": {
+        "title": "After të, two forms change",
+        "intro": "After **të** the verb takes a special shape. For *unë, ne, ju, ata* you usually cannot see it, because it looks like the present. But for **ti** and **ai/ajo** the ending changes. These two forms are the whole trick of the Albanian future.",
+        "sections": [
+          {
+            "heading": "ti → -sh, ai/ajo → -jë",
+            "body": "For the big group of verbs like *punoj, shkoj, pushoj, notoj, takoj*, both forms end in **-n** in the present: *ti punon, ai punon*. After **të**, swap that -n:\n\n**ti**: -n → **-sh**\n\n**ai / ajo**: -n → **-jë**\n\n(Other verb groups also take -sh for *ti*, but can look a little different. You will meet them one by one.)",
+            "table": {
+              "headers": ["Who", "Now", "Future", "English"],
+              "rows": [
+                ["ti", "punon", "do të punosh", "you will work"],
+                ["ai / ajo", "punon", "do të punojë", "he / she will work"],
+                ["ti", "shkon", "do të shkosh", "you will go"],
+                ["ai / ajo", "shkon", "do të shkojë", "he / she will go"]
+              ]
+            },
+            "examples": [
+              { "sq": "Ti do të pushosh nesër.", "en": "You will rest tomorrow." },
+              { "sq": "Arta do të notojë në det.", "en": "Arta will swim in the sea." },
+              { "sq": "Do të takosh shumë miq.", "en": "You will meet many friends.", "note": "miq = friends (plural of mik)" }
+            ]
+          },
+          {
+            "heading": "Jam and kam after të",
+            "body": "The two most important verbs have their own forms after **të**. Learn them like a little song: *jem, jesh, jetë* — *kem, kesh, ketë*.",
+            "table": {
+              "headers": ["Who", "will be", "will have"],
+              "rows": [
+                ["unë", "do të jem", "do të kem"],
+                ["ti", "do të jesh", "do të kesh"],
+                ["ai / ajo", "do të jetë", "do të ketë"],
+                ["ne", "do të jemi", "do të kemi"],
+                ["ju", "do të jeni", "do të keni"],
+                ["ata / ato", "do të jenë", "do të kenë"]
+              ]
+            },
+            "examples": [
+              { "sq": "Do të jem në Ksamil javën tjetër.", "en": "I will be in Ksamil next week." },
+              { "sq": "Besa do të ketë një festë.", "en": "Besa will have a party." }
+            ]
+          },
+          {
+            "heading": "Ha and vij",
+            "body": "Two short verbs you use every day follow the same idea (-sh for *ti*, -jë for *ai/ajo*), but look a bit different from the present.",
+            "table": {
+              "headers": ["Verb", "ti", "ai / ajo"],
+              "rows": [
+                ["ha (eat)", "do të hash", "do të hajë"],
+                ["vij (come)", "do të vish", "do të vijë"]
+              ]
+            }
+          },
+          {
+            "heading": "Will not",
+            "body": "For the negative, put **nuk** in front of **do të**. Nothing else changes.",
+            "examples": [
+              { "sq": "Nuk do të vij nesër.", "en": "I will not come tomorrow." },
+              { "sq": "Agimi nuk do të punojë në fundjavë.", "en": "Agim will not work at the weekend." }
+            ]
+          }
+        ],
+        "tip": "The typical mistake is keeping the present after do të: \"ti do të punon\" and \"ai do të punon\" are wrong. Say **ti do të punosh** and **ai do të punojë**. Sh for ti — think of *you* **sh**all."
+      },
+      "vocab": [
+        { "sq": "javën tjetër", "en": "next week", "pron": "YAH-vuhn TYEH-tuhr" },
+        { "sq": "vitin tjetër", "en": "next year", "pron": "VEE-teen TYEH-tuhr" },
+        { "sq": "së shpejti", "en": "soon", "pron": "suh SHPAY-tee" },
+        { "sq": "fundjavë", "en": "weekend", "gender": "f", "pron": "foond-YAH-vuh", "note": "në fundjavë = at the weekend" },
+        { "sq": "verë", "en": "summer", "gender": "f", "pron": "VEH-ruh", "emoji": "☀️", "note": "në verë = in summer (verë can also mean wine)" },
+        { "sq": "dimër", "en": "winter", "gender": "m", "pron": "DEE-muhr", "emoji": "❄️", "note": "në dimër = in winter" },
+        { "sq": "festë", "en": "party, celebration", "gender": "f", "pron": "FEHS-tuh", "emoji": "🎉" },
+        { "sq": "takoj", "en": "to meet (I meet)", "pron": "tah-KOY", "emoji": "🤝" }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "javën tjetër", "en": "next week" },
+            { "sq": "vitin tjetër", "en": "next year" },
+            { "sq": "së shpejti", "en": "soon" },
+            { "sq": "fundjavë", "en": "weekend" },
+            { "sq": "festë", "en": "party" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “në verë” mean?",
+          "sq": "në verë",
+          "options": ["in winter", "in summer", "at the weekend"],
+          "answer": 1,
+          "explain": "Verë is summer, so në verë = in summer. Winter is dimër and the weekend is fundjavë."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "verë", "en": "summer" },
+            { "sq": "dimër", "en": "winter" },
+            { "sq": "takoj", "en": "to meet" },
+            { "sq": "do të jem", "en": "I will be" },
+            { "sq": "do të kem", "en": "I will have" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct for “Next year you will work” (informal)?",
+          "options": ["Vitin tjetër do të punon.", "Vitin tjetër do të punojë.", "Vitin tjetër do të punosh."],
+          "answer": 2,
+          "explain": "After do të the ti-form swaps -n for -sh: ti punon → do të punosh. Punojë is the he/she form."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Ti ha” (you eat) becomes “ti do të hash” in the future.",
+          "answer": true,
+          "explain": "After të the ti-form ends in -sh: ha → të hash. The he/she form is të hajë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ajo do të ___ në festë sonte.",
+          "en": "She will come to the party tonight.",
+          "options": ["vjen", "vish", "vijë"],
+          "answer": 2,
+          "explain": "For ai/ajo the verb vij becomes vijë after do të. Vjen is the present, and vish is the ti-form."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ti do të ___ në Ksamil javën tjetër.",
+          "en": "You will be in Ksamil next week.",
+          "options": ["jesh", "je", "jetë"],
+          "answer": 0,
+          "explain": "Jam has its own forms after të: jem, jesh, jetë. For ti it is jesh; je is the present and jetë is for ai/ajo."
+        },
+        {
+          "type": "fill",
+          "sentence": "Në dimër Agimi ___ do të notojë.",
+          "en": "In winter Agim will not swim.",
+          "options": ["jo", "nuk", "po"],
+          "answer": 1,
+          "explain": "The negative future is nuk + do të + verb. Jo is only the answer 'no'; it cannot stand in front of a verb."
+        },
+        {
+          "type": "listen",
+          "sq": "Nuk do të vij nesër.",
+          "en": "I will not come tomorrow.",
+          "explain": "Nuk goes in front of do të to make the future negative: nuk do të vij."
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “She will have a party”?",
+          "options": ["Ajo do të ketë një festë.", "Ajo do të ka një festë.", "Ajo do të kesh një festë."],
+          "answer": 0,
+          "explain": "Kam after të goes kem, kesh, ketë. For ai/ajo you need ketë; ka is the present and kesh is for ti."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Në verë do të takosh shumë miq.",
+          "answer": "In summer you will meet many friends",
+          "distractors": ["winter", "he", "met"],
+          "explain": "The ending -sh shows it is ti: takoj → ti do të takosh = you will meet. Në verë = in summer, and miq = friends."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "He will not come at the weekend.",
+          "answer": "Ai nuk do të vijë në fundjavë",
+          "distractors": ["vish", "vjen", "jo"],
+          "explain": "Nuk stands before do të, and for ai the verb vij becomes vijë. At the weekend = në fundjavë."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "You will come soon (informal)",
+          "answers": ["Do të vish së shpejti", "Ti do të vish së shpejti", "Së shpejti do të vish", "Së shpejti ti do të vish", "Do të vish shpejt", "Ti do të vish shpejt"],
+          "explain": "For ti the verb vij becomes vish after do të. Soon = së shpejti."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "She will not work",
+          "answers": ["Nuk do të punojë", "Ajo nuk do të punojë", "S'do të punojë", "Ajo s'do të punojë"],
+          "explain": "Negative future = nuk + do të + verb. For ajo the ending is -jë: punon → të punojë."
+        }
+      ]
+    },
+    {
+      "id": "u12l3",
+      "title": "Want to, can, must",
+      "goal": "You can say what you want to do, can do and have to do.",
+      "rule": {
+        "title": "Të after dua, mund and duhet",
+        "intro": "English says *I want **to go***. Albanian does not use a 'to go' form here. Instead it says *I want **that I go***: **Dua të shkoj**. The verb after **të** is the same one you just learned for the future (*të shkoj, të shkosh, të shkojë* …), and it always shows the person.",
+        "sections": [
+          {
+            "heading": "Dua të … (want to)",
+            "body": "**Dua** changes as usual (*dua, do, do, duam, doni, duan*), and the second verb takes a person ending too. When the same person wants and does the action, both verbs have the same person: *dua të shkoj, duam të shkojmë*.\n\n(For *ti* and *ai/ajo* the form of *dua* is **do**, so *do të shkosh* looks just like the future — see the tip below.)",
+            "table": {
+              "headers": ["Who", "Albanian", "English"],
+              "rows": [
+                ["unë", "dua të shkoj", "I want to go"],
+                ["ti", "do të shkosh", "you want to go"],
+                ["ai / ajo", "do të shkojë", "he / she wants to go"],
+                ["ne", "duam të shkojmë", "we want to go"],
+                ["ju", "doni të shkoni", "you (all) want to go"],
+                ["ata / ato", "duan të shkojnë", "they want to go"]
+              ]
+            },
+            "examples": [
+              { "sq": "Dua të bëj not.", "en": "I want to swim.", "note": "bëj not = go swimming (literally: do swimming)" },
+              { "sq": "Duam të vizitojmë Butrintin.", "en": "We want to visit Butrint." }
+            ]
+          },
+          {
+            "heading": "Mund të … (can)",
+            "body": "**Mund** stays the same for every person. Only the verb after **të** shows who can.",
+            "table": {
+              "headers": ["Who", "Albanian", "English"],
+              "rows": [
+                ["unë", "mund të vij", "I can come"],
+                ["ti", "mund të vish", "you can come"],
+                ["ai / ajo", "mund të vijë", "he / she can come"],
+                ["ne", "mund të vijmë", "we can come"]
+              ]
+            },
+            "examples": [
+              { "sq": "Mund të shkojmë në ishull me varkë.", "en": "We can go to the island by boat." },
+              { "sq": "Nuk mund të vij sonte.", "en": "I cannot come tonight.", "note": "nuk goes in front of mund" }
+            ]
+          },
+          {
+            "heading": "Duhet të … (must, have to)",
+            "body": "**Duhet** stays the same for every person too. Again the second verb does all the work.",
+            "examples": [
+              { "sq": "Duhet të punoj nesër.", "en": "I have to work tomorrow." },
+              { "sq": "Duhet të pushosh.", "en": "You have to rest." },
+              { "sq": "Besa duhet të shkojë.", "en": "Besa has to go." }
+            ]
+          }
+        ],
+        "tip": "Two traps. (1) The second verb needs its own person ending: for *I want to go*, \"dua të shkon\" is wrong — say **dua të shkoj**. (2) For *ti* and *ai/ajo*, *do* (want) + të looks exactly like the future: **Ti do të shkosh** can mean *you want to go* or *you will go*. The situation tells you which."
+      },
+      "vocab": [
+        { "sq": "dua të", "en": "I want to", "pron": "DOO-ah tuh" },
+        { "sq": "mund të", "en": "can, be able to", "pron": "moond tuh", "note": "mund is the same for every person" },
+        { "sq": "duhet të", "en": "must, have to", "pron": "DOO-het tuh", "note": "duhet is the same for every person" },
+        { "sq": "ishull", "en": "island", "gender": "m", "pron": "EE-shool", "emoji": "🏝️", "note": "the island = ishulli" },
+        { "sq": "udhëtim", "en": "trip, journey", "gender": "m", "pron": "oo-dhuh-TEEM", "emoji": "🧭", "note": "dh as in English 'this'; bëj një udhëtim = take a trip" },
+        { "sq": "vizitoj", "en": "to visit (I visit)", "pron": "vee-zee-TOY" },
+        { "sq": "not", "en": "swimming", "gender": "m", "pron": "noht", "emoji": "🏊", "note": "bëj not = to swim, go swimming" },
+        { "sq": "varkë", "en": "boat", "gender": "f", "pron": "VAHR-kuh", "emoji": "🚣", "note": "me varkë = by boat" }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "dua të", "en": "I want to" },
+            { "sq": "mund të", "en": "can" },
+            { "sq": "duhet të", "en": "must, have to" },
+            { "sq": "ishull", "en": "island" },
+            { "sq": "varkë", "en": "boat" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Duhet të punoj.",
+          "options": ["I want to work.", "I can work.", "I have to work."],
+          "answer": 2,
+          "explain": "Duhet të means must / have to. 'I want to' would be dua të and 'I can' would be mund të."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "udhëtim", "en": "trip" },
+            { "sq": "vizitoj", "en": "to visit" },
+            { "sq": "bëj not", "en": "to go swimming" },
+            { "sq": "me varkë", "en": "by boat" },
+            { "sq": "në ishull", "en": "on the island" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this sentence mean?",
+          "sq": "Mund të vij nesër.",
+          "options": ["I can come tomorrow.", "I must come tomorrow.", "I will come tomorrow."],
+          "answer": 0,
+          "explain": "Mund të = can. 'Must' would be duhet të, and 'will' would be do të."
+        },
+        {
+          "type": "truefalse",
+          "statement": "Mund and duhet change for each person, just like dua (dua, do, duam …).",
+          "answer": false,
+          "explain": "Mund and duhet stay the same for every person. Only the verb after të shows the person: mund të vij, mund të vish, mund të vijë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ të vizitojmë Butrintin.",
+          "en": "We want to visit Butrint.",
+          "options": ["duam", "dua", "duan"],
+          "answer": 0,
+          "explain": "Dua changes with the person, and for ne it is duam. Here the same people want and visit, so both verbs are in the we-form: ne duam të vizitojmë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ti mund të ___ në ishull me varkë.",
+          "en": "You can go to the island by boat.",
+          "options": ["shkon", "shkosh", "shkojë"],
+          "answer": 1,
+          "explain": "After të the ti-form ends in -sh: shkon → të shkosh. Mund itself stays the same."
+        },
+        {
+          "type": "fill",
+          "sentence": "Besa duhet të ___ sonte.",
+          "en": "Besa has to rest tonight.",
+          "options": ["pushon", "pushosh", "pushojë"],
+          "answer": 2,
+          "explain": "Besa = ajo, and after të the she-form ends in -jë: pushon → të pushojë. Duhet does not change."
+        },
+        {
+          "type": "listen",
+          "sq": "Dua të bëj not.",
+          "en": "I want to swim.",
+          "explain": "Dua të + a verb for the same person: dua të bëj. Bëj not (literally 'do swimming') is a common way to say swim."
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “I cannot come”?",
+          "options": ["Jo mund të vij.", "Nuk mund të vij.", "Mund nuk të vij."],
+          "answer": 1,
+          "explain": "Nuk goes in front of mund: nuk mund të vij. Jo is only the answer 'no', and nuk cannot go between mund and të."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Duam të bëjmë një udhëtim në verë.",
+          "answer": "We want to take a trip in summer",
+          "distractors": ["must", "winter", "they"],
+          "explain": "Duam = we want, and bëjmë is also in the we-form because the same people want and travel. Bëj një udhëtim = take a trip."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "They want to go by boat.",
+          "answer": "Ata duan të shkojnë me varkë",
+          "distractors": ["duam", "shkojmë", "dua"],
+          "explain": "For ata both verbs take the they-form: duan të shkojnë. By boat = me varkë."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "I want to visit the island",
+          "answers": ["Dua të vizitoj ishullin", "Unë dua të vizitoj ishullin"],
+          "explain": "Dua të + the I-form vizitoj. 'The island' is the object of the verb, so it takes the ending -in: ishulli → ishullin."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "We have to go",
+          "answers": ["Duhet të shkojmë", "Ne duhet të shkojmë"],
+          "explain": "Duhet stays the same for every person; the we-form shkojmë after të shows who has to go."
+        }
+      ]
+    },
+    {
+      "id": "u12l4",
+      "title": "Making plans",
+      "goal": "You can ask about plans, answer, and move between present, past and future — the whole course in one conversation.",
+      "rule": {
+        "title": "Plans — and your whole journey",
+        "intro": "You now have everything you need to make plans with a friend: the future with **do të**, the three helpers **dua të / mund të / duhet të**, and the time words. This last lesson puts them together and looks back at the road from Tiranë to Ksamil.",
+        "sections": [
+          {
+            "heading": "Asking about plans",
+            "body": "Put a question word in front of **do të**. For a yes/no question start with **A**, as you already know.",
+            "examples": [
+              { "sq": "Çfarë do të bësh nesër?", "en": "What will you do tomorrow?" },
+              { "sq": "Ku do të shkoni në verë?", "en": "Where will you (all) go in summer?" },
+              { "sq": "Kur do të vish përsëri?", "en": "When will you come again?" },
+              { "sq": "A do të shkojmë bashkë?", "en": "Will we go together?" },
+              { "sq": "Ndoshta. / Sigurisht!", "en": "Maybe. / Of course!" }
+            ]
+          },
+          {
+            "heading": "The full future",
+            "body": "All six persons together. Remember the two special ones: **-sh** for *ti* and **-jë** for *ai/ajo*.",
+            "table": {
+              "headers": ["Who", "Future", "Not", "Have to"],
+              "rows": [
+                ["unë", "do të shkoj", "nuk do të shkoj", "duhet të shkoj"],
+                ["ti", "do të shkosh", "nuk do të shkosh", "duhet të shkosh"],
+                ["ai / ajo", "do të shkojë", "nuk do të shkojë", "duhet të shkojë"],
+                ["ne", "do të shkojmë", "nuk do të shkojmë", "duhet të shkojmë"],
+                ["ju", "do të shkoni", "nuk do të shkoni", "duhet të shkoni"],
+                ["ata / ato", "do të shkojnë", "nuk do të shkojnë", "duhet të shkojnë"]
+              ]
+            }
+          },
+          {
+            "heading": "Three times at a glance",
+            "body": "You can now talk about **now**, **before** and **later**. The time word and the verb must fit together: *dje* goes with the past, *nesër* with the future.",
+            "table": {
+              "headers": ["Now", "Past (dje)", "Future (nesër)"],
+              "rows": [
+                ["shkoj", "shkova", "do të shkoj"],
+                ["punoj", "punova", "do të punoj"],
+                ["jam", "isha", "do të jem"],
+                ["kam", "kisha", "do të kem"]
+              ]
+            },
+            "examples": [
+              { "sq": "Dje shkova në plazh, sot po pushoj, nesër do të shkoj në ishull.", "en": "Yesterday I went to the beach, today I am resting, tomorrow I will go to the island.", "note": "po + verb = happening right now" }
+            ]
+          }
+        ],
+        "tip": "When someone leaves on a trip, say **Rrugë të mbarë!** (Have a good trip!). And when you say goodbye to a friend: **Shihemi së shpejti!** (See you soon!)."
+      },
+      "vocab": [
+        { "sq": "plan", "en": "plan", "gender": "m", "pron": "plahn", "emoji": "🗓️", "note": "plural: plane" },
+        { "sq": "bashkë", "en": "together", "pron": "BAHSH-kuh", "emoji": "🧑‍🤝‍🧑" },
+        { "sq": "ndoshta", "en": "maybe, perhaps", "pron": "NDOHSH-tah", "emoji": "🤔" },
+        { "sq": "sigurisht", "en": "of course, certainly", "pron": "see-goo-REESHT" },
+        { "sq": "përsëri", "en": "again", "pron": "puhr-suh-REE", "emoji": "🔁" },
+        { "sq": "gati", "en": "ready", "pron": "GAH-tee", "note": "does not change: jam gati, jemi gati" },
+        { "sq": "Rrugë të mbarë!", "en": "Have a good trip!", "pron": "RROO-guh tuh MBAH-ruh", "emoji": "👋" },
+        { "sq": "Shihemi!", "en": "See you!", "pron": "SHEE-heh-mee", "note": "Shihemi së shpejti! = See you soon!" }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "plan", "en": "plan" },
+            { "sq": "bashkë", "en": "together" },
+            { "sq": "ndoshta", "en": "maybe" },
+            { "sq": "sigurisht", "en": "of course" },
+            { "sq": "përsëri", "en": "again" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Your friend is leaving on a trip. What do you say?",
+          "options": ["Rrugë të mbarë!", "Mirëmëngjes!", "Faleminderit!"],
+          "answer": 0,
+          "explain": "Rrugë të mbarë! is the set phrase for 'Have a good trip!'. Mirëmëngjes is good morning and faleminderit is thank you."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "gati", "en": "ready" },
+            { "sq": "Shihemi!", "en": "See you!" },
+            { "sq": "Rrugë të mbarë!", "en": "Have a good trip!" },
+            { "sq": "nesër", "en": "tomorrow" },
+            { "sq": "dje", "en": "yesterday" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which answer fits this question?",
+          "sq": "Çfarë do të bësh nesër?",
+          "options": ["Shkova në plazh.", "Do të shkoj në plazh.", "Jam nga Shqipëria."],
+          "answer": 1,
+          "explain": "The question asks about tomorrow with do të, so the answer needs the future too: do të shkoj. Shkova is the past."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Dje do të shkoj në plazh” is a correct sentence.",
+          "answer": false,
+          "explain": "Dje means yesterday, so it needs the past: Dje shkova në plazh. Do të shkoj goes with nesër (tomorrow)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Dje ___ në plazh, nesër do të shkoj në ishull.",
+          "en": "Yesterday I went to the beach, tomorrow I will go to the island.",
+          "options": ["shkoj", "shkova", "do të shkoj"],
+          "answer": 1,
+          "explain": "Dje (yesterday) needs the past form shkova. The future do të shkoj fits the second half, with nesër."
+        },
+        {
+          "type": "fill",
+          "sentence": "A je ___? Do të shkojmë tani!",
+          "en": "Are you ready? We will go now!",
+          "options": ["gati", "bashkë", "përsëri"],
+          "answer": 0,
+          "explain": "Jam gati = I am ready, so 'Are you ready?' is A je gati? Bashkë means together and përsëri means again."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kur do të ___ përsëri në Shqipëri, Agim?",
+          "en": "When will you come to Albania again, Agim?",
+          "options": ["vij", "vijë", "vish"],
+          "answer": 2,
+          "explain": "You are talking to Agim, so it is ti: after do të the verb vij becomes vish. Vijë is for ai/ajo."
+        },
+        {
+          "type": "listen",
+          "sq": "Shihemi së shpejti!",
+          "en": "See you soon!",
+          "explain": "Shihemi = see you (literally 'we see each other'), and së shpejti = soon."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence means “Maybe we will go together”?",
+          "options": ["Sigurisht do të shkojmë përsëri.", "Ndoshta do të shkojnë bashkë.", "Ndoshta do të shkojmë bashkë."],
+          "answer": 2,
+          "explain": "Ndoshta = maybe, bashkë = together, and 'we' needs the ending -jmë: do të shkojmë. Shkojnë would be 'they'."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Kam një plan për fundjavën.",
+          "answer": "I have a plan for the weekend",
+          "distractors": ["summer", "had", "we"],
+          "explain": "Kam një plan = I have a plan. Për fundjavën = for the weekend: after për the noun takes the object ending -n."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Of course I will come again.",
+          "answer": "Sigurisht do të vij përsëri",
+          "distractors": ["ndoshta", "vish", "vijë"],
+          "explain": "Sigurisht = of course. For unë the verb stays vij after do të, and again = përsëri."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "What will you do tomorrow? (informal)",
+          "answers": ["Çfarë do të bësh nesër", "Çfarë do të bësh ti nesër", "Nesër çfarë do të bësh", "Ç'do të bësh nesër", "Çka do të bësh nesër"],
+          "explain": "Question word + do të + verb. For ti the verb bëj takes -sh after të: do të bësh."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "We will go together",
+          "answers": ["Do të shkojmë bashkë", "Ne do të shkojmë bashkë", "Do të shkojmë së bashku", "Ne do të shkojmë së bashku", "Bashkë do të shkojmë"],
+          "explain": "Do të + the we-form shkojmë, then bashkë (together)."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "Plans in Ksamil",
+    "intro": "Arta and Genti have just arrived in Ksamil and plan their holiday over morning coffee.",
+    "lines": [
+      { "speaker": "Arta", "sq": "Mirëmëngjes, Genti! Çfarë do të bëjmë sot?", "en": "Good morning, Genti! What will we do today?" },
+      { "speaker": "Genti", "sq": "Sot do të shkojmë në plazh. Dua të notoj!", "en": "Today we will go to the beach. I want to swim!" },
+      { "speaker": "Arta", "sq": "Shumë mirë! Po nesër?", "en": "Very good! And tomorrow?" },
+      { "speaker": "Genti", "sq": "Nesër do të shkojmë në ishull me varkë.", "en": "Tomorrow we will go to the island by boat." },
+      { "speaker": "Arta", "sq": "Me varkë? Unë mund të notoj deri në ishull!", "en": "By boat? I can swim all the way to the island!" },
+      { "speaker": "Genti", "sq": "Jo, jo! Duhet të shkojmë bashkë, me varkë.", "en": "No, no! We have to go together, by boat." },
+      { "speaker": "Arta", "sq": "Në rregull. Po pasnesër, a do të vizitojmë Butrintin?", "en": "All right. And the day after tomorrow, will we visit Butrint?" },
+      { "speaker": "Genti", "sq": "Po, sigurisht. Dhe sonte do të hamë peshk në restorant.", "en": "Yes, of course. And tonight we will eat fish at the restaurant." },
+      { "speaker": "Arta", "sq": "Sa bukur! Vitin tjetër do të vij përsëri në Ksamil.", "en": "How lovely! Next year I will come to Ksamil again." },
+      { "speaker": "Genti", "sq": "Shumë mirë! Ksamili do të jetë këtu.", "en": "Very good! Ksamil will be here." }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "What will Arta and Genti do today?",
+        "options": ["Visit Butrint", "Go to the beach", "Go to the island"],
+        "answer": 1,
+        "explain": "Genti says: Sot do të shkojmë në plazh — today we will go to the beach."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Tomorrow they will go to the island by boat.",
+        "answer": true,
+        "explain": "Genti says: Nesër do të shkojmë në ishull me varkë. Arta wants to swim there, but Genti says duhet të shkojmë bashkë, me varkë."
+      },
+      {
+        "type": "mcq",
+        "prompt": "When do they plan to visit Butrint?",
+        "options": ["sonte (tonight)", "nesër (tomorrow)", "pasnesër (the day after tomorrow)"],
+        "answer": 2,
+        "explain": "Arta asks: Po pasnesër, a do të vizitojmë Butrintin? and Genti answers Po, sigurisht."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Arta says she will not come back to Ksamil.",
+        "answer": false,
+        "explain": "She says the opposite: Vitin tjetër do të vij përsëri në Ksamil — next year I will come to Ksamil again."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "What does this sentence mean?",
+        "sq": "Do të pushojmë sonte.",
+        "options": ["We rested tonight.", "We will rest tonight.", "They will rest tomorrow."],
+        "answer": 1,
+        "explain": "Do të + pushojmë (we-form) = we will rest, and sonte = tonight."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does “së shpejti” mean?",
+        "sq": "së shpejti",
+        "options": ["later", "again", "soon"],
+        "answer": 2,
+        "explain": "Së shpejti = soon. Later is më vonë and again is përsëri."
+      },
+      {
+        "type": "fill",
+        "sentence": "Unë do të ___ në det nesër.",
+        "en": "I will swim in the sea tomorrow.",
+        "options": ["notoj", "notosh", "notojë"],
+        "answer": 0,
+        "explain": "For unë the verb after do të is the same as the present: notoj. Notosh is for ti and notojë for ai/ajo."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ti do të ___ peshk sonte.",
+        "en": "You will eat fish tonight.",
+        "options": ["ha", "hash", "hajë"],
+        "answer": 1,
+        "explain": "After do të the ti-form ends in -sh: ha → të hash. Hajë is the he/she form."
+      },
+      {
+        "type": "fill",
+        "sentence": "Drita do të ___ në Tiranë javën tjetër.",
+        "en": "Drita will be in Tirana next week.",
+        "options": ["jem", "jesh", "jetë"],
+        "answer": 2,
+        "explain": "Jam after të goes jem, jesh, jetë. Drita = ajo, so you need jetë."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which answer fits this question?",
+        "sq": "Ku do të shkoni nesër?",
+        "options": ["Ndoshta do të shkojmë në ishull.", "Dje shkova në ishull.", "Sigurisht, jam gati."],
+        "answer": 0,
+        "explain": "The question asks where you (all) will go tomorrow, so the answer needs a place and the future: do të shkojmë. Shkova is the past, and 'jam gati' (I am ready) names no place."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which is correct for “They will have a party”?",
+        "options": ["Ata do të kanë një festë.", "Ata do të kenë një festë.", "Ata do të ketë një festë."],
+        "answer": 1,
+        "explain": "Kam has special forms after të; for ata it is kenë. Kanë is the present and ketë is for ai/ajo."
+      },
+      {
+        "type": "listen",
+        "sq": "Do të vij javën tjetër.",
+        "en": "I will come next week.",
+        "explain": "Do të + vij (I-form) = I will come. Javën tjetër = next week."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ju ___ të shkoni në ishull.",
+        "en": "You (all) want to go to the island.",
+        "options": ["duam", "duan", "doni"],
+        "answer": 2,
+        "explain": "Dua changes with the person; for ju it is doni. The second verb is in the ju-form too: doni të shkoni."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does this sentence mean?",
+        "sq": "Nuk mund të vij në festë.",
+        "options": ["I don't want to come to the party.", "I don't have to come to the party.", "I can't come to the party."],
+        "answer": 2,
+        "explain": "Mund të = can, and nuk in front makes it 'cannot'. 'I don't want to' would be nuk dua të."
+      },
+      {
+        "type": "truefalse",
+        "statement": "In “Duhet të punosh”, the word duhet shows who has to work.",
+        "answer": false,
+        "explain": "Duhet is the same for every person. It is the ending -sh of punosh that tells you it is ti: you have to work."
+      },
+      {
+        "type": "fill",
+        "sentence": "Luani duhet të ___ nesër.",
+        "en": "Luan has to work tomorrow.",
+        "options": ["punojë", "punon", "punosh"],
+        "answer": 0,
+        "explain": "Luani = ai, and after të the he-form ends in -jë: punon → të punojë."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Në verë do të bëjmë një udhëtim.",
+        "answer": "In summer we will take a trip",
+        "distractors": ["winter", "took", "they"],
+        "explain": "Në verë = in summer. Do të bëjmë is the we-form of the future, and bëj një udhëtim = take a trip."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "You have to rest at the weekend. (informal)",
+        "answer": "Ti duhet të pushosh në fundjavë",
+        "distractors": ["pushon", "pushojë", "duan"],
+        "explain": "Duhet is the same for every person; after të the ti-form of pushoj is pushosh. At the weekend = në fundjavë."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "I will not come",
+        "answers": ["Nuk do të vij", "Unë nuk do të vij", "S'do të vij", "Unë s'do të vij"],
+        "explain": "Negative future: nuk + do të + verb. For unë the verb stays vij."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "We can go by boat",
+        "answers": ["Mund të shkojmë me varkë", "Ne mund të shkojmë me varkë", "Me varkë mund të shkojmë"],
+        "explain": "Mund stays the same for every person; the we-form shkojmë after të shows who can. By boat = me varkë."
+      }
+    ]
+  }
+}

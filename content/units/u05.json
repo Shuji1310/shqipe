@@ -1,0 +1,383 @@
+{
+  "id": "u05",
+  "place": "Gjirokastër",
+  "title": "Family",
+  "subtitle": "My, your, his, her — and who is who",
+  "emoji": "🏘️",
+  "color": "#577590",
+  "cefr": "A1",
+  "culture": {
+    "title": "The City of Stone",
+    "emoji": "🪨",
+    "text": "Gjirokastër is known as the “City of Stone”: its steep cobbled lanes are lined with tall Ottoman-era tower houses, and even the roofs are covered with grey stone slabs. The old town has been a UNESCO World Heritage Site since 2005. A huge castle on the hill looks over the Drino valley and is the stage of Albania's National Folklore Festival, held there every few years. The writer Ismail Kadare was born here and described the town of his childhood in the novel “Chronicle in Stone”. Many of the big stone houses were built for large families, often with several generations under one roof — a good place to learn the family words."
+  },
+  "lessons": [
+    {
+      "id": "u05l1",
+      "title": "This is the family",
+      "goal": "You can name your closest family, ask “Who is this?” and say how many brothers and sisters you have.",
+      "rule": {
+        "title": "Ky and kjo: pointing at people",
+        "intro": "Imagine a family photo in an old stone house in Gjirokastër. To point at someone you need the word for “this”. Albanian has two: one for males and one for females. You also get the first family words here.",
+        "sections": [
+          {
+            "heading": "The closest family",
+            "body": "You already know that Albanian puts “the” on the END of a word (Unit 3). Family words do the same. **baba** and **vëlla** end in a stressed -a and are men, so they take **-i**: babai, vëllai.\n\nIn everyday speech people also say **mama** or **mami** (mum) and **babi** (dad).",
+            "table": {
+              "headers": ["Word", "With “the”", "Meaning"],
+              "rows": [
+                ["familje", "familja", "family"],
+                ["nënë", "nëna", "mother"],
+                ["baba", "babai", "father"],
+                ["vëlla", "vëllai", "brother"],
+                ["motër", "motra", "sister"]
+              ]
+            }
+          },
+          {
+            "heading": "Ky or kjo?",
+            "body": "**ky** = this, for a man or boy (and for any masculine word).\n**kjo** = this, for a woman or girl (and for any feminine word).\n\nFor someone further away use **ai** (that man, he) and **ajo** (that woman, she) — the same words you learned for “he” and “she”.\n\n**Kush** means “who”. If you do not know yet who it is, choose by what you see: a man → *Kush është ky?*, a woman → *Kush është kjo?*",
+            "table": {
+              "headers": ["", "male", "female"],
+              "rows": [
+                ["this (near)", "ky", "kjo"],
+                ["that (further away)", "ai", "ajo"]
+              ]
+            },
+            "examples": [
+              { "sq": "Kush është ky?", "en": "Who is this? (a man)" },
+              { "sq": "Ky është babai.", "en": "This is the father." },
+              { "sq": "Kush është kjo?", "en": "Who is this? (a woman)" },
+              { "sq": "Kjo është nëna.", "en": "This is the mother." },
+              { "sq": "Kush është ajo?", "en": "Who is that? / Who is she?" }
+            ]
+          },
+          {
+            "heading": "I have a brother",
+            "body": "With **kam** (I have) you use **një** for one, or a number with the plural. Two plurals to learn by heart: **vëlla → vëllezër** and **motër → motra**.\n\nCareful: **motra** has two jobs. It is “the sister” (motra) and also “sisters” (dy motra).",
+            "examples": [
+              { "sq": "Kam një vëlla.", "en": "I have a brother." },
+              { "sq": "Kam një motër.", "en": "I have a sister." },
+              { "sq": "Kam dy vëllezër.", "en": "I have two brothers." },
+              { "sq": "Kam një vëlla dhe dy motra.", "en": "I have a brother and two sisters." }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: using ky for everybody. English has only one word, “this”, but Albanian has two. Before you speak, look: man → ky, woman → kjo. So: Ky është babai, but Kjo është nëna."
+      },
+      "vocab": [
+        { "sq": "familje", "en": "family", "gender": "f", "pron": "fa-MEEL-yeh", "emoji": "👨‍👩‍👧‍👦", "note": "the family = familja" },
+        { "sq": "nënë", "en": "mother", "gender": "f", "pron": "NUH-nuh", "emoji": "👩", "note": "the mother = nëna; everyday: mama, mami" },
+        { "sq": "baba", "en": "father", "gender": "m", "pron": "bah-BAH", "emoji": "👨", "note": "the father = babai; everyday: babi" },
+        { "sq": "vëlla", "en": "brother", "gender": "m", "pron": "vuh-LLAH", "emoji": "👦", "note": "the brother = vëllai; plural: vëllezër" },
+        { "sq": "motër", "en": "sister", "gender": "f", "pron": "MOH-tuhr", "emoji": "👧", "note": "the sister = motra; plural: motra" },
+        { "sq": "ky", "en": "this (male)", "pron": "kew (y like French u)", "emoji": "👉" },
+        { "sq": "kjo", "en": "this (female)", "pron": "kyoh", "emoji": "👉" },
+        { "sq": "kush", "en": "who", "pron": "koosh", "emoji": "❓" }
+      ],
+      "exercises": [
+        { "type": "mcq", "prompt": "What does this word mean?", "sq": "nënë", "options": ["father", "mother", "sister", "brother"], "answer": 1, "explain": "Nënë is “mother”. With the “the” ending it becomes nëna." },
+        { "type": "match", "pairs": [ { "sq": "nënë", "en": "mother" }, { "sq": "baba", "en": "father" }, { "sq": "vëlla", "en": "brother" }, { "sq": "motër", "en": "sister" }, { "sq": "familje", "en": "family" } ] },
+        { "type": "mcq", "prompt": "What does this question mean?", "sq": "Kush është ajo?", "options": ["Who is that woman?", "Who is that man?", "Who is this man?"], "answer": 0, "explain": "Kush = who. Ajo is the female word for “that / she”, so the question is about a woman. For a man it would be ai (far) or ky (near)." },
+        { "type": "fill", "sentence": "___ është babai.", "en": "That is the father. (he is standing further away)", "options": ["Ajo", "Kjo", "Ai"], "answer": 2, "explain": "A father is a man, and he is further away, so you need ai (that man, he). Ajo and kjo are only for women and girls; for a man close by you would say ky." },
+        { "type": "fill", "sentence": "___ është nëna.", "en": "This is the mother.", "options": ["Ky", "Ai", "Kjo"], "answer": 2, "explain": "A mother is a woman, so “this” is kjo. Ky and ai are the male forms." },
+        { "type": "truefalse", "statement": "The word “motra” can mean “the sister” and also “sisters”.", "answer": true, "explain": "Motër has the plural motra (dy motra = two sisters), and “the sister” is also motra. The rest of the sentence tells you which one is meant." },
+        { "type": "mcq", "prompt": "Which word means “the father”?", "options": ["baba", "babaja", "babai"], "answer": 2, "explain": "Baba ends in a stressed -a and is a man, so the “the” ending is -i: babai. Plain baba is just “father / a father”." },
+        { "type": "listen", "sq": "Kush është ky?", "en": "Who is this? (a man)", "explain": "Kush = who, është = is, ky = this (male). You ask this when you point at a man or a boy." },
+        { "type": "fill", "sentence": "Kam dy ___.", "en": "I have two brothers.", "options": ["vëlla", "vëllezër", "vëllai"], "answer": 1, "explain": "After a number above one you need the plural. The plural of vëlla is irregular: vëllezër. Vëllai means “the brother”." },
+        { "type": "mcq", "prompt": "What does this sentence mean?", "sq": "Kam një vëlla dhe dy motra.", "options": ["I have two brothers and a sister.", "I have a sister and two brothers.", "I have a brother and two sisters."], "answer": 2, "explain": "Një vëlla = one brother (singular). Dy motra = two sisters, because motra is the plural of motër." },
+        { "type": "bank", "direction": "sq2en", "prompt": "Kjo është familja.", "answer": "This is the family", "distractors": ["father", "who", "brother"], "explain": "Familje is a feminine word, so “this” is kjo. Familje → familja is “the family”: the -a at the end is the word “the”." },
+        { "type": "type", "direction": "sq2en", "prompt": "Kam një motër.", "answers": ["I have a sister", "I have one sister", "I've got a sister", "I have got a sister", "I've got one sister", "I have got one sister"], "explain": "Kam = I have, një = a / one, motër = sister. After një the word stays in its plain form: një motër." },
+        { "type": "bank", "direction": "en2sq", "prompt": "I have a brother and two sisters.", "answer": "Kam një vëlla dhe dy motra", "distractors": ["motër", "vëllezër", "kjo"], "explain": "One brother = një vëlla (singular). Two sisters needs the plural: dy motra, not dy motër." },
+        { "type": "type", "direction": "en2sq", "prompt": "Who is this? (a woman)", "answers": ["Kush është kjo", "Kjo kush është"], "explain": "Kush është = who is. You are pointing at a woman, so “this” must be the female form kjo, not ky." }
+      ]
+    },
+    {
+      "id": "u05l2",
+      "title": "My and your",
+      "goal": "You can say “my” and “your” about family members and things: vëllai im, motra ime, gjyshi yt, shtëpia jote.",
+      "rule": {
+        "title": "My and your come AFTER the word",
+        "intro": "English says “my brother”. Albanian turns it around and says “the brother my”: **vëllai im**. Two things are different from English: the word for “my” comes second, and the noun must wear its “the” ending.",
+        "sections": [
+          {
+            "heading": "Two forms each",
+            "body": "“My” and “your” each have a form for masculine nouns and a form for feminine nouns. What counts is the gender of the person or thing you are talking about — **not** whether you yourself are a man or a woman.\n\n**yt / jote** is “your” when you talk to one person you call **ti** (a friend, a child). The polite “your” comes in lesson 4.",
+            "table": {
+              "headers": ["", "after a masculine noun", "after a feminine noun"],
+              "rows": [
+                ["my", "im — vëllai im, libri im", "ime — motra ime, shtëpia ime"],
+                ["your (ti)", "yt — vëllai yt, libri yt", "jote — motra jote, shtëpia jote"]
+              ]
+            },
+            "examples": [
+              { "sq": "Ky është babai im.", "en": "This is my father." },
+              { "sq": "Kjo është nëna ime.", "en": "This is my mother." },
+              { "sq": "A është ky vëllai yt?", "en": "Is this your brother?" },
+              { "sq": "Si quhet motra jote?", "en": "What is your sister's name?", "note": "quhet = is called" },
+              { "sq": "Kjo është shtëpia ime.", "en": "This is my house." }
+            ]
+          },
+          {
+            "heading": "Four new people",
+            "body": "**djalë** means “boy”, and **djali im** is “my son”. **vajzë** means “girl”, and **vajza ime** is “my daughter”.",
+            "table": {
+              "headers": ["Word", "With “the”", "Meaning"],
+              "rows": [
+                ["gjysh", "gjyshi", "grandfather"],
+                ["gjyshe", "gjyshja", "grandmother"],
+                ["djalë", "djali", "boy; son"],
+                ["vajzë", "vajza", "girl; daughter"]
+              ]
+            },
+            "examples": [
+              { "sq": "Gjyshi im është nga Gjirokastra.", "en": "My grandfather is from Gjirokastër." },
+              { "sq": "Kam një djalë dhe një vajzë.", "en": "I have a son and a daughter." }
+            ]
+          }
+        ],
+        "tip": "Two typical mistakes. 1) Forgetting the “the” ending: it is vëllai im, never “vëlla im”. 2) Choosing by your own gender: a man also says motra ime, a woman also says vëllai im. Look at the noun, not at yourself."
+      },
+      "vocab": [
+        { "sq": "gjysh", "en": "grandfather", "gender": "m", "pron": "jewsh (y like French u)", "emoji": "👴", "note": "the grandfather = gjyshi" },
+        { "sq": "gjyshe", "en": "grandmother", "gender": "f", "pron": "JEW-sheh", "emoji": "👵", "note": "the grandmother = gjyshja" },
+        { "sq": "djalë", "en": "boy; son", "gender": "m", "pron": "DYAH-luh", "emoji": "👦", "note": "the boy = djali; djali im = my son" },
+        { "sq": "vajzë", "en": "girl; daughter", "gender": "f", "pron": "VAI-zuh", "emoji": "👧", "note": "the girl = vajza; vajza ime = my daughter" },
+        { "sq": "im", "en": "my (after a masculine noun)", "pron": "eem" },
+        { "sq": "ime", "en": "my (after a feminine noun)", "pron": "EE-meh" },
+        { "sq": "yt", "en": "your (ti, after a masculine noun)", "pron": "ewt (y like French u)" },
+        { "sq": "jote", "en": "your (ti, after a feminine noun)", "pron": "YOH-teh" }
+      ],
+      "exercises": [
+        { "type": "match", "pairs": [ { "sq": "gjysh", "en": "grandfather" }, { "sq": "gjyshe", "en": "grandmother" }, { "sq": "djalë", "en": "boy, son" }, { "sq": "vajzë", "en": "girl, daughter" } ] },
+        { "type": "mcq", "prompt": "How do you say “my brother”?", "options": ["vëllai ime", "vëllai im", "vëlla im"], "answer": 1, "explain": "The noun takes its “the” ending (vëllai) and “my” follows it. Vëlla is masculine, so “my” is im, not ime." },
+        { "type": "mcq", "prompt": "What does this mean?", "sq": "gjyshja jote", "options": ["my grandmother", "your grandfather", "your grandmother"], "answer": 2, "explain": "Gjyshe → gjyshja is “the grandmother”, a feminine word, so “your” takes its feminine form jote. “Your grandfather” would be gjyshi yt." },
+        { "type": "fill", "sentence": "Kjo është motra ___.", "en": "This is my sister.", "options": ["im", "ime", "yt"], "answer": 1, "explain": "Motra is feminine, so “my” is ime. Im only follows masculine nouns, and yt means “your”." },
+        { "type": "fill", "sentence": "Ky është gjyshi ___.", "en": "This is my grandfather.", "options": ["ime", "jote", "im"], "answer": 2, "explain": "Gjyshi is masculine, so “my” is im. Ime and jote are the forms for feminine nouns." },
+        { "type": "truefalse", "statement": "A man says “motra im” because he himself is male.", "answer": false, "explain": "The form follows the noun, not the speaker. Motra is feminine, so everybody — man or woman — says motra ime." },
+        { "type": "fill", "sentence": "A është ky djali ___?", "en": "Is this your son?", "options": ["jote", "yt", "ime"], "answer": 1, "explain": "Djali is masculine, so “your” is yt. Jote is for feminine nouns, and ime means “my”." },
+        { "type": "listen", "sq": "Kjo është gjyshja ime.", "en": "This is my grandmother.", "explain": "Gjyshja (the grandmother) is feminine, so you hear kjo for “this” and ime for “my”." },
+        { "type": "fill", "sentence": "Arta, a është kjo shtëpia ___?", "en": "Arta, is this your house?", "options": ["yt", "jote", "im"], "answer": 1, "explain": "Shtëpia is feminine, so “your” is jote. Possessives work the same way for things as for people." },
+        { "type": "mcq", "prompt": "Which sentence is correct? (“My daughter is a student.”)", "options": ["Vajza im është studente.", "Vajzë ime është studente.", "Vajza ime është studente."], "answer": 2, "explain": "The noun needs its “the” ending (vajza, not vajzë), and because vajza is feminine “my” is ime." },
+        { "type": "bank", "direction": "sq2en", "prompt": "Gjyshi yt është nga Gjirokastra.", "answer": "Your grandfather is from Gjirokastër", "distractors": ["My", "grandmother", "brother"], "explain": "Gjysh → gjyshi is “the grandfather”; yt is “your” after a masculine noun. Together: your grandfather." },
+        { "type": "type", "direction": "sq2en", "prompt": "djali im", "answers": ["my son", "my boy"], "explain": "Djali is “the boy”, and with a possessive it means “son”. Im is “my” after a masculine noun." },
+        { "type": "bank", "direction": "en2sq", "prompt": "My grandmother has a son and a daughter.", "answer": "Gjyshja ime ka një djalë dhe një vajzë", "distractors": ["im", "gjyshi", "kam"], "explain": "Gjyshja is feminine, so “my” is ime. After një the words stay plain: një djalë, një vajzë. “She has” is ka." },
+        { "type": "type", "direction": "en2sq", "prompt": "your sister (said to a friend)", "answers": ["motra jote", "jot motër"], "explain": "The noun takes “the” (motër → motra) and the possessive follows. Motra is feminine, so “your” is jote." }
+      ]
+    },
+    {
+      "id": "u05l3",
+      "title": "His, her, their",
+      "goal": "You can say whose relative someone is: gruaja e tij, burri i saj, prindërit e tyre.",
+      "rule": {
+        "title": "Two small words: i tij, e saj, e tyre",
+        "intro": "“His”, “her” and “their” are made of two small words in Albanian. The second word tells you WHO owns; the first word (i or e) matches the noun in front of it. They also come after the noun, and the noun keeps its “the” ending.",
+        "sections": [
+          {
+            "heading": "Step 1: who is the owner?",
+            "body": "**tij** = of him (his)\n**saj** = of her (her)\n**tyre** = of them (their)\n\nThis part never changes."
+          },
+          {
+            "heading": "Step 2: i or e?",
+            "body": "Look at the noun just before it. After a **masculine** noun put **i**. After a **feminine** noun put **e**.\n\nSo the owner decides tij / saj / tyre, and the person or thing owned decides i / e.\n\nThis is the rule for the basic form of the noun, the one you use for the subject of a sentence and after **është**. Later you will meet other noun forms where the small word changes.",
+            "table": {
+              "headers": ["", "after a masculine noun", "after a feminine noun"],
+              "rows": [
+                ["his", "vëllai i tij", "motra e tij"],
+                ["her", "vëllai i saj", "motra e saj"],
+                ["their", "vëllai i tyre", "motra e tyre"]
+              ]
+            },
+            "examples": [
+              { "sq": "Ky është Agimi. Kjo është gruaja e tij.", "en": "This is Agim. This is his wife." },
+              { "sq": "Kjo është Drita. Ky është burri i saj.", "en": "This is Drita. This is her husband." },
+              { "sq": "Shtëpia e tyre është në Gjirokastër.", "en": "Their house is in Gjirokastër." }
+            ]
+          },
+          {
+            "heading": "New words — and parents",
+            "body": "**burrë** is “man” and also “husband”; **grua** is “woman” and also “wife”. **fëmijë** (child) looks the same after numbers: një fëmijë, dy fëmijë.\n\n**prindër** (parents) is a plural word. After a plural noun with “the” (in this basic form) the small word is **e**: prindërit e tij, prindërit e saj, prindërit e tyre.\n\nOne surprise: **fëmijë** ends like a feminine word, but it counts as masculine: **fëmija i tij** (his child).",
+            "table": {
+              "headers": ["Word", "With “the”", "Meaning"],
+              "rows": [
+                ["burrë", "burri", "man; husband"],
+                ["grua", "gruaja", "woman; wife"],
+                ["fëmijë", "fëmija", "child"],
+                ["prindër", "prindërit", "parents"]
+              ]
+            },
+            "examples": [
+              { "sq": "Kush është ky burrë?", "en": "Who is this man?" },
+              { "sq": "Kush është kjo grua?", "en": "Who is this woman?" },
+              { "sq": "Prindërit e saj kanë dy fëmijë.", "en": "Her parents have two children." }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: letting the owner decide everything, as in English. “His wife” is gruaja e tij — e because gruaja is feminine, tij because the owner is a man. “Gruaja i tij” is wrong."
+      },
+      "vocab": [
+        { "sq": "burrë", "en": "man; husband", "gender": "m", "pron": "BOO-rruh", "emoji": "🧔", "note": "the man = burri" },
+        { "sq": "grua", "en": "woman; wife", "gender": "f", "pron": "GROO-ah", "emoji": "👩", "note": "the woman = gruaja" },
+        { "sq": "fëmijë", "en": "child", "gender": "m", "pron": "fuh-MEE-yuh", "emoji": "🧒", "note": "the child = fëmija; masculine: fëmija i tij; dy fëmijë = two children" },
+        { "sq": "prindër", "en": "parents", "pron": "PREEN-duhr", "emoji": "👫", "note": "plural; the parents = prindërit" },
+        { "sq": "i tij / e tij", "en": "his", "pron": "ee TEEY / eh TEEY" },
+        { "sq": "i saj / e saj", "en": "her", "pron": "ee SAI / eh SAI" },
+        { "sq": "i tyre / e tyre", "en": "their", "pron": "ee TEW-reh / eh TEW-reh" }
+      ],
+      "exercises": [
+        { "type": "match", "pairs": [ { "sq": "burrë", "en": "man, husband" }, { "sq": "grua", "en": "woman, wife" }, { "sq": "fëmijë", "en": "child" }, { "sq": "prindër", "en": "parents" } ] },
+        { "type": "mcq", "prompt": "What does this mean?", "sq": "motra e tij", "options": ["her sister", "his sister", "their sister"], "answer": 1, "explain": "The second word names the owner: tij = of him, so “his”. The e is only there because motra is feminine." },
+        { "type": "mcq", "prompt": "How do you say “her brother”?", "options": ["vëllai i saj", "vëllai e saj", "vëllai i tij"], "answer": 0, "explain": "Owner is a woman → saj. The noun vëllai is masculine → i. So: vëllai i saj." },
+        { "type": "fill", "sentence": "Ky është Agimi. Kjo është gruaja ___.", "en": "This is Agim. This is his wife.", "options": ["i tij", "e tij", "e saj"], "answer": 1, "explain": "Agim is a man, so the owner word is tij. Gruaja is feminine, so the small word in front is e: gruaja e tij." },
+        { "type": "fill", "sentence": "Kjo është Drita. Ky është burri ___.", "en": "This is Drita. This is her husband.", "options": ["e saj", "i tij", "i saj"], "answer": 2, "explain": "Drita is a woman, so the owner word is saj. Burri is masculine, so the small word is i: burri i saj." },
+        { "type": "truefalse", "statement": "“Gruaja i tij” is the correct way to say “his wife”.", "answer": false, "explain": "The small word matches the noun before it, not the owner. Gruaja is feminine, so it must be gruaja e tij." },
+        { "type": "truefalse", "statement": "After the plural noun prindërit, the small word is e for every owner: prindërit e tij, prindërit e saj, prindërit e tyre.", "answer": true, "explain": "Plural nouns with the “the” ending take e, whoever the owner is: prindërit e tij, e saj, e tyre." },
+        { "type": "listen", "sq": "Kush është ky burrë?", "en": "Who is this man?", "explain": "Burrë is masculine, so “this” is ky. After ky the noun stays in its plain form: ky burrë." },
+        { "type": "fill", "sentence": "Besa dhe Genti kanë një vajzë. Vajza ___ është studente.", "en": "Besa and Genti have a daughter. Their daughter is a student.", "options": ["i tyre", "e tyre", "e tij"], "answer": 1, "explain": "Two owners → tyre (of them). Vajza is feminine → e. So: vajza e tyre." },
+        { "type": "mcq", "prompt": "How do you say “their father”?", "options": ["babai e tyre", "babai i tij", "babai i tyre"], "answer": 2, "explain": "“Their” is tyre. Babai is masculine, so the small word is i: babai i tyre." },
+        { "type": "bank", "direction": "sq2en", "prompt": "Kush është kjo grua?", "answer": "Who is this woman", "distractors": ["man", "her", "child"], "explain": "Kush = who, kjo = this (female), grua = woman. Kjo is used because grua is a feminine word." },
+        { "type": "type", "direction": "sq2en", "prompt": "burri i saj", "answers": ["her husband", "her man"], "explain": "Burri with a possessive means “husband”. Saj = of her; the i is there because burri is masculine." },
+        { "type": "bank", "direction": "en2sq", "prompt": "His parents have two children.", "answer": "Prindërit e tij kanë dy fëmijë", "distractors": ["i", "saj", "ka"], "explain": "Prindërit is plural, so the small word is e; the owner is a man, so tij. Parents are “they”, so the verb is kanë, and fëmijë stays the same after dy." },
+        { "type": "type", "direction": "en2sq", "prompt": "their child", "answers": ["fëmija i tyre"], "explain": "Fëmijë → fëmija is “the child”. It ends like a feminine word but counts as masculine, so the small word is i. Several owners → tyre: fëmija i tyre." }
+      ]
+    },
+    {
+      "id": "u05l4",
+      "title": "Our big family",
+      "goal": "You can say “our” and “your” (polite or to several people), name uncles, aunts and cousins, and use all possessives together.",
+      "rule": {
+        "title": "Our, your — and the whole set",
+        "intro": "Two owners are still missing: “we” and “you” (when you speak to several people, or politely to one person). After that you have the complete set — and a few more relatives to use it with, because Albanian is very exact about uncles and aunts.",
+        "sections": [
+          {
+            "heading": "Our and your",
+            "body": "“Our” has a masculine and a feminine form, like im / ime. **juaj** is easy: one form for both genders.\n\nUse **yt / jote** with someone you call ti. Use **juaj** with someone you call ju: several people, or one person you speak to politely.",
+            "table": {
+              "headers": ["", "after a masculine noun", "after a feminine noun"],
+              "rows": [
+                ["our", "ynë — babai ynë", "jonë — nëna jonë"],
+                ["your (ju)", "juaj — babai juaj", "juaj — nëna juaj"]
+              ]
+            },
+            "examples": [
+              { "sq": "Kjo është familja jonë.", "en": "This is our family." },
+              { "sq": "Gjyshi ynë është nga Gjirokastra.", "en": "Our grandfather is from Gjirokastër." },
+              { "sq": "A është kjo shtëpia juaj?", "en": "Is this your house? (polite, or to several people)" }
+            ]
+          },
+          {
+            "heading": "Uncles, aunts and cousins",
+            "body": "Albanian has different words for your father's side and your mother's side.\n\n**dajë** ends like a feminine word, but an uncle is a man, so it is masculine: **daja im**, daja ynë, daja i tij.",
+            "table": {
+              "headers": ["Word", "With “the”", "Meaning"],
+              "rows": [
+                ["xhaxha", "xhaxhai", "uncle (father's brother)"],
+                ["dajë", "daja", "uncle (mother's brother)"],
+                ["hallë", "halla", "aunt (father's sister)"],
+                ["teze", "tezja", "aunt (mother's sister)"],
+                ["kushëri", "kushëriri", "cousin (male)"],
+                ["kushërirë", "kushërira", "cousin (female)"]
+              ]
+            },
+            "examples": [
+              { "sq": "Kam një xhaxha dhe një dajë.", "en": "I have an uncle on my father's side and one on my mother's side." },
+              { "sq": "Tezja jonë ka një djalë.", "en": "Our aunt (mother's sister) has a son." },
+              { "sq": "Kushërira ime është studente.", "en": "My cousin (female) is a student." }
+            ]
+          },
+          {
+            "heading": "The whole set",
+            "body": "Every possessive comes after a noun with its “the” ending. Choose the column by the gender of that noun.\n\nThis table is for ONE person or thing (my brother, our house). With plural nouns (my brothers, our houses) some possessives have other forms, which come later.",
+            "table": {
+              "headers": ["Owner", "masculine noun: vëllai …", "feminine noun: motra …"],
+              "rows": [
+                ["my", "im", "ime"],
+                ["your (ti)", "yt", "jote"],
+                ["his", "i tij", "e tij"],
+                ["her", "i saj", "e saj"],
+                ["our", "ynë", "jonë"],
+                ["your (ju)", "juaj", "juaj"],
+                ["their", "i tyre", "e tyre"]
+              ]
+            }
+          },
+          {
+            "heading": "Good to recognise",
+            "body": "With a few very close family words Albanians often put “my” in FRONT, and then the noun has no “the” ending: **im vëlla** = vëllai im, **ime motër** = motra ime. For parents there are special old words: **im atë** = babai im (my father), **ime ëmë** = nëna ime (my mother; in speech often shortened to *ime më*).\n\nYou do not need to say these yet — the normal pattern is always correct — but you will hear them. One more useful phrase: **prindërit e mi** = my parents."
+          }
+        ],
+        "tip": "Typical mistakes: “daja ime” (wrong — an uncle is masculine: daja im), and using yt / jote with a stranger or with two people. To ju you say juaj: Si quhet vajza juaj?"
+      },
+      "vocab": [
+        { "sq": "xhaxha", "en": "uncle (father's brother)", "gender": "m", "pron": "jah-JAH", "emoji": "👨", "note": "the uncle = xhaxhai" },
+        { "sq": "dajë", "en": "uncle (mother's brother)", "gender": "m", "pron": "DAH-yuh", "emoji": "👨", "note": "the uncle = daja; masculine: daja im" },
+        { "sq": "hallë", "en": "aunt (father's sister)", "gender": "f", "pron": "HAH-lluh", "emoji": "👩", "note": "the aunt = halla" },
+        { "sq": "teze", "en": "aunt (mother's sister)", "gender": "f", "pron": "TEH-zeh", "emoji": "👩", "note": "the aunt = tezja" },
+        { "sq": "kushëri", "en": "cousin (male)", "gender": "m", "pron": "koo-shuh-REE", "emoji": "🧑", "note": "the cousin = kushëriri" },
+        { "sq": "kushërirë", "en": "cousin (female)", "gender": "f", "pron": "koo-shuh-REE-ruh", "emoji": "👧", "note": "the cousin = kushërira" },
+        { "sq": "ynë", "en": "our (after a masculine noun)", "pron": "EW-nuh (y like French u)" },
+        { "sq": "jonë", "en": "our (after a feminine noun)", "pron": "YOH-nuh" },
+        { "sq": "juaj", "en": "your (ju: polite or several people)", "pron": "YOO-ai" }
+      ],
+      "exercises": [
+        { "type": "match", "pairs": [ { "sq": "xhaxha", "en": "uncle (father's brother)" }, { "sq": "dajë", "en": "uncle (mother's brother)" }, { "sq": "hallë", "en": "aunt (father's sister)" }, { "sq": "teze", "en": "aunt (mother's sister)" }, { "sq": "kushëri", "en": "cousin (male)" } ] },
+        { "type": "mcq", "prompt": "How do you say “our father”?", "options": ["babai jonë", "babai ynë", "baba ynë"], "answer": 1, "explain": "Babai is masculine, so “our” is ynë (jonë is for feminine nouns). The noun keeps its “the” ending: babai." },
+        { "type": "mcq", "prompt": "Your mother's sister is your …", "options": ["hallë", "dajë", "xhaxha", "teze"], "answer": 3, "explain": "Teze is the aunt on your mother's side. Hallë is your father's sister; dajë and xhaxha are uncles." },
+        { "type": "fill", "sentence": "Kjo është familja ___.", "en": "This is our family.", "options": ["ynë", "jonë", "im"], "answer": 1, "explain": "Familja is feminine, so “our” is jonë. Ynë is the masculine form, and im means “my”." },
+        { "type": "fill", "sentence": "Zotëri, a është ky libri ___?", "en": "Sir, is this your book? (polite)", "options": ["juaj", "jonë", "jote"], "answer": 0, "explain": "You speak politely to a stranger (ju), so “your” is juaj. Jote is for feminine nouns with ti, and jonë means “our”." },
+        { "type": "truefalse", "statement": "Juaj has the same form after masculine and feminine nouns.", "answer": true, "explain": "Juaj is the same after both: babai juaj, nëna juaj. “Our” is different: it has ynë for masculine and jonë for feminine nouns." },
+        { "type": "mcq", "prompt": "How do you say “my uncle” (your mother's brother)?", "options": ["daja ime", "dajë im", "daja im"], "answer": 2, "explain": "Dajë ends like a feminine word, but an uncle is a man, so the word is masculine: daja im. The noun needs its “the” form daja." },
+        { "type": "listen", "sq": "Kam një kushëri dhe një kushërirë.", "en": "I have a male cousin and a female cousin.", "explain": "Kushëri is a male cousin, kushërirë a female cousin. After një both stay in their plain form." },
+        { "type": "fill", "sentence": "Kemi një xhaxha. Xhaxhai ___ është mësues.", "en": "We have an uncle. Our uncle is a teacher.", "options": ["jonë", "ynë", "e tyre"], "answer": 1, "explain": "Xhaxha → xhaxhai is masculine, so “our” is ynë. Jonë only follows feminine nouns." },
+        { "type": "mcq", "prompt": "“Im vëlla” means the same as …", "options": ["vëllai yt", "motra ime", "vëllai im"], "answer": 2, "explain": "With close family words “my” can stand in front, and then the noun has no “the” ending: im vëlla = vëllai im, my brother." },
+        { "type": "bank", "direction": "sq2en", "prompt": "Daja ynë ka dy fëmijë.", "answer": "Our uncle has two children", "distractors": ["aunt", "Your", "three"], "explain": "Daja is “the uncle” (mother's brother) and is masculine, so “our” is ynë. Dy fëmijë = two children." },
+        { "type": "type", "direction": "sq2en", "prompt": "tezja juaj", "answers": ["your aunt", "your aunt (mother's sister)", "your maternal aunt", "your auntie"], "explain": "Teze → tezja is “the aunt” on the mother's side. Juaj is “your” when you say ju (polite or to several people)." },
+        { "type": "bank", "direction": "en2sq", "prompt": "Their aunt is our mother.", "answer": "Tezja e tyre është nëna jonë", "distractors": ["i", "ynë", "juaj"], "explain": "Tezja is feminine → e tyre. Nëna is feminine → jonë. Each possessive follows the noun it belongs to." },
+        { "type": "type", "direction": "en2sq", "prompt": "our cousin (a girl)", "answers": ["kushërira jonë"], "explain": "Kushërirë → kushërira is “the cousin” for a girl or woman. It is feminine, so “our” is jonë, not ynë." }
+      ]
+    }
+  ],
+  "story": {
+    "title": "The family photo",
+    "intro": "Besa has invited her friend Luan to her family's old stone house in Gjirokastër. On the wall hangs a big family photo.",
+    "lines": [
+      { "speaker": "Besa", "sq": "Mirë se erdhe, Luan! Kjo është shtëpia jonë.", "en": "Welcome, Luan! This is our house." },
+      { "speaker": "Luan", "sq": "Faleminderit! Kush është ky?", "en": "Thank you! Who is this?" },
+      { "speaker": "Besa", "sq": "Ky është gjyshi im. Ai është tetëdhjetë vjeç.", "en": "This is my grandfather. He is eighty years old." },
+      { "speaker": "Luan", "sq": "Dhe kjo? A është kjo gjyshja jote?", "en": "And this? Is this your grandmother?" },
+      { "speaker": "Besa", "sq": "Po, kjo është gjyshja ime, Drita.", "en": "Yes, this is my grandmother, Drita." },
+      { "speaker": "Luan", "sq": "Kush është ai?", "en": "Who is that?" },
+      { "speaker": "Besa", "sq": "Ai është vëllai im, Genti. Gruaja e tij është nga Tirana.", "en": "That is my brother, Genti. His wife is from Tirana." },
+      { "speaker": "Luan", "sq": "A kanë fëmijë?", "en": "Do they have children?" },
+      { "speaker": "Besa", "sq": "Po, kanë dy fëmijë: një djalë dhe një vajzë.", "en": "Yes, they have two children: a son and a daughter." },
+      { "speaker": "Luan", "sq": "Unë kam vetëm një motër.", "en": "I have only (vetëm) one sister." },
+      { "speaker": "Besa", "sq": "Tani familja ime është edhe familja jote!", "en": "Now my family is your family too!" }
+    ],
+    "questions": [
+      { "type": "mcq", "prompt": "Who is Genti?", "options": ["Besa's grandfather", "Besa's brother", "Luan's brother"], "answer": 1, "explain": "Besa says “Ai është vëllai im, Genti” — vëllai im means “my brother”." },
+      { "type": "truefalse", "statement": "Genti's wife is from Gjirokastër.", "answer": false, "explain": "Besa says “Gruaja e tij është nga Tirana”: his wife is from Tirana. Gruaja e tij = his wife." },
+      { "type": "mcq", "prompt": "How many children do Genti and his wife have?", "options": ["one", "three", "two"], "answer": 2, "explain": "“Kanë dy fëmijë: një djalë dhe një vajzë” — they have two children, a son and a daughter." },
+      { "type": "truefalse", "statement": "Luan has two sisters.", "answer": false, "explain": "Luan says “Unë kam vetëm një motër” — he has only one sister. Two sisters would be dy motra." }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      { "type": "mcq", "prompt": "Someone points at a man and asks “Kush është ky?” Which answer is correct?", "options": ["Kjo është vëllai im.", "Ky është vëllai ime.", "Ky është vëllai im."], "answer": 2, "explain": "A brother is male, so “this” is ky, and vëllai is a masculine noun, so “my” is im." },
+      { "type": "fill", "sentence": "___ është gjyshja ime.", "en": "This is my grandmother.", "options": ["Kjo", "Ky", "Ai"], "answer": 0, "explain": "A grandmother is a woman, so “this” is kjo. Ky and ai are for men and boys." },
+      { "type": "mcq", "prompt": "Which word means “the mother”?", "options": ["nënë", "nëna", "nënja"], "answer": 1, "explain": "Feminine nouns in -ë change it to -a for “the”: nënë → nëna." },
+      { "type": "fill", "sentence": "Kam dy ___ dhe një vëlla.", "en": "I have two sisters and a brother.", "options": ["motër", "vëllai", "motra"], "answer": 2, "explain": "After dy you need the plural, and the plural of motër is motra. Motër is the singular, and vëllai means “the brother”." },
+      { "type": "fill", "sentence": "Babai ___ është mësues.", "en": "My father is a teacher.", "options": ["ime", "im", "jote"], "answer": 1, "explain": "Babai is masculine, so “my” is im. Ime and jote only follow feminine nouns." },
+      { "type": "fill", "sentence": "Besa, si quhet nëna ___?", "en": "Besa, what is your mother's name?", "options": ["yt", "jote", "im"], "answer": 1, "explain": "Nëna is feminine and you are talking to one friend (ti), so “your” is jote. Yt and im are masculine forms." },
+      { "type": "mcq", "prompt": "How do you say “his sister”?", "options": ["motra i tij", "motra e saj", "motra jote", "motra e tij"], "answer": 3, "explain": "Owner is a man → tij. Motra is feminine → e. So: motra e tij." },
+      { "type": "truefalse", "statement": "In “burri i saj”, the word saj tells you that the owner is a woman.", "answer": true, "explain": "Saj means “of her”. The i in front only shows that burri is a masculine noun." },
+      { "type": "fill", "sentence": "Arta ka një vëlla. Vëllai ___ është student.", "en": "Arta has a brother. Her brother is a student.", "options": ["e saj", "i tij", "i saj"], "answer": 2, "explain": "Arta is a woman, so the owner word is saj. Vëllai is masculine, so the small word is i: vëllai i saj." },
+      { "type": "mcq", "prompt": "How do you say “their house”?", "options": ["shtëpia e tyre", "shtëpia i tyre", "shtëpia jonë"], "answer": 0, "explain": "“Their” is tyre, and shtëpia is feminine, so the small word is e. Shtëpia jonë would be “our house”." },
+      { "type": "listen", "sq": "Familja jonë është nga Gjirokastra.", "en": "Our family is from Gjirokastër.", "explain": "Familja is feminine, so “our” is jonë. Nga means “from”." },
+      { "type": "truefalse", "statement": "“Daja ime” is correct, because dajë ends in -ë like a feminine word.", "answer": false, "explain": "Dajë (mother's brother) is a man, so the word is masculine whatever its ending: daja im." },
+      { "type": "bank", "direction": "sq2en", "prompt": "Gjyshi ynë ka dy vëllezër.", "answer": "Our grandfather has two brothers", "distractors": ["grandmother", "Your", "sisters"], "explain": "Gjyshi is masculine, so “our” is ynë. Vëllezër is the irregular plural of vëlla." },
+      { "type": "type", "direction": "sq2en", "prompt": "Kjo është gruaja ime.", "answers": ["This is my wife", "She is my wife", "That is my wife", "This is my woman"], "explain": "Gruaja with a possessive means “wife”. It is feminine, so you get kjo for “this” and ime for “my”." },
+      { "type": "bank", "direction": "en2sq", "prompt": "Her husband is my cousin.", "answer": "Burri i saj është kushëriri im", "distractors": ["e", "ime", "tij"], "explain": "Burri is masculine and the owner is a woman → i saj. Kushëriri is masculine → im." },
+      { "type": "type", "direction": "en2sq", "prompt": "your brother (polite)", "answers": ["vëllai juaj"], "explain": "The noun takes “the” (vëlla → vëllai). To someone you call ju, “your” is juaj — the same form for every noun." }
+    ]
+  }
+}

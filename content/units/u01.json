@@ -1,0 +1,1616 @@
+{
+  "id": "u01",
+  "place": "Tiranë",
+  "title": "Sounds and greetings",
+  "subtitle": "The alphabet and your first hellos",
+  "emoji": "🏙️",
+  "color": "#f4722b",
+  "cefr": "A0",
+  "culture": {
+    "title": "Tirana, the painted capital",
+    "emoji": "🕰️",
+    "text": "Tirana was founded in 1614 by Sulejman Pasha Bargjini and became the capital of Albania in 1920. Its heart is Skanderbeg Square, named after the national hero, whose statue on horseback stands on the square. Next to it is the Clock Tower from 1822, about 35 metres high. Edi Rama, a painter who was mayor from 2000 to 2011, had many grey apartment blocks painted in bright colours and patterns, and that became Tirana's trademark. Albanians usually say Tirana; Tiranë is the same name in its basic dictionary form."
+  },
+  "lessons": [
+    {
+      "id": "u01l1",
+      "title": "Easy sounds and hello",
+      "goal": "You can read simple Albanian words aloud and say hello, yes and no.",
+      "rule": {
+        "title": "You read exactly what you see",
+        "intro": "Albanian spelling is honest. The alphabet has 36 letters, and each letter always makes the same single sound. There are no surprises like English “though” and “tough”. Once you know the letters, you can read any Albanian word aloud.",
+        "sections": [
+          {
+            "heading": "Five easy vowels",
+            "body": "These five vowels never change their sound. Say them short and clear, and never slide into a second sound the way English does in “go” or “day”.",
+            "table": {
+              "headers": [
+                "Letter",
+                "Sounds like",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "a",
+                  "a in “father”",
+                  "kafe (coffee)"
+                ],
+                [
+                  "e",
+                  "e in “bed”",
+                  "hotel (hotel)"
+                ],
+                [
+                  "i",
+                  "ee in “see”",
+                  "taksi (taxi)"
+                ],
+                [
+                  "o",
+                  "o in “more”",
+                  "po (yes)"
+                ],
+                [
+                  "u",
+                  "oo in “moon”",
+                  "autobus (bus)"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Consonants that surprise English speakers",
+            "body": "Most consonants (b, d, f, k, l, m, n, p, s, t, v, z) sound as in English. Watch these five:",
+            "table": {
+              "headers": [
+                "Letter",
+                "Sounds like",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "j",
+                  "y in “yes”",
+                  "jo (no) = “yo”"
+                ],
+                [
+                  "c",
+                  "ts in “cats”",
+                  "polic (police officer) = “po-LEETS”"
+                ],
+                [
+                  "g",
+                  "always hard, g in “go”",
+                  "golf (golf)"
+                ],
+                [
+                  "h",
+                  "always spoken, h in “hat”",
+                  "hotel"
+                ],
+                [
+                  "r",
+                  "one quick tap of the tongue",
+                  "mirë (good)"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Where is the stress?",
+            "body": "Stress means the part of the word you say a little louder. Albanian does **not** write it. In our pronunciation hints the stressed part is in CAPITALS.\n\nMost often the stress is on the **last** part of the word, or on the one before the last. Many international words that look English are stressed at the end in Albanian.",
+            "examples": [
+              {
+                "sq": "kafe",
+                "en": "coffee",
+                "note": "ka-FEH"
+              },
+              {
+                "sq": "taksi",
+                "en": "taxi",
+                "note": "tak-SEE"
+              },
+              {
+                "sq": "telefon",
+                "en": "telephone",
+                "note": "teh-leh-FON"
+              },
+              {
+                "sq": "mirëdita",
+                "en": "good day",
+                "note": "mee-ruh-DEE-ta"
+              }
+            ]
+          },
+          {
+            "heading": "Your first words",
+            "body": "**Mirëdita** is the everyday hello during the day. It is built from *mirë* (good) and *dita* (the day). The letter **ë** is a weak “uh”, like the a in “sofa”. Lesson 2 trains it properly.",
+            "examples": [
+              {
+                "sq": "Mirëdita!",
+                "en": "Good day! / Hello!"
+              },
+              {
+                "sq": "Po.",
+                "en": "Yes."
+              },
+              {
+                "sq": "Jo.",
+                "en": "No."
+              },
+              {
+                "sq": "Mirë.",
+                "en": "Good. / Fine."
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: reading j like the English j. In Albanian j is always the y of “yes”, so jo sounds like “yo”, never like “Joe”."
+      },
+      "vocab": [
+        {
+          "sq": "po",
+          "en": "yes",
+          "pron": "poh",
+          "emoji": "✅"
+        },
+        {
+          "sq": "jo",
+          "en": "no",
+          "pron": "yoh",
+          "emoji": "❌"
+        },
+        {
+          "sq": "mirë",
+          "en": "good, fine, well",
+          "pron": "MEE-ruh",
+          "emoji": "👍"
+        },
+        {
+          "sq": "mirëdita",
+          "en": "good day, hello (daytime)",
+          "pron": "mee-ruh-DEE-ta",
+          "emoji": "☀️"
+        },
+        {
+          "sq": "kafe",
+          "en": "coffee",
+          "gender": "f",
+          "pron": "ka-FEH",
+          "emoji": "☕"
+        },
+        {
+          "sq": "taksi",
+          "en": "taxi",
+          "gender": "f",
+          "pron": "tak-SEE",
+          "emoji": "🚕"
+        },
+        {
+          "sq": "hotel",
+          "en": "hotel",
+          "gender": "m",
+          "pron": "ho-TEL",
+          "emoji": "🏨"
+        },
+        {
+          "sq": "telefon",
+          "en": "telephone",
+          "gender": "m",
+          "pron": "teh-leh-FON",
+          "emoji": "📞"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "How do you say “yes”?",
+          "options": [
+            "Jo",
+            "Mirë",
+            "Po"
+          ],
+          "answer": 2,
+          "explain": "Po means yes. Jo is no, and mirë means good or fine."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "po",
+              "en": "yes"
+            },
+            {
+              "sq": "jo",
+              "en": "no"
+            },
+            {
+              "sq": "mirë",
+              "en": "good, fine"
+            },
+            {
+              "sq": "mirëdita",
+              "en": "good day"
+            },
+            {
+              "sq": "kafe",
+              "en": "coffee"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The Albanian letter j sounds like…",
+          "sq": "jo",
+          "options": [
+            "y in “yes”",
+            "j in “jam”",
+            "h in “hat”"
+          ],
+          "answer": 0,
+          "explain": "The letter j is always the y of “yes”. That is why jo sounds like “yo”."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Albanian spelling is called “phonetic”. What does that mean?",
+          "options": [
+            "Many letters are silent",
+            "Each letter always makes the same sound",
+            "Words are spelled as in English"
+          ],
+          "answer": 1,
+          "explain": "In Albanian one letter stands for one sound, always. So you can read a word aloud just from its spelling."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which part of this word is stressed (said louder)?",
+          "sq": "telefon",
+          "options": [
+            "the first part: TE",
+            "the middle part: LE",
+            "the last part: FON"
+          ],
+          "answer": 2,
+          "explain": "Many international words, such as telefon, hotel, taksi and kafe, are stressed on the last part in Albanian: teh-leh-FON."
+        },
+        {
+          "type": "truefalse",
+          "statement": "The h in “hotel” is silent in Albanian.",
+          "answer": false,
+          "explain": "Albanian h is always spoken, like the h in “hat”. Every letter you see is pronounced: ho-TEL."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “Mirëdita” mean?",
+          "sq": "Mirëdita!",
+          "options": [
+            "Good night",
+            "Good day / hello",
+            "No, thank you"
+          ],
+          "answer": 1,
+          "explain": "Mirëdita is mirë (good) + dita (the day): the normal hello during the day."
+        },
+        {
+          "type": "fill",
+          "sentence": "— Kafe? — ___, kafe.",
+          "en": "— Coffee? — Yes, coffee.",
+          "options": [
+            "Po",
+            "Jo",
+            "Hotel"
+          ],
+          "answer": 0,
+          "explain": "The English says “yes”, and yes is po. Jo would mean no."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Taksi” is stressed on the first part, like English “TAXi”.",
+          "answer": false,
+          "explain": "It looks English, but Albanian puts the stress at the end: tak-SEE. Stress is not written, so you learn it with the word."
+        },
+        {
+          "type": "listen",
+          "sq": "Mirëdita",
+          "en": "Good day / hello",
+          "explain": "Write what you hear, letter by letter: mi-rë-di-ta. The weak “uh” sound is written ë."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "telefon",
+          "answers": [
+            "telephone",
+            "phone",
+            "a telephone",
+            "a phone",
+            "the telephone",
+            "the phone"
+          ],
+          "explain": "Telefon is an international word. Only the stress differs from English: teh-leh-FON."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Jo, taksi.",
+          "answer": "No, taxi",
+          "distractors": [
+            "yes",
+            "hotel",
+            "coffee"
+          ],
+          "explain": "Jo (said “yo”) means no, and taksi is taxi."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Good day (hello)",
+          "answers": [
+            "Mirëdita"
+          ],
+          "explain": "Mirëdita is written as one word: mirë (good) + dita (the day)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Yes, coffee",
+          "answer": "Po, kafe",
+          "distractors": [
+            "Jo",
+            "hotel",
+            "mirë"
+          ],
+          "explain": "Yes is po and coffee is kafe. Jo would mean no, and mirë means good."
+        }
+      ]
+    },
+    {
+      "id": "u01l2",
+      "title": "Tricky letters: ë ç q gj y",
+      "goal": "You can pronounce ë, ç, q, gj and y and greet people at any time of day.",
+      "rule": {
+        "title": "Five new sounds",
+        "intro": "Five Albanian letters look or sound unfamiliar: ë, ç, q, gj and y. Several of them appear in the everyday greetings, so they are worth a few minutes. Remember: one letter, one sound, always.",
+        "sections": [
+          {
+            "heading": "The five letters",
+            "body": "Read the table aloud. For **q** and **gj**, press the flat middle of your tongue against the roof of your mouth.",
+            "table": {
+              "headers": [
+                "Letter",
+                "Sounds like",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "ë",
+                  "a in “sofa”, a weak “uh”",
+                  "mirë (good)"
+                ],
+                [
+                  "ç",
+                  "ch in “church”",
+                  "çaj (tea)"
+                ],
+                [
+                  "q",
+                  "a soft “ch”, close to ty in British “tune”",
+                  "qytet (city)"
+                ],
+                [
+                  "gj",
+                  "a soft “j”, close to dy in British “during”",
+                  "gjuhë (language)"
+                ],
+                [
+                  "y",
+                  "say “ee” with rounded lips (French u, German ü)",
+                  "dy (two)"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Three things to remember",
+            "body": "**e and ë are different letters.** e is the clear e of “bed”; ë is the weak “uh”. At the end of a word ë is very soft, almost swallowed.\n\n**gj is one letter**, even though it is written with two characters. Never say g and then j.\n\n**q is never “kw”.** If the soft sound is hard for you, a plain “ch” for q and a plain English “j” for gj will be understood. Many speakers, especially in Kosovo, say them that way."
+          },
+          {
+            "heading": "Greetings by time of day",
+            "body": "Albanian has one greeting for each part of the day. The first three are *mirë* (good) joined to a time word and written as **one word**. “Good night” is different: it is written as three separate words.",
+            "table": {
+              "headers": [
+                "Albanian",
+                "English",
+                "When"
+              ],
+              "rows": [
+                [
+                  "Mirëmëngjes",
+                  "Good morning",
+                  "in the morning"
+                ],
+                [
+                  "Mirëdita",
+                  "Good day",
+                  "late morning and afternoon"
+                ],
+                [
+                  "Mirëmbrëma",
+                  "Good evening",
+                  "in the evening, when you arrive"
+                ],
+                [
+                  "Natën e mirë",
+                  "Good night",
+                  "when you leave late or go to bed"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Tungjatjeta!",
+                "en": "Hello!",
+                "note": "polite, works at any time of day"
+              },
+              {
+                "sq": "Ç'kemi?",
+                "en": "What's up?",
+                "note": "only with friends"
+              },
+              {
+                "sq": "Mirëmëngjes, Arta!",
+                "en": "Good morning, Arta!"
+              },
+              {
+                "sq": "Natën e mirë!",
+                "en": "Good night!"
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: leaving out the two dots or the tail when writing. Ë and ç are separate letters, not decorations: e and ë, c and ç are different sounds."
+      },
+      "vocab": [
+        {
+          "sq": "mirëmëngjes",
+          "en": "good morning",
+          "pron": "mee-ruh-muhn-JES",
+          "emoji": "🌅"
+        },
+        {
+          "sq": "mirëmbrëma",
+          "en": "good evening",
+          "pron": "mee-ruhm-BRUH-ma",
+          "emoji": "🌆"
+        },
+        {
+          "sq": "natën e mirë",
+          "en": "good night",
+          "pron": "NAH-tuhn eh MEE-ruh",
+          "emoji": "🌙"
+        },
+        {
+          "sq": "tungjatjeta",
+          "en": "hello (polite, any time)",
+          "pron": "toon-jat-YEH-ta",
+          "emoji": "👋",
+          "note": "Literally “may your life be long”."
+        },
+        {
+          "sq": "ç'kemi",
+          "en": "what's up? (to friends)",
+          "pron": "CHKEH-mee",
+          "emoji": "🤙"
+        },
+        {
+          "sq": "çaj",
+          "en": "tea",
+          "gender": "m",
+          "pron": "chai (rhymes with “why”)",
+          "emoji": "🍵"
+        },
+        {
+          "sq": "qytet",
+          "en": "city, town",
+          "gender": "m",
+          "pron": "chü-TET",
+          "emoji": "🏙️"
+        },
+        {
+          "sq": "gjuhë",
+          "en": "language",
+          "gender": "f",
+          "pron": "JOO-huh",
+          "emoji": "🗣️"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Which greeting do you use in the morning?",
+          "options": [
+            "Mirëmbrëma",
+            "Natën e mirë",
+            "Mirëmëngjes"
+          ],
+          "answer": 2,
+          "explain": "Mirëmëngjes is mirë (good) + mëngjes (morning). Mirëmbrëma is for the evening and natën e mirë for the night."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "mirëmëngjes",
+              "en": "good morning"
+            },
+            {
+              "sq": "mirëmbrëma",
+              "en": "good evening"
+            },
+            {
+              "sq": "natën e mirë",
+              "en": "good night"
+            },
+            {
+              "sq": "tungjatjeta",
+              "en": "hello (polite)"
+            },
+            {
+              "sq": "ç'kemi?",
+              "en": "what's up?"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The letter ë sounds like…",
+          "sq": "mirë",
+          "options": [
+            "the a in “sofa”",
+            "the e in “bed”",
+            "the ee in “see”"
+          ],
+          "answer": 0,
+          "explain": "Ë is a weak “uh”, like the a in “sofa”. The clear e of “bed” is written with a plain e."
+        },
+        {
+          "type": "mcq",
+          "prompt": "The letter ç sounds like…",
+          "sq": "çaj",
+          "options": [
+            "s in “sun”",
+            "ch in “church”",
+            "k in “key”"
+          ],
+          "answer": 1,
+          "explain": "Ç is always the ch of “church”, so çaj sounds like “chai”."
+        },
+        {
+          "type": "truefalse",
+          "statement": "The Albanian q is pronounced “kw”, as in English “queen”.",
+          "answer": false,
+          "explain": "Q is a soft “ch” sound made with the flat tongue. It is never “kw”, and it is not followed by u as in English."
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say the letter y, as in “qytet” (city)?",
+          "sq": "qytet",
+          "options": [
+            "like y in “yes”",
+            "like the word “eye”",
+            "like “ee” with rounded lips"
+          ],
+          "answer": 2,
+          "explain": "Y is a vowel: say “ee” and round your lips. The y of “yes” is written j in Albanian."
+        },
+        {
+          "type": "fill",
+          "sentence": "___, Agim!",
+          "en": "Good evening, Agim!",
+          "options": [
+            "Mirëmëngjes",
+            "Mirëmbrëma",
+            "Natën e mirë"
+          ],
+          "answer": 1,
+          "explain": "Good evening is mirëmbrëma. Natën e mirë means good night and is only said when you part or go to bed."
+        },
+        {
+          "type": "mcq",
+          "prompt": "“Ç'kemi?” is the right greeting for…",
+          "sq": "Ç'kemi?",
+          "options": [
+            "a police officer you do not know",
+            "a friend",
+            "your new boss"
+          ],
+          "answer": 1,
+          "explain": "Ç'kemi? means “what's up?” and is casual, so it is only for friends. With strangers use tungjatjeta or the greeting for the time of day."
+        },
+        {
+          "type": "fill",
+          "sentence": "— Kafe? — Jo, ___.",
+          "en": "— Coffee? — No, tea.",
+          "options": [
+            "qytet",
+            "gjuhë",
+            "çaj"
+          ],
+          "answer": 2,
+          "explain": "Tea is çaj, with ç as in “church”. Qytet means city and gjuhë means language."
+        },
+        {
+          "type": "listen",
+          "sq": "Mirëmëngjes",
+          "en": "Good morning",
+          "explain": "One word: mirë + mëngjes. The weak “uh” is written ë, and the soft “j” sound is the single letter gj."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "gjuhë",
+          "answers": [
+            "language",
+            "a language",
+            "the language",
+            "tongue"
+          ],
+          "explain": "Gjuhë means language. Gj is one letter with one soft “j” sound, and the final ë is a weak “uh”."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Natën e mirë, Teuta!",
+          "answer": "Good night, Teuta",
+          "distractors": [
+            "morning",
+            "evening",
+            "day"
+          ],
+          "explain": "Natën e mirë is good night. Natën comes from the word for night; the other greetings use mëngjes (morning), dita (day) and mbrëma (evening)."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Hello (polite, any time of day)",
+          "answers": [
+            "Tungjatjeta",
+            "Përshëndetje"
+          ],
+          "explain": "Tungjatjeta works at any hour and is polite. Remember gj is one letter: tun-gjat-je-ta. (Përshëndetje, which you meet in the next lesson, is also a correct hello.)"
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Good night",
+          "answer": "Natën e mirë",
+          "distractors": [
+            "mirëmbrëma",
+            "çaj",
+            "po"
+          ],
+          "explain": "Unlike the one-word greetings, good night is written as three words: natën e mirë. Mirëmbrëma means good evening."
+        }
+      ]
+    },
+    {
+      "id": "u01l3",
+      "title": "Double letters and polite words",
+      "goal": "You can read dh, th, ll, rr, nj, sh, zh, x and xh, and say please, thank you, sorry and goodbye.",
+      "rule": {
+        "title": "Two characters, one letter",
+        "intro": "Some Albanian letters are written with two characters, like gj in lesson 2. Each pair is **one letter** with **one sound**. They even have their own place in the alphabet: in a dictionary, dh comes after d. The single letter **x** is in this lesson too, because it never sounds like the English x.",
+        "sections": [
+          {
+            "heading": "The nine sounds",
+            "body": "Never split the pairs. Read each one as a single sound.",
+            "table": {
+              "headers": [
+                "Letter",
+                "Sounds like",
+                "Example"
+              ],
+              "rows": [
+                [
+                  "dh",
+                  "th in “this”",
+                  "dhe (and)"
+                ],
+                [
+                  "th",
+                  "th in “think”",
+                  "Theth (a mountain village)"
+                ],
+                [
+                  "ll",
+                  "the heavy l in “ball”",
+                  "mollë (apple)"
+                ],
+                [
+                  "rr",
+                  "a long rolled r",
+                  "rrugë (street)"
+                ],
+                [
+                  "nj",
+                  "ny in “canyon”",
+                  "një (one, a)"
+                ],
+                [
+                  "sh",
+                  "sh in “ship”",
+                  "shumë (very, much)"
+                ],
+                [
+                  "zh",
+                  "s in “pleasure”",
+                  "zhurmë (noise)"
+                ],
+                [
+                  "x",
+                  "ds in “kids”",
+                  "nxënës (pupil)"
+                ],
+                [
+                  "xh",
+                  "j in “jam”",
+                  "xhaketë (jacket)"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Pairs to keep apart",
+            "body": "**dh and th**: dh buzzes (this), th only blows air (think).\n\n**l and ll**: l is light, as in “leaf”; ll is heavy, as in “ball”.\n\n**r and rr**: r is one quick tap; rr is a long roll.\n\n**x and xh**: x is “dz”, xh is the English j of “jam”. The letter x is never “ks”."
+          },
+          {
+            "heading": "Polite words",
+            "body": "Now you can read the words that make people smile.",
+            "table": {
+              "headers": [
+                "Albanian",
+                "English"
+              ],
+              "rows": [
+                [
+                  "Përshëndetje",
+                  "Hello (any time, friendly)"
+                ],
+                [
+                  "Faleminderit",
+                  "Thank you"
+                ],
+                [
+                  "Ju lutem",
+                  "Please"
+                ],
+                [
+                  "Më fal",
+                  "Sorry / Excuse me"
+                ],
+                [
+                  "Mirupafshim",
+                  "Goodbye"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Faleminderit shumë!",
+                "en": "Thank you very much!"
+              },
+              {
+                "sq": "Po, ju lutem.",
+                "en": "Yes, please."
+              },
+              {
+                "sq": "Jo, faleminderit.",
+                "en": "No, thank you."
+              },
+              {
+                "sq": "Kafe dhe çaj.",
+                "en": "Coffee and tea."
+              },
+              {
+                "sq": "Më fal!",
+                "en": "Sorry!",
+                "note": "to one person you know; to a stranger say Më falni!"
+              }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: reading the h as a separate sound. In sh, th, dh, zh and xh the h is not pronounced on its own. It only changes the first character into a new letter."
+      },
+      "vocab": [
+        {
+          "sq": "përshëndetje",
+          "en": "hello",
+          "pron": "puhr-shuhn-DET-yeh",
+          "emoji": "👋"
+        },
+        {
+          "sq": "faleminderit",
+          "en": "thank you",
+          "pron": "fa-leh-meen-DEH-reet",
+          "emoji": "🙏"
+        },
+        {
+          "sq": "ju lutem",
+          "en": "please",
+          "pron": "yoo LOO-tem",
+          "emoji": "🤲"
+        },
+        {
+          "sq": "më fal",
+          "en": "sorry, excuse me",
+          "pron": "muh FAL",
+          "emoji": "😅",
+          "note": "To a stranger or a group: më falni."
+        },
+        {
+          "sq": "mirupafshim",
+          "en": "goodbye",
+          "pron": "mee-roo-PAF-sheem",
+          "emoji": "🫡"
+        },
+        {
+          "sq": "shumë",
+          "en": "very, much, a lot",
+          "pron": "SHOO-muh",
+          "emoji": "💯"
+        },
+        {
+          "sq": "dhe",
+          "en": "and",
+          "pron": "theh (th as in “this”)",
+          "emoji": "➕"
+        },
+        {
+          "sq": "rrugë",
+          "en": "street, road",
+          "gender": "f",
+          "pron": "RROO-guh",
+          "emoji": "🛣️"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Which of these means “hello”?",
+          "options": [
+            "Mirupafshim",
+            "Përshëndetje",
+            "Faleminderit"
+          ],
+          "answer": 1,
+          "explain": "Përshëndetje is a friendly hello for any time of day. Mirupafshim is goodbye and faleminderit is thank you."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "faleminderit",
+              "en": "thank you"
+            },
+            {
+              "sq": "ju lutem",
+              "en": "please"
+            },
+            {
+              "sq": "më fal",
+              "en": "sorry"
+            },
+            {
+              "sq": "mirupafshim",
+              "en": "goodbye"
+            },
+            {
+              "sq": "përshëndetje",
+              "en": "hello"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "The letter dh sounds like…",
+          "sq": "dhe",
+          "options": [
+            "th in “this”",
+            "d and h said one after the other",
+            "th in “think”"
+          ],
+          "answer": 0,
+          "explain": "Dh is one letter with the buzzing th of “this”. The airy th of “think” is written th."
+        },
+        {
+          "type": "mcq",
+          "prompt": "How is xh pronounced, as in “xhaketë” (jacket)?",
+          "sq": "xhaketë",
+          "options": [
+            "ds as in “kids”",
+            "s as in “pleasure”",
+            "j as in “jam”"
+          ],
+          "answer": 2,
+          "explain": "Xh is the English j of “jam”, so xhaketë sounds almost like “jacket”. The “dz” sound is x alone, and the s of “pleasure” is zh."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which word has a long rolled r?",
+          "options": [
+            "mirë",
+            "rrugë",
+            "faleminderit"
+          ],
+          "answer": 1,
+          "explain": "Only rrugë (street) is written with rr, the long roll. A single r, as in mirë and faleminderit, is one quick tap."
+        },
+        {
+          "type": "truefalse",
+          "statement": "In the Albanian alphabet, sh counts as one letter.",
+          "answer": true,
+          "explain": "Sh, like dh, th, ll, rr, nj, zh, xh and gj, is a single letter with a single sound, even though it is written with two characters."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kafe ___ çaj.",
+          "en": "Coffee and tea.",
+          "options": [
+            "shumë",
+            "dhe",
+            "po"
+          ],
+          "answer": 1,
+          "explain": "And is dhe, with dh as in “this”. Shumë means very or much, and po means yes."
+        },
+        {
+          "type": "fill",
+          "sentence": "Po, ju ___.",
+          "en": "Yes, please.",
+          "options": [
+            "lutem",
+            "fal",
+            "shumë"
+          ],
+          "answer": 0,
+          "explain": "Please is the fixed pair ju lutem. Fal belongs to më fal (sorry)."
+        },
+        {
+          "type": "truefalse",
+          "statement": "In “një” (one, a), nj is read as n followed by the English j of “jam”.",
+          "answer": false,
+          "explain": "Nj is one letter and sounds like the ny in “canyon”. The j of “jam” is written xh in Albanian."
+        },
+        {
+          "type": "listen",
+          "sq": "Faleminderit shumë",
+          "en": "Thank you very much",
+          "explain": "Shumë starts with sh, one letter for the sound of “ship”, and ends in the weak ë."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Më fal!",
+          "answers": [
+            "Sorry",
+            "Excuse me",
+            "I'm sorry",
+            "Im sorry",
+            "I am sorry",
+            "Pardon",
+            "Pardon me",
+            "Forgive me"
+          ],
+          "explain": "Më fal is how you say sorry or excuse me to one person you know. Literally it means “forgive me”."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Jo, faleminderit.",
+          "answer": "No, thank you",
+          "distractors": [
+            "yes",
+            "please",
+            "goodbye"
+          ],
+          "explain": "Jo is no and faleminderit is thank you. This is the polite way to refuse something."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Goodbye",
+          "answers": [
+            "Mirupafshim",
+            "Mirë u pafshim",
+            "Lamtumirë"
+          ],
+          "explain": "Mirupafshim is one word. The sh in the middle is one letter, the sound of “ship”."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Thank you and goodbye",
+          "answer": "Faleminderit dhe mirupafshim",
+          "distractors": [
+            "jo",
+            "lutem",
+            "rrugë"
+          ],
+          "explain": "And is dhe, so the two polite words are simply joined: faleminderit dhe mirupafshim."
+        }
+      ]
+    },
+    {
+      "id": "u01l4",
+      "title": "A first tiny conversation",
+      "goal": "You can greet someone, ask how they are in a familiar or a polite way, answer and say goodbye.",
+      "rule": {
+        "title": "Ti or ju? Your first conversation",
+        "intro": "Albanian has two words for “you”. Which one you choose shows how well you know the person. In this lesson you learn them inside ready-made phrases, and you put the whole unit together in one short conversation.",
+        "sections": [
+          {
+            "heading": "Two words for “you”",
+            "body": "**ti** is familiar. **ju** is polite, and it is also used for more than one person. The question “How are you?” changes with them.",
+            "table": {
+              "headers": [
+                "Word",
+                "Use it with",
+                "How are you?",
+                "And you?"
+              ],
+              "rows": [
+                [
+                  "ti",
+                  "one friend, family member or child",
+                  "Si je?",
+                  "Po ti?"
+                ],
+                [
+                  "ju",
+                  "a stranger, an older person, staff in a shop; any group",
+                  "Si jeni?",
+                  "Po ju?"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "The conversation, step by step",
+            "body": "1. Greet. 2. Ask *Si je?* or *Si jeni?* 3. Answer *Mirë, faleminderit* and ask back. 4. Say goodbye.\n\nIn *Po ti?* and *Po ju?* the word **po** does not mean yes. At the start of a question like this it means “and what about…?”.",
+            "examples": [
+              {
+                "sq": "Ç'kemi, Agim! Si je?",
+                "en": "What's up, Agim! How are you?",
+                "note": "familiar"
+              },
+              {
+                "sq": "Mirë, faleminderit. Po ti?",
+                "en": "Fine, thank you. And you?"
+              },
+              {
+                "sq": "Mirëdita, zonjë! Si jeni?",
+                "en": "Good day, madam! How are you?",
+                "note": "polite"
+              },
+              {
+                "sq": "Shumë mirë, faleminderit. Po ju?",
+                "en": "Very well, thank you. And you?"
+              },
+              {
+                "sq": "Ditën e mirë!",
+                "en": "Have a nice day!",
+                "note": "said when you leave"
+              }
+            ]
+          },
+          {
+            "heading": "Sir and madam",
+            "body": "To be polite to a stranger, add **zotëri** (sir) or **zonjë** (madam) after the greeting: *Mirëmbrëma, zotëri!* These two normally go with **ju**.\n\nYou already know ju from *ju lutem* (please)."
+          }
+        ],
+        "tip": "Typical mistake: mixing the two styles. Si jeni? goes with Po ju?, and Si je? goes with Po ti?. When you are not sure, use ju. It is never rude."
+      },
+      "vocab": [
+        {
+          "sq": "ti",
+          "en": "you (one person, familiar)",
+          "pron": "tee",
+          "emoji": "🫵"
+        },
+        {
+          "sq": "ju",
+          "en": "you (polite, or several people)",
+          "pron": "yoo",
+          "emoji": "🤝"
+        },
+        {
+          "sq": "si je?",
+          "en": "how are you? (familiar)",
+          "pron": "see YEH",
+          "emoji": "🙂"
+        },
+        {
+          "sq": "si jeni?",
+          "en": "how are you? (polite or plural)",
+          "pron": "see YEH-nee",
+          "emoji": "🎩"
+        },
+        {
+          "sq": "po ti?",
+          "en": "and you? (familiar)",
+          "pron": "poh TEE",
+          "emoji": "↩️"
+        },
+        {
+          "sq": "po ju?",
+          "en": "and you? (polite or plural)",
+          "pron": "poh YOO",
+          "emoji": "↪️"
+        },
+        {
+          "sq": "shumë mirë",
+          "en": "very well, very good",
+          "pron": "SHOO-muh MEE-ruh",
+          "emoji": "😄"
+        },
+        {
+          "sq": "zotëri",
+          "en": "sir, gentleman",
+          "gender": "m",
+          "pron": "zo-tuh-REE",
+          "emoji": "👨"
+        },
+        {
+          "sq": "zonjë",
+          "en": "madam, lady",
+          "gender": "f",
+          "pron": "ZOH-nyuh",
+          "emoji": "👩"
+        },
+        {
+          "sq": "ditën e mirë",
+          "en": "have a nice day",
+          "pron": "DEE-tuhn eh MEE-ruh",
+          "emoji": "🌞"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "You meet your friend Agim. How do you ask “How are you?”",
+          "options": [
+            "Si jeni?",
+            "Si je?",
+            "Po ju?"
+          ],
+          "answer": 1,
+          "explain": "A friend is ti, and the ti question is Si je?. Si jeni? is the polite ju form."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "si je?",
+              "en": "how are you? (familiar)"
+            },
+            {
+              "sq": "si jeni?",
+              "en": "how are you? (polite)"
+            },
+            {
+              "sq": "shumë mirë",
+              "en": "very well"
+            },
+            {
+              "sq": "zotëri",
+              "en": "sir"
+            },
+            {
+              "sq": "zonjë",
+              "en": "madam"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "You speak to an elderly lady you do not know. Which word for “you” fits?",
+          "options": [
+            "ti",
+            "jo",
+            "ju"
+          ],
+          "answer": 2,
+          "explain": "Strangers and older people get the polite ju. Ti is only for friends, family and children."
+        },
+        {
+          "type": "truefalse",
+          "statement": "You say “ju” when you speak to a group of friends.",
+          "answer": true,
+          "explain": "Ju has two jobs: it is polite for one person, and it is the normal “you” for several people, even close friends."
+        },
+        {
+          "type": "fill",
+          "sentence": "Mirëdita, zotëri! Si ___?",
+          "en": "Good day, sir! How are you?",
+          "options": [
+            "je",
+            "jeni",
+            "mirë"
+          ],
+          "answer": 1,
+          "explain": "Zotëri (sir) is polite, so it needs the ju form: Si jeni?"
+        },
+        {
+          "type": "fill",
+          "sentence": "Ç'kemi, Besa! Si ___?",
+          "en": "What's up, Besa! How are you? (to a friend)",
+          "options": [
+            "je",
+            "jeni",
+            "ju"
+          ],
+          "answer": 0,
+          "explain": "Ç'kemi and a first name show that Besa is a friend, so you use the ti form: Si je?"
+        },
+        {
+          "type": "mcq",
+          "prompt": "A shop assistant asks you “Si jeni?”. Which reply matches her polite style?",
+          "options": [
+            "Mirë, faleminderit. Po ti?",
+            "Natën e mirë. Po ju?",
+            "Mirë, faleminderit. Po ju?"
+          ],
+          "answer": 2,
+          "explain": "She used the ju form (Si jeni?), so you ask back with Po ju?. Po ti? would suddenly be familiar."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “po” mean in “Po ti?”",
+          "sq": "Po ti?",
+          "options": [
+            "yes",
+            "and (what about)",
+            "no"
+          ],
+          "answer": 1,
+          "explain": "At the start of a short question, po means “and what about…?”. Po ti? is “And you?”, not “Yes you?”."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Ditën e mirë!” is what you say when you go to bed.",
+          "answer": false,
+          "explain": "Ditën e mirë means “have a nice day” and is said when you leave during the day. At bedtime you say Natën e mirë."
+        },
+        {
+          "type": "listen",
+          "sq": "Si jeni, zonjë?",
+          "en": "How are you, madam?",
+          "explain": "Zonjë (madam) goes with the polite form Si jeni?. Note nj, one letter that sounds like ny in “canyon”."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Shumë mirë, faleminderit.",
+          "answers": [
+            "Very well, thank you",
+            "Very well thank you",
+            "Very well, thanks",
+            "Very well thanks",
+            "Very good, thank you",
+            "Very good thank you",
+            "Very good, thanks",
+            "Very good thanks",
+            "Very fine, thank you",
+            "Very fine thank you"
+          ],
+          "explain": "Shumë (very) stands in front of mirë (well, good), just as in English. Faleminderit is thank you."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Po ju, zotëri?",
+          "answer": "And you, sir",
+          "distractors": [
+            "madam",
+            "yes",
+            "how"
+          ],
+          "explain": "Before ju in a question, po means “and”. Zotëri is sir; madam would be zonjë."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "How are you? (to a friend)",
+          "answers": [
+            "Si je",
+            "Si je ti",
+            "Ti si je"
+          ],
+          "explain": "A friend is ti, so the question is Si je?. To a stranger you would say Si jeni?"
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Have a nice day, madam",
+          "answer": "Ditën e mirë, zonjë",
+          "distractors": [
+            "natën",
+            "zotëri",
+            "shumë"
+          ],
+          "explain": "Have a nice day is ditën e mirë. Natën e mirë would be good night, and zotëri means sir."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "Morning on Skanderbeg Square",
+    "intro": "On the main square of Tirana, Besa meets her elderly neighbour Luan. Then they stop at the café where her friend Genti works.",
+    "lines": [
+      {
+        "speaker": "Besa",
+        "sq": "Mirëmëngjes, zotëri!",
+        "en": "Good morning, sir!"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Mirëmëngjes, Besa! Si je?",
+        "en": "Good morning, Besa! How are you?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Mirë, faleminderit. Po ju?",
+        "en": "Fine, thank you. And you?"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Shumë mirë, faleminderit.",
+        "en": "Very well, thank you."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Ç'kemi, Besa! Si je?",
+        "en": "What's up, Besa! How are you?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Mirë, Genti. Po ti?",
+        "en": "Fine, Genti. And you?"
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Shumë mirë. Kafe?",
+        "en": "Very well. Coffee?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Po, faleminderit.",
+        "en": "Yes, thank you."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Po ju, zotëri? Kafe?",
+        "en": "And you, sir? Coffee?"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Jo, faleminderit. Çaj, ju lutem.",
+        "en": "No, thank you. Tea, please."
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Faleminderit shumë, Genti. Mirupafshim!",
+        "en": "Thank you very much, Genti. Goodbye!"
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Mirupafshim, Besa! Ditën e mirë, zotëri!",
+        "en": "Goodbye, Besa! Have a nice day, sir!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "Why does Besa say “Po ju?” to Luan and not “Po ti?”",
+        "options": [
+          "Because it is morning",
+          "Because Luan is older and she is being polite",
+          "Because Luan is her best friend"
+        ],
+        "answer": 1,
+        "explain": "Ju is the polite “you” for older people and strangers. Luan, being older, can answer Besa with the familiar Si je?"
+      },
+      {
+        "type": "truefalse",
+        "statement": "Besa and Genti speak to each other in the familiar ti style.",
+        "answer": true,
+        "explain": "Genti greets her with Ç'kemi and Si je?, and Besa asks back Po ti?. All of these are familiar forms for friends."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What does Luan ask for?",
+        "options": [
+          "Tea",
+          "Coffee",
+          "Nothing"
+        ],
+        "answer": 0,
+        "explain": "He refuses the coffee with Jo, faleminderit and then says Çaj, ju lutem: tea, please."
+      },
+      {
+        "type": "truefalse",
+        "statement": "The story takes place in the evening.",
+        "answer": false,
+        "explain": "Besa and Luan greet each other with Mirëmëngjes, the morning greeting. In the evening they would say Mirëmbrëma."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "How is “jo” (no) pronounced?",
+        "sq": "jo",
+        "options": [
+          "“yo”",
+          "“Joe”",
+          "“ho”"
+        ],
+        "answer": 0,
+        "explain": "The letter j is always the y of “yes”, so jo sounds like “yo”."
+      },
+      {
+        "type": "mcq",
+        "prompt": "You walk into a restaurant at 9 in the evening. What do you say?",
+        "options": [
+          "Mirëmëngjes",
+          "Natën e mirë",
+          "Mirëdita",
+          "Mirëmbrëma"
+        ],
+        "answer": 3,
+        "explain": "Mirëmbrëma is the evening greeting when you arrive. Natën e mirë is only said when you leave or go to bed."
+      },
+      {
+        "type": "truefalse",
+        "statement": "The Albanian c is pronounced “k”, as in English “cat”.",
+        "answer": false,
+        "explain": "C is always “ts”, as in “cats”. The k sound is written with the letter k."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which letter makes the sound of ch in “church”?",
+        "options": [
+          "c",
+          "x",
+          "sh",
+          "ç"
+        ],
+        "answer": 3,
+        "explain": "Ç is the ch of “church”, as in çaj (tea). Without the tail, c is “ts”; x is “dz” and sh is the sh of “ship”."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which word means “city”?",
+        "options": [
+          "gjuhë",
+          "rrugë",
+          "qytet",
+          "çaj"
+        ],
+        "answer": 2,
+        "explain": "Qytet is city. Gjuhë is language, rrugë is street and çaj is tea."
+      },
+      {
+        "type": "fill",
+        "sentence": "Faleminderit ___!",
+        "en": "Thank you very much!",
+        "options": [
+          "shumë",
+          "dhe",
+          "jo"
+        ],
+        "answer": 0,
+        "explain": "Very much is shumë, placed after faleminderit. Dhe means and."
+      },
+      {
+        "type": "fill",
+        "sentence": "Mirëmëngjes, zonjë! Si ___?",
+        "en": "Good morning, madam! How are you?",
+        "options": [
+          "je",
+          "ti",
+          "jeni"
+        ],
+        "answer": 2,
+        "explain": "Zonjë (madam) calls for the polite ju form, Si jeni?. Si je? is only for people you call ti."
+      },
+      {
+        "type": "mcq",
+        "prompt": "You bump into a friend by accident. What do you say?",
+        "options": [
+          "Ju lutem!",
+          "Më fal!",
+          "Po ti?"
+        ],
+        "answer": 1,
+        "explain": "Më fal means sorry. Ju lutem is please, and Po ti? means “and you?”."
+      },
+      {
+        "type": "truefalse",
+        "statement": "In “kafe” and “taksi” the last part of the word is stressed.",
+        "answer": true,
+        "explain": "Many international words are stressed at the end in Albanian: ka-FEH, tak-SEE. Stress is not written, so you learn it with each word."
+      },
+      {
+        "type": "mcq",
+        "prompt": "The th in “Theth” sounds like…",
+        "sq": "Theth",
+        "options": [
+          "th in “this”",
+          "a plain t",
+          "th in “think”"
+        ],
+        "answer": 2,
+        "explain": "Th is the airy sound of “think”. The buzzing sound of “this” is written dh."
+      },
+      {
+        "type": "listen",
+        "sq": "Mirëmbrëma, zotëri",
+        "en": "Good evening, sir",
+        "explain": "Mirëmbrëma is one word with two ë. Zotëri (sir) is stressed at the end: zo-tuh-REE."
+      },
+      {
+        "type": "listen",
+        "sq": "Jo, faleminderit",
+        "en": "No, thank you",
+        "explain": "Jo is written with j (the y sound). Faleminderit is one long word: fa-le-min-de-rit."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "Please",
+        "answers": [
+          "Ju lutem",
+          "Të lutem",
+          "Lutem"
+        ],
+        "explain": "Please is the fixed phrase ju lutem. Ju is the polite “you”, so it is safe with everyone."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "Natën e mirë!",
+        "answers": [
+          "Good night",
+          "Goodnight"
+        ],
+        "explain": "Natën e mirë is good night, said when you part late or go to bed. On arriving in the evening you say Mirëmbrëma."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "Fine, thank you. And you? (polite)",
+        "answer": "Mirë, faleminderit. Po ju",
+        "distractors": [
+          "ti",
+          "jo",
+          "je"
+        ],
+        "explain": "The polite “and you?” is Po ju?. Po ti? would be the familiar form for a friend."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Mirupafshim dhe ditën e mirë!",
+        "answer": "Goodbye and have a nice day",
+        "distractors": [
+          "thanks",
+          "hello",
+          "please"
+        ],
+        "explain": "Mirupafshim is goodbye, dhe is and, and ditën e mirë means have a nice day."
+      }
+    ]
+  }
+}

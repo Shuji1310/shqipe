@@ -1,0 +1,423 @@
+// Core logic tests. Usage: node tools/test-core.mjs
+// Imports js/check.js and js/store.js with a tiny localStorage shim (no browser needed).
+import assert from 'node:assert/strict';
+import { readFileSync, readdirSync } from 'node:fs';
+
+const mem = new Map();
+globalThis.localStorage = {
+  getItem: (k) => (mem.has(k) ? mem.get(k) : null),
+  setItem: (k, v) => { mem.set(k, String(v)); },
+  removeItem: (k) => { mem.delete(k); },
+};
+
+const check = await import('../js/check.js');
+const store = await import('../js/store.js');
+
+let passed = 0;
+const pending = [];
+function test(name, fn) {
+  const fail = (e) => { console.log(`FAIL  ${name}\n      ${e.message}`); process.exitCode = 1; };
+  try {
+    const out = fn();
+    if (out && typeof out.then === 'function') { pending.push(out.then(() => { passed++; console.log(`ok    ${name}`); }, fail)); return; }
+    passed++;
+    console.log(`ok    ${name}`);
+  } catch (e) { fail(e); }
+}
+
+// ---------- check.js ----------
+test('normalize: case, punctuation, spaces, curly quotes', () => {
+  assert.equal(check.normalize('  Mirëmëngjes!  '), 'mirëmëngjes');
+  assert.equal(check.normalize('Si   je ?'), 'si je');
+  assert.equal(check.normalize('S’jam'), check.normalize("s'jam"));
+  assert.equal(check.normalize('“Po,” tha.'), 'po tha');
+});
+
+test('checkText: exact match', () => {
+  const r = check.checkText('mirëmëngjes.', ['Mirëmëngjes']);
+  assert.equal(r.correct, true);
+  assert.equal(r.almost, undefined);
+});
+
+test('checkText: missing diacritics → correct with reminder', () => {
+  const r = check.checkText('miremengjes', ['Mirëmëngjes']);
+  assert.equal(r.correct, true);
+  assert.equal(r.almost, 'Watch the letters: Mirëmëngjes');
+  assert.equal(check.checkText('cfare', ['Çfarë']).correct, true);
+});
+
+test('checkText: one-character typo on long answers only', () => {
+  const r = check.checkText('Falemindrit', ['Faleminderit']);
+  assert.equal(r.correct, true);
+  assert.match(r.almost, /Faleminderit/);
+  assert.equal(check.checkText('Mirmëngjes', ['Mirëmëngjes']).correct, true);
+  assert.equal(check.checkText('kam', ['jam']).correct, false, 'short words get no typo tolerance');
+  assert.equal(check.checkText('Unë kam student', ['Unë jam student']).correct, false);
+  assert.equal(check.checkText('studente', ['student']).correct, false, 'endings are grammar, not typos');
+  assert.equal(check.checkText('shtëpi', ['shtëpia']).correct, false);
+  assert.equal(check.checkText('Falmndrit', ['Faleminderit']).correct, false, 'two typos are wrong');
+});
+
+test('checkText: several accepted answers, empty input, English contractions', () => {
+  assert.equal(check.checkText('jam student', ['Unë jam student', 'Jam student']).correct, true);
+  assert.equal(check.checkText('   ', ['po']).correct, false);
+  assert.equal(check.checkText("I'm from Belgium", ['I am from Belgium'], { lang: 'en' }).correct, true);
+  assert.equal(check.checkText('to work', ['to work (I work)'], { lang: 'en' }).correct, true);
+});
+
+test('checkExercise: mcq, fill, truefalse', () => {
+  const mcq = { type: 'mcq', prompt: 'x', options: ['a', 'b', 'c'], answer: 1, explain: 'e' };
+  assert.equal(check.checkExercise(mcq, 1).correct, true);
+  assert.equal(check.checkExercise(mcq, 0).correct, false);
+  assert.equal(check.checkExercise(mcq, 0).answer, 'b');
+  const fill = { type: 'fill', sentence: 'Unë ___ mirë.', en: 'I am well.', options: ['jam', 'je', 'është'], answer: 0, explain: 'e' };
+  assert.equal(check.checkExercise(fill, 0).correct, true);
+  assert.equal(check.answerText(fill), 'Unë jam mirë.');
+  const tf = { type: 'truefalse', statement: 's', answer: false, explain: 'e' };
+  assert.equal(check.checkExercise(tf, false).correct, true);
+  assert.equal(check.checkExercise(tf, true).correct, false);
+});
+
+test('checkExercise: bank, type, listen, match', () => {
+  const bank = { type: 'bank', direction: 'en2sq', prompt: 'I am a student.', answer: 'Unë jam student', distractors: ['je', 'është'], explain: 'e' };
+  assert.equal(check.checkExercise(bank, ['Unë', 'jam', 'student']).correct, true);
+  assert.equal(check.checkExercise(bank, ['jam', 'Unë', 'student']).correct, false);
+  assert.equal(check.checkExercise(bank, []).correct, false);
+  const type = { type: 'type', direction: 'en2sq', prompt: 'Good morning', answers: ['Mirëmëngjes'], explain: 'e' };
+  assert.equal(check.checkExercise(type, 'miremengjes').correct, true);
+  const listen = { type: 'listen', sq: 'Si je?', en: 'How are you?', explain: 'e' };
+  assert.equal(check.checkExercise(listen, 'si je').correct, true);
+  assert.equal(check.checkExercise(listen, 'si jeni').correct, false);
+  const match = { type: 'match', pairs: [{ sq: 'po', en: 'yes' }, { sq: 'jo', en: 'no' }] };
+  assert.equal(check.checkExercise(match, { wrong: 1 }).correct, true);
+  assert.equal(check.checkExercise(match, { wrong: 2 }).correct, false);
+});
+
+test('checkText: a typo never drops the negation or turns into another word', () => {
+  // s'lexoj must not shrink to the one-letter typo "slexoj" → "lexoj"
+  assert.equal(check.checkText('Sot lexoj', ["Sot s'lexoj", "Sot nuk lexoj"]).correct, false);
+  assert.equal(check.checkText('Ajo zgjohet vonë', ["Ajo s'zgjohet vonë"]).correct, false);
+  assert.equal(check.checkText('është', ["Ç'është"]).correct, false);
+  assert.equal(check.checkText("Sot s'lexoj", ["Sot s'lexoj"]).correct, true);
+  assert.equal(check.checkText('Sot slexoj', ["Sot s'lexoj"]).correct, true, 'a forgotten apostrophe is still fine');
+  assert.equal(check.checkText("Sot s'lexj", ["Sot s'lexoj"]).correct, false, 'lexoj is too short for typo tolerance');
+  assert.equal(check.checkText('aleminderit', ['Faleminderit']).correct, false, 'never at the first letter');
+  assert.equal(check.checkText('Raleminderit', ['Faleminderit']).correct, false);
+
+  // words of the course are words, not typos of each other
+  const units = readdirSync(new URL('../content/units/', import.meta.url)).filter((n) => n.endsWith('.json'))
+    .map((n) => JSON.parse(readFileSync(new URL(`../content/units/${n}`, import.meta.url), 'utf8')));
+  const lexicon = check.buildLexicon(units);
+  for (const w of ['shkova', 'shikova', 'lexoj', 'faleminderit', 'film']) assert.ok(lexicon.has(w), `lexicon has ${w}`);
+  assert.ok(!lexicon.has('falemindrit'));
+  assert.equal(check.checkText('shikova në Tiranë', ['Shkova në Tiranë']).correct, true, 'without a lexicon it slips through');
+  check.setLexicon(lexicon);
+  try {
+    assert.equal(check.checkText('shikova në Tiranë', ['Shkova në Tiranë']).correct, false);
+    assert.equal(check.checkText('Dje shkova një film', ['Dje shikova një film']).correct, false);
+    assert.equal(check.checkExercise({ type: 'listen', sq: 'Dje shikova një film.', en: 'x' }, 'Dje shkova një film.').correct, false);
+    assert.equal(check.checkText('Falemindrit', ['Faleminderit']).correct, true, 'real typos are still forgiven');
+    assert.equal(check.checkText('Dje shikva një film', ['Dje shikova një film']).correct, true);
+  } finally { check.setLexicon(); }
+});
+
+test('checkText: English contractions typed without the apostrophe', () => {
+  const en = { lang: 'en' };
+  assert.equal(check.checkText('im fine', ["I'm fine"], en).correct, true);
+  assert.equal(check.checkText('I dont know', ["I don't know"], en).correct, true);
+  assert.equal(check.checkText('Hes Dritan', ['He is Dritan'], en).correct, true);
+  assert.equal(check.checkText('Im also a doctor', ["I'm also a doctor"], en).correct, true);
+  assert.equal(check.checkText('Whats your age', ['What is your age?'], en).correct, true);
+  assert.equal(check.checkText('Ive got a sister', ["I've got a sister"], en).correct, true);
+  assert.equal(check.checkText('Theyre coming from the city', ['They are coming from the city'], en).correct, true);
+  assert.equal(check.checkText('she doesnt work', ['She does not work'], en).correct, true);
+  assert.equal(check.checkText('We were here', ['We are here'], en).correct, false, '"were" is not "we\'re"');
+  assert.equal(check.checkText('I am well', ["I'll"], en).correct, false);
+  assert.equal(check.checkText('im', ['im'], { lang: 'sq' }).correct, true, 'Albanian text is left alone');
+  assert.equal(check.normalize('im', { lang: 'sq' }), 'im');
+});
+
+test('listenFallback (no Albanian voice): a word bank with one answer, and bankTokens', () => {
+  const session = [
+    { type: 'listen', sq: 'Nuk shikoj televizor.', en: "I don't watch TV.", explain: 'e' },
+    { type: 'fill', sentence: 'Unë ___ mirë.', en: 'I am well.', options: ['jam', 'je', 'është'], answer: 0 },
+    { type: 'bank', direction: 'en2sq', prompt: 'She reads a book.', answer: 'Ajo lexon një libër', distractors: ['je'] },
+    { type: 'match', pairs: [{ sq: 'po', en: 'yes' }, { sq: 'jo', en: 'no' }] },
+  ];
+  const pool = check.englishPool(session);
+  assert.ok(pool.includes('well') && pool.includes('book') && pool.includes('yes'));
+  assert.ok(!pool.some((w) => /[.?!]/.test(w)), 'no punctuation on pool words');
+  const t = check.listenFallback(session[0], pool);
+  assert.deepEqual([t.type, t.direction, t.prompt, t.answer, t.explain], ['bank', 'sq2en', 'Nuk shikoj televizor.', "I don't watch TV", 'e']);
+  assert.equal(t.distractors.length, 3);
+  assert.ok(t.distractors.every((d) => !["i", "don't", 'watch', 'tv'].includes(d.toLowerCase())), 'distractors are not answer words');
+  assert.deepEqual(check.listenFallback(session[0], pool), t, 'same exercise → same bank');
+  assert.equal(check.checkExercise(t, ['I', "don't", 'watch', 'TV']).correct, true);
+  assert.equal(check.checkExercise(t, ['I', 'watch', 'TV']).correct, false);
+  assert.equal(check.bankTokens(t).length, 7);
+  // alternatives and bracketed hints in the gloss
+  assert.equal(check.listenFallback({ type: 'listen', sq: 'Mirëdita', en: 'Good day / hello' }).answer, 'Good day');
+  assert.equal(check.listenFallback({ type: 'listen', sq: 'Kush është ky?', en: 'Who is this? (a man)' }).answer, 'Who is this');
+  assert.equal(check.listenFallback({ type: 'listen', sq: 'Mirëdita', en: 'Good day' }).distractors.length, 3, 'works without a pool');
+  const other = { type: 'mcq', prompt: 'p', options: ['a', 'b', 'c'], answer: 0 };
+  assert.equal(check.listenFallback(other), other);
+
+  const bank = { type: 'bank', direction: 'en2sq', prompt: 'I am a student.', answer: 'Unë jam student', distractors: ['je', 'është'] };
+  const a = check.bankTokens(bank), b = check.bankTokens(bank);
+  assert.deepEqual(a, b, 'same exercise → same order');
+  assert.equal(a.length, 5);
+  assert.notEqual(a.slice(0, 3).map((x) => x.text).join(' '), 'Unë jam student');
+  assert.deepEqual(a.map((x) => x.text).sort(), ['Unë', 'jam', 'je', 'student', 'është'].sort());
+});
+
+test('starsFor', () => {
+  assert.equal(check.starsFor(14, 14), 3);
+  assert.equal(check.starsFor(13, 14), 3);
+  assert.equal(check.starsFor(11, 14), 2);
+  assert.equal(check.starsFor(6, 14), 1);
+});
+
+// ---------- store.js ----------
+const DAY = 86400000;
+let now = new Date(2026, 5, 10, 12, 0, 0).getTime(); // local noon
+store._setNow(() => now);
+
+const vocab = (n) => Array.from({ length: n }, (_, i) => ({ sq: `fjalë${i}`, en: `word${i}` }));
+const lessonsOf = (u) => [1, 2, 3, 4].map((n) => ({ id: `${u}l${n}`, title: `L${n}`, vocab: vocab(3), exercises: [] }));
+const course = { units: ['u01', 'u02', 'u03'].map((id) => ({ id, lessons: lessonsOf(id) })).concat([{ id: 'u04', missing: true }]) };
+store.attachContent(course);
+store.resetAll();
+
+test('fresh state: unlocking', () => {
+  assert.equal(store.isUnitUnlocked('u01'), true);
+  assert.equal(store.isUnitUnlocked('u02'), false);
+  assert.equal(store.isLessonUnlocked('u01l1'), true);
+  assert.equal(store.isLessonUnlocked('u01l2'), false);
+  assert.equal(store.isLessonDone('u01l1'), false);
+  assert.equal(store.lessonStars('u01l1'), 0);
+  assert.deepEqual(store.nextStep(), { type: 'lesson', unitId: 'u01', lessonId: 'u01l1' });
+  assert.deepEqual(store.streak(), { current: 0, best: 0, doneToday: false });
+  assert.equal(store.dailyGoal().today, 0);
+});
+
+test('completeLesson: XP, stars, SRS, unlock next lesson', () => {
+  let changes = 0;
+  const off = store.onChange(() => changes++);
+  const wrongEx = { type: 'mcq', prompt: 'p', options: ['a', 'b', 'c'], answer: 0, explain: 'e' };
+  const r = store.completeLesson('u01l1', { correct: 12, total: 14, mistakes: [{ exercise: wrongEx, given: 'b' }, wrongEx] });
+  off();
+  assert.equal(r.xp, 22, '10 + 1 per first-try correct');
+  assert.equal(r.stars, 2);
+  assert.ok(r.newAchievements.some((a) => a.id === 'first-lesson'));
+  assert.ok(changes >= 1);
+  assert.equal(store.getState().xp, 22);
+  assert.equal(store.isLessonDone('u01l1'), true);
+  assert.equal(store.lessonStars('u01l1'), 2);
+  assert.equal(store.isLessonUnlocked('u01l2'), true);
+  assert.equal(store.isLessonUnlocked('u01l3'), false);
+  const items = store.srsItems();
+  assert.equal(items.filter((i) => i.kind === 'word').length, 3);
+  assert.equal(items.filter((i) => i.kind === 'exercise').length, 1, 'same wrong exercise is stored once');
+  assert.ok(items.every((i) => i.box === 1));
+  assert.equal(items.find((i) => i.kind === 'exercise').ref.type, 'mcq');
+  assert.equal(items.find((i) => i.kind === 'word').ref.en, 'word0');
+  assert.equal(store.srsDue().length, 4, 'box 1 has interval 0 → due at once');
+  assert.equal(store.knownWords().length, 3);
+  assert.deepEqual([store.knownWords()[0].unitId, store.knownWords()[0].lessonId], ['u01', 'u01l1']);
+  assert.deepEqual(store.streak(), { current: 1, best: 1, doneToday: true });
+  assert.equal(store.dailyGoal().today, 22);
+});
+
+test('stars keep the best result', () => {
+  assert.equal(store.completeLesson('u01l1', { correct: 14, total: 14, mistakes: [] }).stars, 3);
+  assert.equal(store.completeLesson('u01l1', { correct: 5, total: 14, mistakes: [] }).stars, 1);
+  assert.equal(store.lessonStars('u01l1'), 3);
+  assert.ok(store.achievements().find((a) => a.id === 'perfect').earned);
+});
+
+test('SRS: boxes move 1→2→3 with intervals 0,1,3,7,21 days; wrong → box 1', () => {
+  const id = store.srsItems().find((i) => i.kind === 'word').id;
+  const xp0 = store.getState().xp;
+  let r = store.srsAnswer(id, true);
+  assert.equal(r.box, 2);
+  assert.equal(r.due, now + 1 * DAY);
+  assert.equal(store.getState().xp, xp0 + 1, '1 XP per review answer');
+  assert.ok(!store.srsDue().some((i) => i.id === id));
+  now += 1 * DAY;
+  assert.ok(store.srsDue().some((i) => i.id === id));
+  r = store.srsAnswer(id, true);
+  assert.deepEqual([r.box, r.due], [3, now + 3 * DAY]);
+  r = store.srsAnswer(id, true);
+  assert.deepEqual([r.box, r.due], [4, now + 7 * DAY]);
+  r = store.srsAnswer(id, true);
+  assert.deepEqual([r.box, r.due], [5, now + 21 * DAY]);
+  r = store.srsAnswer(id, true);
+  assert.equal(r.box, 5, 'box 5 is the top');
+  r = store.srsAnswer(id, false);
+  assert.deepEqual([r.box, r.due], [1, now]);
+  assert.equal(store.srsAnswer('nope', true), null);
+});
+
+test('streak: consecutive days grow it, a gap resets it', () => {
+  assert.deepEqual(store.streak(), { current: 2, best: 2, doneToday: true }); // day 2 (review above)
+  now += DAY;
+  assert.deepEqual(store.streak(), { current: 2, best: 2, doneToday: false });
+  store.addXp(5, 'test');
+  assert.deepEqual(store.streak(), { current: 3, best: 3, doneToday: true });
+  assert.ok(store.achievements().find((a) => a.id === 'streak-3').earned);
+  now += 3 * DAY;
+  assert.deepEqual(store.streak(), { current: 0, best: 3, doneToday: false });
+  store.addXp(1, 'test');
+  assert.deepEqual(store.streak(), { current: 1, best: 3, doneToday: true });
+  assert.equal(store.dailyGoal().today, 1);
+});
+
+test('checkpoint: pass at >= 80 %, unlocks the next unit', () => {
+  for (const n of [2, 3, 4]) store.completeLesson(`u01l${n}`, { correct: 14, total: 14, mistakes: [] });
+  assert.deepEqual(store.nextStep(), { type: 'checkpoint', unitId: 'u01' });
+  const xp0 = store.getState().xp;
+  let r = store.completeCheckpoint('u01', { correct: 12, total: 16 });
+  assert.equal(r.passed, false, '75 % fails');
+  assert.equal(store.isUnitPassed('u01'), false);
+  assert.equal(store.isUnitUnlocked('u02'), false);
+  assert.equal(store.getState().xp, xp0);
+  r = store.completeCheckpoint('u01', { correct: 13, total: 16 });
+  assert.equal(r.passed, true, '81 % passes');
+  assert.equal(r.xp, 20);
+  assert.equal(r.testedOut, false);
+  assert.equal(store.getState().xp, xp0 + 20);
+  assert.equal(store.isUnitPassed('u01'), true);
+  assert.equal(store.isUnitUnlocked('u02'), true);
+  assert.equal(store.isUnitUnlocked('u03'), false);
+  assert.equal(store.nextStep().lessonId, 'u02l1');
+  store.completeCheckpoint('u01', { correct: 2, total: 16 });
+  assert.equal(store.isUnitPassed('u01'), true, 'a later bad try never un-passes a unit');
+  const exact = store.completeCheckpoint('u02', { correct: 4, total: 5 });
+  assert.equal(exact.passed, true, 'exactly 80 % passes');
+});
+
+test('test out: passing a locked unit clears it and opens the next', () => {
+  store.resetAll();
+  assert.equal(store.isUnitUnlocked('u03'), false);
+  const r = store.completeCheckpoint('u02', { correct: 16, total: 16 });
+  assert.equal(r.testedOut, true);
+  assert.equal(store.isUnitUnlocked('u02'), true);
+  assert.equal(store.isUnitUnlocked('u03'), true);
+  assert.equal(store.isLessonUnlocked('u01l4'), true, 'lessons of skipped units are open');
+  assert.equal(store.isStoryUnlocked('u01'), true);
+  assert.equal(store.isLessonUnlocked('u03l2'), false);
+  assert.equal(store.nextStep().lessonId, 'u03l1');
+  assert.ok(store.achievements().find((a) => a.id === 'test-out').earned);
+});
+
+test('story: opens after lesson 2, gives 8 XP', () => {
+  store.resetAll();
+  assert.equal(store.isStoryUnlocked('u01'), false);
+  store.completeLesson('u01l1', { correct: 14, total: 14 });
+  store.completeLesson('u01l2', { correct: 14, total: 14 });
+  assert.equal(store.isStoryUnlocked('u01'), true);
+  const xp0 = store.getState().xp;
+  assert.equal(store.completeStory('u01').xp, 8);
+  assert.equal(store.getState().xp, xp0 + 8);
+  assert.equal(store.isStoryDone('u01'), true);
+});
+
+test('settings, persistence, export / import / reset', () => {
+  assert.equal(store.settings().theme, 'auto');
+  assert.equal(store.setSetting('theme', 'dark'), true);
+  assert.equal(store.setSetting('theme', 'pink'), false);
+  assert.equal(store.setSetting('nope', 1), false);
+  store.setSetting('dailyTarget', 50);
+  assert.equal(store.dailyGoal().target, 50);
+  assert.equal(JSON.parse(mem.get('shqipe.v1')).settings.theme, 'dark', 'saved under the single key shqipe.v1');
+  const backup = store.exportData();
+  const xp = store.getState().xp;
+  store.resetAll();
+  assert.equal(store.getState().xp, 0);
+  assert.equal(store.isLessonDone('u01l1'), false);
+  assert.equal(store.settings().theme, 'auto');
+  assert.equal(store.importData(backup), true);
+  assert.equal(store.getState().xp, xp);
+  assert.equal(store.isLessonDone('u01l1'), true);
+  assert.equal(store.settings().theme, 'dark');
+  assert.throws(() => store.importData('not json'));
+  assert.throws(() => store.importData('{"hello":1}'));
+  assert.equal(store.getState().xp, xp, 'a bad import leaves progress alone');
+});
+
+test('missing units and the end of the course', () => {
+  store.resetAll();
+  store.completeCheckpoint('u03', { correct: 16, total: 16 });
+  assert.deepEqual(store.nextStep(), { type: 'soon', unitId: 'u04' });
+  store.attachContent({ units: course.units.slice(0, 3) });
+  assert.deepEqual(store.nextStep(), { type: 'done' });
+  store.attachContent(course);
+});
+
+test('words repeated across lessons are one card, one list entry', () => {
+  const dup = { units: [{ id: 'u01', lessons: [
+    { id: 'u01l1', vocab: [{ sq: 'qytet', en: 'city, town' }, { sq: 'mik', en: 'friend (male)' }, { sq: 'verë', en: 'wine' }], exercises: [] },
+    { id: 'u01l2', vocab: [{ sq: 'qytet', en: 'city, town' }, { sq: 'mik', en: 'friend' }, { sq: 'verë', en: 'summer' }, { sq: 'det', en: 'sea' }], exercises: [] },
+  ] }] };
+  store.attachContent(dup);
+  store.resetAll();
+  store.completeLesson('u01l1', { correct: 14, total: 14 });
+  store.completeLesson('u01l2', { correct: 14, total: 14 });
+  const words = store.knownWords();
+  assert.deepEqual(words.map((w) => `${w.sq}/${w.en}`), ['qytet/city, town', 'mik/friend (male)', 'verë/wine', 'verë/summer', 'det/sea'],
+    'qytet and mik once; verë twice because wine and summer are different words');
+  const cards = store.srsItems().filter((i) => i.kind === 'word');
+  assert.equal(cards.length, 5);
+  assert.deepEqual(words.map((w) => w.srsId).sort(), cards.map((c) => c.id).sort(), 'every listed word points at its card');
+  assert.equal(store.wordId('u01l2', 'qytet'), store.wordId('u01l1', 'qytet'));
+  assert.notEqual(store.wordId('u01l2', 'verë'), store.wordId('u01l1', 'verë'));
+
+  // a backup made before this rule had one card per lesson: they fold into one, keeping the best box
+  const old = JSON.parse(store.exportData()).state;
+  old.srs['w:u01l1:qytet'].box = 2;
+  old.srs['w:u01l2:qytet'] = { ...old.srs['w:u01l1:qytet'], lessonId: 'u01l2', box: 4, due: 99 };
+  old.srs['w:u01l2:mik'] = { ...old.srs['w:u01l1:mik'], lessonId: 'u01l2' };
+  delete old.srs['w:u01l1:mik'];
+  store.importData(JSON.stringify(old));
+  const after = store.srsItems().filter((i) => i.kind === 'word');
+  assert.equal(after.length, 5);
+  assert.deepEqual([after.find((i) => i.id === 'w:u01l1:qytet').box, after.find((i) => i.id === 'w:u01l1:qytet').due], [4, 99]);
+  assert.ok(after.some((i) => i.id === 'w:u01l1:mik') && !after.some((i) => i.id === 'w:u01l2:mik'));
+  store.attachContent(course);
+  store.resetAll();
+});
+
+test('a damaged save or backup cannot break the app', () => {
+  const bad = {
+    xp: 5,
+    lessons: { u01l1: null, u01l2: { stars: 2, best: 1, times: 1 }, u01l3: 'x' },
+    checkpoints: { u01: null, u02: 7, u03: { passed: true } },
+    srs: { a: null, b: 'x', c: { kind: 'word' }, d: { kind: 'odd', ref: {} }, e: { kind: 'exercise', ref: { type: 'mcq' }, box: 'high', due: null }, f: { kind: 'word', ref: { sq: 'po', en: 'yes' }, box: 9, due: 5 } },
+    stories: [], days: { '2026-06-10': 'many', '2026-06-11': 3 },
+    streak: { current: 'x', best: -2, last: 7 }, counts: null,
+    settings: { theme: 'pink', sound: 0, audioSpeed: 99, dailyTarget: 'lots', extra: 1 },
+  };
+  assert.equal(store.importData(JSON.stringify(bad)), true);
+  assert.equal(store.isUnitUnlocked('u02'), true, 'u03 passed, broken entries ignored');
+  assert.equal(store.isLessonDone('u01l1'), false);
+  assert.equal(store.isLessonDone('u01l2'), true);
+  assert.equal(store.isLessonUnlocked('u01l3'), true);
+  assert.deepEqual(store.srsItems().map((i) => [i.id, i.box, i.due]), [['e', 1, 0], ['f', 5, 5]]);
+  assert.equal(store.srsDue().length, 2);
+  assert.deepEqual(store.streak(), { current: 0, best: 0, doneToday: false });
+  assert.deepEqual(store.settings(), { theme: 'auto', sound: false, audioSpeed: 1.5, dailyTarget: 20 });
+  assert.equal(store.dailyGoal().target, 20);
+  assert.ok(Array.isArray(store.achievements()));
+  store.addXp(1, 'test'); // achievements run over the cleaned state without throwing
+  assert.equal(store.getState().xp, 6);
+
+  // the same through a saved state read at start-up
+  mem.set('shqipe.v1', JSON.stringify({ xp: 1, checkpoints: { u01: null }, srs: { a: null } }));
+  return import('../js/store.js?fresh').then((fresh) => {
+    assert.equal(fresh.isUnitUnlocked('u02'), false);
+    assert.deepEqual(fresh.srsDue(), []);
+  });
+});
+
+await Promise.all(pending);
+console.log(process.exitCode ? '\nSOME TESTS FAILED' : `\nall ${passed} tests passed`);

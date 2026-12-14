@@ -1,0 +1,144 @@
+// Shqipe service worker: the app works offline after the first visit.
+// App shell: cache first (refreshed in the background). content/*.json: network first, cache as fallback
+// (also when the network is up but too slow to answer).
+// Bump VERSION when shipping a new build so old caches are dropped.
+const VERSION = 'v2';
+const CACHE = `shqipe-${VERSION}`;
+const SCOPE = self.registration.scope;
+
+const SHELL = [
+  './',
+  'index.html',
+  'manifest.webmanifest',
+  'css/app.css',
+  'css/extras.css',
+  'js/main.js',
+  'js/store.js',
+  'js/content.js',
+  'js/audio.js',
+  'js/ui.js',
+  'js/check.js',
+  'js/exercises.js',
+  'js/screens/home.js',
+  'js/screens/unit.js',
+  'js/screens/lesson.js',
+  'js/screens/extras.js',
+  'js/screens/review.js',
+  'js/screens/grammar.js',
+  'js/screens/words.js',
+  'js/screens/alphabet.js',
+  'js/screens/phrasebook.js',
+  'js/screens/story.js',
+  'js/screens/game.js',
+  'js/screens/profile.js',
+  'icons/icon.svg',
+  'icons/icon-maskable.svg',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
+  'icons/icon-maskable-512.png',
+  'icons/apple-touch-icon.png',
+];
+
+const CONTENT = [
+  'content/index.json',
+  'content/alphabet.json',
+  'content/phrasebook.json',
+  ...Array.from({ length: 12 }, (_, i) => `content/units/u${String(i + 1).padStart(2, '0')}.json`),
+];
+
+const PRECACHE = [...SHELL, ...CONTENT];
+const abs = (path) => new URL(path, SCOPE).href;
+const CONTENT_PREFIX = abs('content/');
+const INDEX = abs('index.html');
+const NETWORK_WAIT = 3000; // ms before content falls back to the cached copy
+
+/**
+ * A response that came through a redirect (hosts that turn /index.html into /) may not be
+ * used to answer a navigation. Re-wrap it so the cached copy carries no redirect flag.
+ */
+async function plain(res) {
+  if (!res.redirected) return res;
+  return new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers });
+}
+
+/** Cache one file; a missing file (a unit that is not written yet) must not break the install. */
+async function cacheOne(cache, path) {
+  try {
+    const res = await fetch(new Request(abs(path), { cache: 'reload' }));
+    if (res && res.ok) await cache.put(abs(path), await plain(res));
+  } catch { /* offline or missing: skip */ }
+}
+
+self.addEventListener('install', (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await Promise.allSettled(PRECACHE.map((path) => cacheOne(cache, path)));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((n) => n.startsWith('shqipe-') && n !== CACHE).map((n) => caches.delete(n)));
+    await self.clients.claim();
+  })());
+});
+
+async function put(request, response) {
+  if (!response || !response.ok || response.type === 'opaque') return;
+  try {
+    const cache = await caches.open(CACHE);
+    await cache.put(request, await plain(response));
+  } catch { /* storage full or private mode: ignore */ }
+}
+
+async function networkFirst(event, request, key) {
+  const network = fetch(request);
+  // Whenever the answer arrives — even after the cache has already been served — keep it.
+  event.waitUntil(network.then((res) => (res && res.ok ? put(key, res.clone()) : null), () => {}));
+  const SLOW = {};
+  let timer;
+  const first = await Promise.race([
+    network.catch(() => null),
+    new Promise((resolve) => { timer = setTimeout(resolve, NETWORK_WAIT, SLOW); }),
+  ]);
+  clearTimeout(timer);
+  if (first && first !== SLOW && first.ok) return first;
+  // offline, an error page, or a connection that is up but dead: use the cached copy
+  const cached = await caches.match(key);
+  if (cached) return cached;
+  return first && first !== SLOW ? first : network; // nothing cached: wait for (or fail with) the network
+}
+
+async function cacheFirst(event, request, key) {
+  const cached = await caches.match(key);
+  const refresh = fetch(request).then((res) => { if (res && res.ok) put(key, res.clone()); return res; });
+  if (cached) {
+    event.waitUntil(refresh.catch(() => {})); // refresh quietly for the next visit
+    return cached;
+  }
+  try {
+    return await refresh;
+  } catch (err) {
+    if (request.mode === 'navigate') {
+      const shell = await caches.match(INDEX);
+      if (shell) return shell;
+    }
+    throw err;
+  }
+}
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  if (request.method !== 'GET') return;
+  const url = new URL(request.url);
+  if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return;
+  url.hash = '';
+  url.search = '';
+  let key = url.href;
+  if (key === SCOPE || request.mode === 'navigate') key = INDEX;
+
+  if (key.startsWith(CONTENT_PREFIX) && key.endsWith('.json')) event.respondWith(networkFirst(event, request, key));
+  else event.respondWith(cacheFirst(event, request, key));
+});

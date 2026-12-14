@@ -1,0 +1,156 @@
+{
+  "categories": [
+    {
+      "id": "greetings",
+      "title": "Greetings & Politeness",
+      "emoji": "👋",
+      "phrases": [
+        { "sq": "Përshëndetje!", "en": "Hello!", "pron": "puhr-shuhn-DET-yeh", "note": "Works at any time of day, formal or informal." },
+        { "sq": "Tungjatjeta!", "en": "Hello! (literally: may your life be long)", "pron": "toon-gyat-YEH-ta", "note": "Traditional greeting. The short form \"Tung!\" is a casual hi or bye, especially in Kosovo." },
+        { "sq": "Mirëmëngjes!", "en": "Good morning!", "pron": "mee-ruh-muhn-GYES" },
+        { "sq": "Mirëdita!", "en": "Good day! / Good afternoon!", "pron": "mee-ruh-DEE-ta" },
+        { "sq": "Mirëmbrëma!", "en": "Good evening!", "pron": "mee-ruhm-BRUH-ma" },
+        { "sq": "Natën e mirë!", "en": "Good night!", "pron": "NA-tuhn eh MEE-ruh" },
+        { "sq": "Mirupafshim!", "en": "Goodbye!", "pron": "mee-roo-PAF-sheem" },
+        { "sq": "Faleminderit shumë!", "en": "Thank you very much!", "pron": "fa-leh-meen-DEH-reet SHOO-muh", "note": "\"Faleminderit\" alone is simply thank you." },
+        { "sq": "Ju lutem.", "en": "Please.", "pron": "yoo LOO-tem", "note": "Formal or to several people. To a friend: \"Të lutem.\"" },
+        { "sq": "S'ka përse.", "en": "You're welcome.", "pron": "ska puhr-SEH", "note": "Literally: there is no reason. \"S'ka gjë\" is also common." },
+        { "sq": "Më falni.", "en": "Excuse me. / I'm sorry.", "pron": "muh FAL-nee", "note": "Formal. To a friend: \"Më fal.\"" },
+        { "sq": "Po. / Jo.", "en": "Yes. / No.", "pron": "po / yo" }
+      ]
+    },
+    {
+      "id": "people",
+      "title": "Getting to Know People",
+      "emoji": "🤝",
+      "phrases": [
+        { "sq": "Si jeni?", "en": "How are you?", "pron": "see YEH-nee", "note": "Formal or plural. To a friend: \"Si je?\"" },
+        { "sq": "Mirë, faleminderit. Po ju?", "en": "Fine, thank you. And you?", "pron": "MEE-ruh, fa-leh-meen-DEH-reet. po yoo", "note": "To a friend: \"Po ti?\"" },
+        { "sq": "Si quheni?", "en": "What is your name?", "pron": "see CHOO-heh-nee", "note": "Formal. To a friend: \"Si quhesh?\"" },
+        { "sq": "Unë quhem Anna.", "en": "My name is Anna.", "pron": "OO-nuh CHOO-hem ...", "note": "Literally: I am called Anna." },
+        { "sq": "Gëzohem që u njohëm.", "en": "Nice to meet you.", "pron": "guh-ZO-hem chuh oo NYO-huhm" },
+        { "sq": "Nga jeni?", "en": "Where are you from?", "pron": "nga YEH-nee", "note": "Formal. To a friend: \"Nga je?\"" },
+        { "sq": "Jam nga Anglia.", "en": "I am from England.", "pron": "yam nga ang-LEE-a" },
+        { "sq": "Flisni anglisht?", "en": "Do you speak English?", "pron": "FLEES-nee ang-LEESHT", "note": "In Kosovo questions often start with \"A\": \"A flisni anglisht?\"" },
+        { "sq": "Flas pak shqip.", "en": "I speak a little Albanian.", "pron": "flas pak shcheep" },
+        { "sq": "Po mësoj shqip.", "en": "I am learning Albanian.", "pron": "po muh-SOY shcheep" },
+        { "sq": "Nuk kuptoj.", "en": "I don't understand.", "pron": "nook koop-TOY" },
+        { "sq": "Flisni më ngadalë, ju lutem.", "en": "Speak more slowly, please.", "pron": "FLEES-nee muh nga-DA-luh, yoo LOO-tem" }
+      ]
+    },
+    {
+      "id": "food",
+      "title": "Café & Restaurant",
+      "emoji": "☕",
+      "phrases": [
+        { "sq": "Një tavolinë për dy, ju lutem.", "en": "A table for two, please.", "pron": "nyuh ta-vo-LEE-nuh puhr dü, yoo LOO-tem", "note": "The vowel y (ü) is like French u: say 'ee' with rounded lips." },
+        { "sq": "Menynë, ju lutem.", "en": "The menu, please.", "pron": "meh-NÜ-nuh, yoo LOO-tem" },
+        { "sq": "Çfarë më rekomandoni?", "en": "What do you recommend?", "pron": "CHFA-ruh muh reh-ko-man-DO-nee" },
+        { "sq": "Do të doja një kafe.", "en": "I would like a coffee.", "pron": "do tuh DO-ya nyuh ka-FEH" },
+        { "sq": "Një shishe ujë, ju lutem.", "en": "A bottle of water, please.", "pron": "nyuh SHEE-sheh OO-yuh, yoo LOO-tem" },
+        { "sq": "Një birrë, ju lutem.", "en": "A beer, please.", "pron": "nyuh BEE-rruh, yoo LOO-tem" },
+        { "sq": "Edhe një, ju lutem.", "en": "One more, please.", "pron": "EH-dheh nyuh, yoo LOO-tem" },
+        { "sq": "Pa mish, ju lutem.", "en": "Without meat, please.", "pron": "pa meesh, yoo LOO-tem" },
+        { "sq": "Jam vegjetarian.", "en": "I am vegetarian.", "pron": "yam veh-gyeh-ta-ree-AN", "note": "A woman says \"Jam vegjetariane.\"" },
+        { "sq": "Ishte shumë e shijshme!", "en": "It was very tasty!", "pron": "EESH-teh SHOO-muh eh SHEEY-shmeh", "note": "Feminine form, for the meal (dreka, darka). For the food (ushqimi): \"Ishte shumë i shijshëm!\"" },
+        { "sq": "Llogarinë, ju lutem.", "en": "The bill, please.", "pron": "llo-ga-REE-nuh, yoo LOO-tem" },
+        { "sq": "Mund të paguaj me kartë?", "en": "Can I pay by card?", "pron": "moond tuh pa-GOO-ay meh KAR-tuh", "note": "Many small places take cash only." }
+      ]
+    },
+    {
+      "id": "directions",
+      "title": "Getting Around",
+      "emoji": "🧭",
+      "phrases": [
+        { "sq": "Ku është tualeti?", "en": "Where is the toilet?", "pron": "koo UHSH-tuh too-a-LEH-tee", "note": "\"Ku është ...?\" means \"Where is ...?\"" },
+        { "sq": "Ku është stacioni i autobusit?", "en": "Where is the bus station?", "pron": "koo UHSH-tuh sta-tsee-O-nee ee a-oo-to-BOO-seet" },
+        { "sq": "Si mund të shkoj në qendër?", "en": "How can I get to the centre?", "pron": "see moond tuh shkoy nuh CHEN-duhr" },
+        { "sq": "Sa larg është?", "en": "How far is it?", "pron": "sa larg UHSH-tuh" },
+        { "sq": "A është afër?", "en": "Is it near?", "pron": "a UHSH-tuh A-fuhr" },
+        { "sq": "Majtas. / Djathtas. / Drejt.", "en": "Left. / Right. / Straight ahead.", "pron": "MAY-tas / DYATH-tas / dreyt" },
+        { "sq": "Një biletë për në Tiranë, ju lutem.", "en": "A ticket to Tirana, please.", "pron": "nyuh bee-LEH-tuh puhr nuh tee-RA-nuh, yoo LOO-tem" },
+        { "sq": "Kur niset autobusi?", "en": "When does the bus leave?", "pron": "koor NEE-set a-oo-to-BOO-see" },
+        { "sq": "Sa kushton deri në aeroport?", "en": "How much is it to the airport?", "pron": "sa koosh-TON DEH-ree nuh a-eh-ro-PORT", "note": "Useful to ask a taxi driver before you set off." },
+        { "sq": "Ndaloni këtu, ju lutem.", "en": "Stop here, please.", "pron": "nda-LO-nee kuh-TOO, yoo LOO-tem" },
+        { "sq": "Kam humbur rrugën.", "en": "I am lost.", "pron": "kam HOOM-boor RROO-guhn", "note": "Literally: I have lost the way." },
+        { "sq": "Mund të ma tregoni në hartë?", "en": "Can you show me on the map?", "pron": "moond tuh ma treh-GO-nee nuh HAR-tuh" }
+      ]
+    },
+    {
+      "id": "shopping",
+      "title": "Shopping & Money",
+      "emoji": "🛍️",
+      "phrases": [
+        { "sq": "Sa kushton kjo?", "en": "How much does this cost?", "pron": "sa koosh-TON kyo", "note": "Albania uses the lek; Kosovo uses the euro." },
+        { "sq": "Sa bën gjithsej?", "en": "How much is it altogether?", "pron": "sa buhn gyeeth-SEY" },
+        { "sq": "Është shumë shtrenjtë.", "en": "It is very expensive.", "pron": "UHSH-tuh SHOO-muh SHTRENY-tuh" },
+        { "sq": "Keni diçka më të lirë?", "en": "Do you have something cheaper?", "pron": "KEH-nee deech-KA muh tuh LEE-ruh" },
+        { "sq": "Po shikoj vetëm, faleminderit.", "en": "I'm just looking, thank you.", "pron": "po shee-KOY VEH-tuhm, fa-leh-meen-DEH-reet" },
+        { "sq": "Mund ta provoj?", "en": "Can I try it on?", "pron": "moond ta pro-VOY" },
+        { "sq": "Keni një numër më të madh?", "en": "Do you have a bigger size?", "pron": "KEH-nee nyuh NOO-muhr muh tuh madh", "note": "For a smaller size: \"më të vogël\". The final dh is the th of 'this'." },
+        { "sq": "Do ta marr.", "en": "I'll take it.", "pron": "do ta marr" },
+        { "sq": "Pranoni kartë?", "en": "Do you accept cards?", "pron": "pra-NO-nee KAR-tuh" },
+        { "sq": "Ku ka një bankomat?", "en": "Where is there an ATM?", "pron": "koo ka nyuh ban-ko-MAT" },
+        { "sq": "Ku mund të këmbej para?", "en": "Where can I exchange money?", "pron": "koo moond tuh KUHM-bey pa-RA" },
+        { "sq": "Një qese, ju lutem.", "en": "A bag, please.", "pron": "nyuh CHEH-seh, yoo LOO-tem" }
+      ]
+    },
+    {
+      "id": "hotel",
+      "title": "Hotel & Accommodation",
+      "emoji": "🏨",
+      "phrases": [
+        { "sq": "Kam një rezervim.", "en": "I have a reservation.", "pron": "kam nyuh reh-zer-VEEM" },
+        { "sq": "Keni dhoma të lira?", "en": "Do you have any rooms available?", "pron": "KEH-nee DHO-ma tuh LEE-ra" },
+        { "sq": "Një dhomë për dy persona, ju lutem.", "en": "A room for two people, please.", "pron": "nyuh DHO-muh puhr dü per-SO-na, yoo LOO-tem" },
+        { "sq": "Sa kushton një natë?", "en": "How much is one night?", "pron": "sa koosh-TON nyuh NA-tuh" },
+        { "sq": "A përfshihet mëngjesi?", "en": "Is breakfast included?", "pron": "a puhrf-SHEE-het muhn-GYEH-see" },
+        { "sq": "Në çfarë ore është mëngjesi?", "en": "What time is breakfast?", "pron": "nuh CHFA-ruh O-reh UHSH-tuh muhn-GYEH-see" },
+        { "sq": "Cili është fjalëkalimi i Wi-Fi-t?", "en": "What is the Wi-Fi password?", "pron": "TSEE-lee UHSH-tuh fya-luh-ka-LEE-mee ee wai-FAI-t" },
+        { "sq": "Çelësin e dhomës, ju lutem.", "en": "The room key, please.", "pron": "CHEH-luh-seen eh DHO-muhs, yoo LOO-tem" },
+        { "sq": "Kondicioneri nuk punon.", "en": "The air conditioning doesn't work.", "pron": "kon-dee-tsee-o-NEH-ree nook poo-NON" },
+        { "sq": "Nuk ka ujë të ngrohtë.", "en": "There is no hot water.", "pron": "nook ka OO-yuh tuh NGROH-tuh" },
+        { "sq": "Në çfarë ore duhet ta liroj dhomën?", "en": "What time do I have to check out?", "pron": "nuh CHFA-ruh O-reh DOO-het ta lee-ROY DHO-muhn", "note": "Literally: at what time must I free the room?" },
+        { "sq": "Mund t'i lë çantat këtu?", "en": "Can I leave my bags here?", "pron": "moond tee luh CHAN-tat kuh-TOO" }
+      ]
+    },
+    {
+      "id": "emergency",
+      "title": "Emergencies & Health",
+      "emoji": "🚑",
+      "phrases": [
+        { "sq": "Ndihmë!", "en": "Help!", "pron": "NDEEH-muh", "note": "The emergency number 112 works in both Albania and Kosovo." },
+        { "sq": "Kujdes!", "en": "Watch out! / Careful!", "pron": "kooy-DES" },
+        { "sq": "Është urgjente!", "en": "It's urgent!", "pron": "UHSH-tuh oor-GYEN-teh" },
+        { "sq": "Thirrni policinë!", "en": "Call the police!", "pron": "THEERR-nee po-lee-TSEE-nuh" },
+        { "sq": "Thirrni një ambulancë!", "en": "Call an ambulance!", "pron": "THEERR-nee nyuh am-boo-LAN-tsuh" },
+        { "sq": "Më duhet një mjek.", "en": "I need a doctor.", "pron": "muh DOO-het nyuh myek" },
+        { "sq": "Ku është spitali?", "en": "Where is the hospital?", "pron": "koo UHSH-tuh spee-TA-lee" },
+        { "sq": "Ku është farmacia më e afërt?", "en": "Where is the nearest pharmacy?", "pron": "koo UHSH-tuh far-ma-TSEE-a muh eh A-fuhrt" },
+        { "sq": "Nuk ndihem mirë.", "en": "I don't feel well.", "pron": "nook NDEE-hem MEE-ruh" },
+        { "sq": "Më dhemb koka.", "en": "I have a headache.", "pron": "muh dhemb KO-ka", "note": "Literally: the head hurts me. Swap the noun: \"Më dhemb stomaku\" (stomach), \"Më dhemb dhëmbi\" (tooth)." },
+        { "sq": "Kam temperaturë.", "en": "I have a fever.", "pron": "kam tem-peh-ra-TOO-ruh" },
+        { "sq": "Kam humbur pasaportën.", "en": "I have lost my passport.", "pron": "kam HOOM-boor pa-sa-POR-tuhn" }
+      ]
+    },
+    {
+      "id": "smalltalk",
+      "title": "Compliments & Small Talk",
+      "emoji": "💬",
+      "phrases": [
+        { "sq": "Gëzuar!", "en": "Cheers!", "pron": "guh-ZOO-ar", "note": "Said when clinking glasses, and for festive wishes: \"Gëzuar ditëlindjen!\" (Happy birthday!)." },
+        { "sq": "Të bëftë mirë!", "en": "Enjoy your meal!", "pron": "tuh BUHF-tuh MEE-ruh", "note": "Literally: may it do you good. To several people or formally: \"Ju bëftë mirë!\"" },
+        { "sq": "Me shëndet!", "en": "Wear it / enjoy it in good health!", "pron": "meh shuhn-DET", "note": "Said when someone has something new: clothes, a haircut, a car. After a sneeze people say \"Shëndet!\"" },
+        { "sq": "Mirë se vini!", "en": "Welcome!", "pron": "MEE-ruh seh VEE-nee", "note": "You will hear this as a guest. The traditional reply is \"Mirë se ju gjeta!\"" },
+        { "sq": "Shumë bukur!", "en": "Very beautiful! / Very nice!", "pron": "SHOO-muh BOO-koor" },
+        { "sq": "Shqipëria është shumë e bukur.", "en": "Albania is very beautiful.", "pron": "shchee-puh-REE-a UHSH-tuh SHOO-muh eh BOO-koor", "note": "For Kosovo: \"Kosova është shumë e bukur.\"" },
+        { "sq": "Më pëlqen shumë këtu.", "en": "I like it here very much.", "pron": "muh puhl-CHEN SHOO-muh kuh-TOO" },
+        { "sq": "Jeni shumë i sjellshëm.", "en": "You are very kind.", "pron": "YEH-nee SHOO-muh ee SYELL-shuhm", "note": "To a man. To a woman: \"Jeni shumë e sjellshme.\"" },
+        { "sq": "Të lumtë!", "en": "Well done! / Bravo!", "pron": "tuh LOOM-tuh", "note": "To several people or formally: \"Ju lumtë!\"" },
+        { "sq": "Urime!", "en": "Congratulations!", "pron": "oo-REE-meh" },
+        { "sq": "Rrugë të mbarë!", "en": "Have a good trip!", "pron": "RROO-guh tuh MBA-ruh" },
+        { "sq": "Gjithë të mirat!", "en": "All the best!", "pron": "GYEE-thuh tuh MEE-rat", "note": "A warm way to say goodbye." }
+      ]
+    }
+  ]
+}

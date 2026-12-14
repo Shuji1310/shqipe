@@ -1,0 +1,1660 @@
+{
+  "id": "u07",
+  "place": "Vlorë",
+  "title": "Describing things and colours",
+  "subtitle": "Describing words and the little words i / e / të",
+  "emoji": "🌊",
+  "color": "#0a84c1",
+  "cefr": "A1",
+  "culture": {
+    "title": "Vlorë, city of the flag",
+    "emoji": "🇦🇱",
+    "text": "Modern Albania was born in Vlorë: on 28 November 1912 Ismail Qemali declared independence here and raised the red flag with the black double-headed eagle. 28 November is still celebrated every year as Flag Day (Dita e Flamurit). The city lies on a wide bay where the Adriatic Sea meets the Ionian Sea, looking out at the Karaburun peninsula and at Sazan, Albania's largest island. In the evening many people stroll along Lungomare, the promenade by the water. Red flag, black eagle, blue sea — the perfect place to learn your colours."
+  },
+  "lessons": [
+    {
+      "id": "u07l1",
+      "title": "A good book, a big house",
+      "goal": "You can describe a thing with six everyday describing words: good, big, small, beautiful, new and old.",
+      "rule": {
+        "title": "Describing words come after — with a little helper",
+        "intro": "A describing word (an adjective) tells you what something is like: big, good, old. In Albanian it works differently from English in two ways. It comes AFTER the thing it describes, and many of the most common describing words bring a tiny helper word with them: **i** or **e**.",
+        "sections": [
+          {
+            "heading": "Step 1: thing first, description second",
+            "body": "English says *a good book*. Albanian says *a book good*: first the thing, then what it is like.\n\nBetween the two sits a little word, **i** or **e**. It has no meaning in English — it simply glues the describing word to its noun. Never leave it out.",
+            "examples": [
+              {
+                "sq": "një libër i mirë",
+                "en": "a good book",
+                "note": "word for word: a book (i) good"
+              },
+              {
+                "sq": "një shtëpi e madhe",
+                "en": "a big house",
+                "note": "word for word: a house (e) big"
+              }
+            ]
+          },
+          {
+            "heading": "Step 2: i or e?",
+            "body": "The little word copies the gender of the thing (you learned genders in Shkodër).\n\nMasculine thing (*ky libër*) → **i**. Feminine thing (*kjo shtëpi*) → **e**.",
+            "table": {
+              "headers": [
+                "The thing is…",
+                "Little word",
+                "Example",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "masculine",
+                  "i",
+                  "një qytet i bukur",
+                  "a beautiful city"
+                ],
+                [
+                  "feminine",
+                  "e",
+                  "një makinë e bukur",
+                  "a beautiful car"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "Step 3: some describing words change their ending too",
+            "body": "With a feminine thing, a few describing words also get a new ending. Most of today's words stay the same; only **madh** and **ri** change.\n\nWord lists always show the masculine form (*i mirë*). Learn the feminine next to it.",
+            "table": {
+              "headers": [
+                "Masculine",
+                "Feminine",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "i mirë",
+                  "e mirë",
+                  "good"
+                ],
+                [
+                  "i madh",
+                  "e madhe",
+                  "big"
+                ],
+                [
+                  "i vogël",
+                  "e vogël",
+                  "small"
+                ],
+                [
+                  "i bukur",
+                  "e bukur",
+                  "beautiful"
+                ],
+                [
+                  "i ri",
+                  "e re",
+                  "new, young"
+                ],
+                [
+                  "i vjetër",
+                  "e vjetër",
+                  "old"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Ky është një plazh i vogël.",
+                "en": "This is a small beach."
+              },
+              {
+                "sq": "Kjo është një makinë e re.",
+                "en": "This is a new car.",
+                "note": "ri becomes re"
+              },
+              {
+                "sq": "Vlora është një qytet i bukur.",
+                "en": "Vlorë is a beautiful city."
+              },
+              {
+                "sq": "Kjo është një shtëpi e vjetër.",
+                "en": "This is an old house."
+              }
+            ]
+          }
+        ],
+        "tip": "The typical mistake is copying English: *një i madh qytet* or *një madh qytet*. Say the thing first and keep the helper: **një qytet i madh**. Think “a city, the big kind”."
+      },
+      "vocab": [
+        {
+          "sq": "i mirë",
+          "en": "good",
+          "pron": "ee MEE-ruh",
+          "emoji": "👍",
+          "note": "feminine: e mirë"
+        },
+        {
+          "sq": "i madh",
+          "en": "big",
+          "pron": "ee MAHDH (dh like th in “this”)",
+          "emoji": "🐘",
+          "note": "feminine: e madhe"
+        },
+        {
+          "sq": "i vogël",
+          "en": "small",
+          "pron": "ee VOH-guhl",
+          "emoji": "🐜",
+          "note": "feminine: e vogël"
+        },
+        {
+          "sq": "i bukur",
+          "en": "beautiful",
+          "pron": "ee BOO-koor",
+          "emoji": "🌅",
+          "note": "feminine: e bukur"
+        },
+        {
+          "sq": "i ri",
+          "en": "new, young",
+          "pron": "ee REE",
+          "emoji": "✨",
+          "note": "feminine: e re"
+        },
+        {
+          "sq": "i vjetër",
+          "en": "old",
+          "pron": "ee VYEH-tuhr",
+          "emoji": "🏚️",
+          "note": "feminine: e vjetër. Used for things; for an old person Albanians usually say i moshuar."
+        },
+        {
+          "sq": "qytet",
+          "en": "city, town",
+          "gender": "m",
+          "pron": "chew-TET",
+          "emoji": "🏙️"
+        },
+        {
+          "sq": "plazh",
+          "en": "beach",
+          "gender": "m",
+          "pron": "PLAHZH",
+          "emoji": "🏖️"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "një qytet i madh",
+          "options": [
+            "a small city",
+            "a big city",
+            "a good city",
+            "an old city"
+          ],
+          "answer": 1,
+          "explain": "Read it from the back: i madh = big, qytet = city. The describing word comes after the thing, joined by the little word i."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "i mirë",
+              "en": "good"
+            },
+            {
+              "sq": "i vogël",
+              "en": "small"
+            },
+            {
+              "sq": "i bukur",
+              "en": "beautiful"
+            },
+            {
+              "sq": "i ri",
+              "en": "new"
+            },
+            {
+              "sq": "i vjetër",
+              "en": "old"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “a beautiful beach”?",
+          "options": [
+            "një i bukur plazh",
+            "një bukur plazh",
+            "një plazh i bukur"
+          ],
+          "answer": 2,
+          "explain": "Thing first, description second: plazh, then i bukur. English order (një i bukur plazh) is wrong in Albanian."
+        },
+        {
+          "type": "truefalse",
+          "statement": "In Albanian the describing word normally comes BEFORE the thing, like in English.",
+          "answer": false,
+          "explain": "It comes after: një libër i mirë is word for word “a book good”. That is the main difference from English."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ky është një libër ___ mirë.",
+          "en": "This is a good book.",
+          "options": [
+            "e",
+            "i",
+            "një"
+          ],
+          "answer": 1,
+          "explain": "Libër is masculine (ky libër), so the little word is i: një libër i mirë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kjo është një shtëpi ___ bukur.",
+          "en": "This is a beautiful house.",
+          "options": [
+            "e",
+            "i",
+            "ky"
+          ],
+          "answer": 0,
+          "explain": "Shtëpi is feminine (kjo shtëpi), so the little word is e. With a masculine thing it would be i bukur."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which one is correct for “a big house”?",
+          "options": [
+            "një shtëpi i madh",
+            "një e madhe shtëpi",
+            "një shtëpi e madh",
+            "një shtëpi e madhe"
+          ],
+          "answer": 3,
+          "explain": "Shtëpi is feminine, so it needs e, and i madh changes its ending to e madhe. The description still comes after the thing."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kjo është një makinë ___.",
+          "en": "This is a new car.",
+          "options": [
+            "i ri",
+            "e ri",
+            "e re"
+          ],
+          "answer": 2,
+          "explain": "Makinë is feminine, so i becomes e — and i ri is one of the words that also changes: e re."
+        },
+        {
+          "type": "listen",
+          "sq": "Një qytet i vjetër",
+          "en": "An old city",
+          "explain": "Qytet is masculine, so you hear the little word i before vjetër."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Kjo është një makinë e re",
+          "answer": "This is a new car",
+          "distractors": [
+            "old",
+            "big",
+            "book"
+          ],
+          "explain": "E re is the feminine form of i ri (new). English puts “new” before “car”; Albanian puts it after makinë."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "një plazh i vogël",
+          "answers": [
+            "a small beach",
+            "a little beach",
+            "small beach",
+            "little beach"
+          ],
+          "explain": "Plazh = beach, i vogël = small. In English the describing word moves in front of the thing."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Vlorë is a beautiful city.",
+          "answer": "Vlora është një qytet i bukur",
+          "distractors": [
+            "e",
+            "madh",
+            "kjo"
+          ],
+          "explain": "Qytet is masculine, so it takes i, and the description follows the thing: qytet i bukur. (The helper copies qytet, not Vlora.)"
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "a big city",
+          "answers": [
+            "një qytet i madh",
+            "qytet i madh"
+          ],
+          "explain": "Thing first (qytet), then the helper i because qytet is masculine, then madh."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "an old house",
+          "answers": [
+            "një shtëpi e vjetër",
+            "shtëpi e vjetër"
+          ],
+          "explain": "Shtëpi is feminine, so the helper is e. Vjetër keeps the same ending for both genders."
+        }
+      ]
+    },
+    {
+      "id": "u07l2",
+      "title": "Red, black and blue",
+      "goal": "You can name six colours, ask what colour something is, and answer.",
+      "rule": {
+        "title": "Colours are describing words too",
+        "intro": "Colours behave exactly like the words from lesson 1: they come after the thing, and five of the six colours in this lesson need the little word **i** or **e**. One colour is easier than the rest: **blu** needs no little word and never changes.",
+        "sections": [
+          {
+            "heading": "The colours",
+            "body": "Masculine thing → **i** + colour. Feminine thing → **e** + colour. Two colours also change their ending in the feminine: **kuq → kuqe** and **zi → zezë**.",
+            "table": {
+              "headers": [
+                "Masculine",
+                "Feminine",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "i kuq",
+                  "e kuqe",
+                  "red"
+                ],
+                [
+                  "i bardhë",
+                  "e bardhë",
+                  "white"
+                ],
+                [
+                  "i zi",
+                  "e zezë",
+                  "black"
+                ],
+                [
+                  "i gjelbër",
+                  "e gjelbër",
+                  "green"
+                ],
+                [
+                  "i verdhë",
+                  "e verdhë",
+                  "yellow"
+                ],
+                [
+                  "blu",
+                  "blu",
+                  "blue"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "një libër i kuq",
+                "en": "a red book"
+              },
+              {
+                "sq": "një çantë e kuqe",
+                "en": "a red bag"
+              },
+              {
+                "sq": "një qen i zi",
+                "en": "a black dog"
+              },
+              {
+                "sq": "një mace e zezë",
+                "en": "a black cat"
+              },
+              {
+                "sq": "një makinë blu",
+                "en": "a blue car",
+                "note": "no little word"
+              }
+            ]
+          },
+          {
+            "heading": "Saying what colour something is",
+            "body": "To say *the flag is red* use **është** (is) and then the colour — and the little word stays: **Flamuri është i kuq.** English has nothing in that place, so it is easy to forget.\n\nThe little word still copies the thing you are talking about: *flamuri* is masculine → **i kuq**; *makina* is feminine → **e kuqe**.",
+            "examples": [
+              {
+                "sq": "Flamuri është i kuq.",
+                "en": "The flag is red."
+              },
+              {
+                "sq": "Makina është e kuqe.",
+                "en": "The car is red."
+              },
+              {
+                "sq": "Deti është blu.",
+                "en": "The sea is blue."
+              }
+            ]
+          },
+          {
+            "heading": "Asking about the colour",
+            "body": "The word for *colour* is **ngjyrë**. The question is **Çfarë ngjyre është …?** — *What colour is …?* Inside this question the word is written **ngjyre** (with a plain e). Just learn the question as one block.",
+            "examples": [
+              {
+                "sq": "Çfarë ngjyre është deti? — Deti është blu.",
+                "en": "What colour is the sea? — The sea is blue."
+              },
+              {
+                "sq": "Çfarë ngjyre është macja? — Macja është e bardhë.",
+                "en": "What colour is the cat? — The cat is white."
+              }
+            ]
+          }
+        ],
+        "tip": "Two traps: never say *i blu* or *e blu* — just **blu**. And black is the odd one: **i zi** but **e zezë**."
+      },
+      "vocab": [
+        {
+          "sq": "ngjyrë",
+          "en": "colour",
+          "gender": "f",
+          "pron": "n-JEW-ruh",
+          "emoji": "🎨"
+        },
+        {
+          "sq": "Çfarë ngjyre është?",
+          "en": "What colour is it?",
+          "pron": "CHFAH-ruh n-JEW-reh UHSH-tuh",
+          "emoji": "❓"
+        },
+        {
+          "sq": "i kuq",
+          "en": "red",
+          "pron": "ee KOOCH",
+          "emoji": "🔴",
+          "note": "feminine: e kuqe"
+        },
+        {
+          "sq": "i bardhë",
+          "en": "white",
+          "pron": "ee BAR-dhuh",
+          "emoji": "⚪",
+          "note": "feminine: e bardhë"
+        },
+        {
+          "sq": "i zi",
+          "en": "black",
+          "pron": "ee ZEE",
+          "emoji": "⚫",
+          "note": "feminine: e zezë"
+        },
+        {
+          "sq": "i gjelbër",
+          "en": "green",
+          "pron": "ee JEL-buhr",
+          "emoji": "🟢",
+          "note": "feminine: e gjelbër"
+        },
+        {
+          "sq": "i verdhë",
+          "en": "yellow",
+          "pron": "ee VEHR-dhuh",
+          "emoji": "🟡",
+          "note": "feminine: e verdhë"
+        },
+        {
+          "sq": "blu",
+          "en": "blue",
+          "pron": "BLOO",
+          "emoji": "🔵",
+          "note": "never changes, no little word"
+        },
+        {
+          "sq": "flamur",
+          "en": "flag",
+          "gender": "m",
+          "pron": "flah-MOOR",
+          "emoji": "🚩"
+        },
+        {
+          "sq": "det",
+          "en": "sea",
+          "gender": "m",
+          "pron": "DEHT",
+          "emoji": "🌊"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "i kuq",
+              "en": "red"
+            },
+            {
+              "sq": "i bardhë",
+              "en": "white"
+            },
+            {
+              "sq": "i zi",
+              "en": "black"
+            },
+            {
+              "sq": "i gjelbër",
+              "en": "green"
+            },
+            {
+              "sq": "i verdhë",
+              "en": "yellow"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What is this question asking?",
+          "sq": "Çfarë ngjyre është?",
+          "options": [
+            "What is it?",
+            "How are you?",
+            "What colour is it?"
+          ],
+          "answer": 2,
+          "explain": "Ngjyrë means colour; in the fixed question Çfarë ngjyre është? it is written ngjyre. The question asks for a colour."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "Flamuri është i kuq.",
+          "options": [
+            "The flag is red.",
+            "The flag is black.",
+            "The sea is red."
+          ],
+          "answer": 0,
+          "explain": "Flamuri = the flag, i kuq = red. Flamur is masculine, so the colour takes the little word i."
+        },
+        {
+          "type": "truefalse",
+          "statement": "The colour blu needs the little word i or e in front of it, just like i kuq.",
+          "answer": false,
+          "explain": "Blu is the easy colour: no little word and no change. You say një makinë blu and Deti është blu."
+        },
+        {
+          "type": "fill",
+          "sentence": "Deti është ___.",
+          "en": "The sea is blue.",
+          "options": [
+            "i blu",
+            "blu",
+            "e blu"
+          ],
+          "answer": 1,
+          "explain": "Blu never takes i or e. All the other colours in this lesson do."
+        },
+        {
+          "type": "fill",
+          "sentence": "Makina është ___ kuqe.",
+          "en": "The car is red.",
+          "options": [
+            "e",
+            "i",
+            "një"
+          ],
+          "answer": 0,
+          "explain": "Makina is feminine, so the little word is e and the colour gets its feminine ending: e kuqe."
+        },
+        {
+          "type": "mcq",
+          "prompt": "“i zi” means black for a masculine thing. What is the form for a feminine thing?",
+          "options": [
+            "e zi",
+            "i zezë",
+            "e zie",
+            "e zezë"
+          ],
+          "answer": 3,
+          "explain": "Black is the irregular colour: i zi becomes e zezë, for example një mace e zezë (a black cat)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kjo është një çantë ___.",
+          "en": "This is a white bag.",
+          "options": [
+            "i bardhë",
+            "bardhë",
+            "e bardhë"
+          ],
+          "answer": 2,
+          "explain": "Çantë is feminine (kjo çantë), so the colour needs e. Without any little word (just bardhë) it is not correct."
+        },
+        {
+          "type": "listen",
+          "sq": "Çfarë ngjyre është flamuri?",
+          "en": "What colour is the flag?",
+          "explain": "This is the fixed colour question Çfarë ngjyre është …? followed by the thing you ask about, flamuri (the flag)."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Macja është e zezë",
+          "answer": "The cat is black",
+          "distractors": [
+            "white",
+            "dog",
+            "red"
+          ],
+          "explain": "Macja (the cat) is feminine, so black appears in its feminine form e zezë."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "një libër i verdhë",
+          "answers": [
+            "a yellow book",
+            "yellow book"
+          ],
+          "explain": "I verdhë = yellow. The colour follows libër in Albanian but goes in front of “book” in English."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "What colour is the sea?",
+          "answer": "Çfarë ngjyre është deti",
+          "distractors": [
+            "flamuri",
+            "si",
+            "blu"
+          ],
+          "explain": "The colour question is the fixed block Çfarë ngjyre është …?, and then comes the thing: deti (the sea). The word ngjyrë is spelled ngjyre here."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "a green bag",
+          "answers": [
+            "një çantë e gjelbër",
+            "çantë e gjelbër",
+            "një çantë jeshile",
+            "çantë jeshile"
+          ],
+          "explain": "Çantë is feminine, so i gjelbër becomes e gjelbër — only the little word changes. The colour comes after the thing. (You will also hear jeshile for green; it takes no little word.)"
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "The book is white.",
+          "answers": [
+            "Libri është i bardhë"
+          ],
+          "explain": "After është the little word stays. Libri is masculine, so it is i bardhë, not e bardhë."
+        }
+      ]
+    },
+    {
+      "id": "u07l3",
+      "title": "The sea is very beautiful",
+      "goal": "You can say what a particular thing or person is like, add “very” or “a little”, and ask “How is …?”.",
+      "rule": {
+        "title": "The book is good — the good book",
+        "intro": "So far you described *a* thing (një libër i mirë). Now you describe *the* thing: the book, the house, the sea. Nothing new happens to the describing word — you only need to keep the little word in its place.",
+        "sections": [
+          {
+            "heading": "“the good book”",
+            "body": "Put the “the” ending on the thing, exactly as you learned in Shkodër (libër → libri, shtëpi → shtëpia). Then add the little word and the describing word as before. Only the thing gets the ending.",
+            "table": {
+              "headers": [
+                "a …",
+                "the …",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "një libër i mirë",
+                  "libri i mirë",
+                  "the good book"
+                ],
+                [
+                  "një qytet i vjetër",
+                  "qyteti i vjetër",
+                  "the old city"
+                ],
+                [
+                  "një shtëpi e madhe",
+                  "shtëpia e madhe",
+                  "the big house"
+                ],
+                [
+                  "një makinë e re",
+                  "makina e re",
+                  "the new car"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "“The book is good” — and the question Si është?",
+            "body": "With **është** (is) the little word also stays: **Libri është i mirë.** Word for word: *the book is (i) good*.\n\nTo ask what something is like, use **Si është …?** — *How is …? / What is … like?*",
+            "examples": [
+              {
+                "sq": "Si është deti? — Deti është i bukur.",
+                "en": "How is the sea? — The sea is beautiful."
+              },
+              {
+                "sq": "Shtëpia është e vjetër.",
+                "en": "The house is old."
+              },
+              {
+                "sq": "Vajza është e lumtur.",
+                "en": "The girl is happy."
+              }
+            ]
+          },
+          {
+            "heading": "very, a little, but",
+            "body": "**shumë** = very, **pak** = a little. They go in front of the little word, never between it and the describing word. **por** = but.",
+            "examples": [
+              {
+                "sq": "Deti është shumë i bukur.",
+                "en": "The sea is very beautiful."
+              },
+              {
+                "sq": "Makina është pak e vjetër.",
+                "en": "The car is a little old."
+              },
+              {
+                "sq": "Shtëpia është e vogël, por e bukur.",
+                "en": "The house is small but beautiful."
+              }
+            ]
+          },
+          {
+            "heading": "Describing words without a little word",
+            "body": "Another group of describing words never takes i / e. You already know **blu**. Two more: **interesant** (interesting) and **shqiptar** (Albanian). They still come after the thing. With a feminine thing these two add **-e** (blu never changes).\n\nThere is no trick for knowing which group a word is in — you learn it with the word. If the word list shows *i* in front (i lumtur), the word needs its little word.",
+            "table": {
+              "headers": [
+                "Masculine",
+                "Feminine",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "interesant",
+                  "interesante",
+                  "interesting"
+                ],
+                [
+                  "shqiptar",
+                  "shqiptare",
+                  "Albanian"
+                ],
+                [
+                  "i lumtur",
+                  "e lumtur",
+                  "happy (needs the little word)"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Libri është interesant.",
+                "en": "The book is interesting."
+              },
+              {
+                "sq": "Vlora është interesante.",
+                "en": "Vlorë is interesting."
+              },
+              {
+                "sq": "Arta është shqiptare.",
+                "en": "Arta is Albanian."
+              }
+            ]
+          }
+        ],
+        "tip": "English speakers drop the little word after *is*: *Libri është mirë*. That does not mean “the book is good” — say **Libri është i mirë**. And keep the order **shumë i bukur**, not *i shumë bukur*. (*Jam mirë* — I am well — is a different case: there mirë means *well*, not *good*.)"
+      },
+      "vocab": [
+        {
+          "sq": "shumë",
+          "en": "very",
+          "pron": "SHOO-muh",
+          "emoji": "💯"
+        },
+        {
+          "sq": "pak",
+          "en": "a little, a bit",
+          "pron": "PAHK",
+          "emoji": "🤏"
+        },
+        {
+          "sq": "por",
+          "en": "but",
+          "pron": "POR",
+          "emoji": "↔️"
+        },
+        {
+          "sq": "Si është?",
+          "en": "How is it? What is it like?",
+          "pron": "see UHSH-tuh",
+          "emoji": "🤔"
+        },
+        {
+          "sq": "i lumtur",
+          "en": "happy",
+          "pron": "ee LOOM-toor",
+          "emoji": "😊",
+          "note": "feminine: e lumtur"
+        },
+        {
+          "sq": "interesant",
+          "en": "interesting",
+          "pron": "een-teh-reh-SAHNT",
+          "emoji": "🧐",
+          "note": "no little word; feminine: interesante"
+        },
+        {
+          "sq": "shqiptar",
+          "en": "Albanian",
+          "pron": "shcheep-TAR",
+          "emoji": "🦅",
+          "note": "no little word; feminine: shqiptare"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "shumë",
+              "en": "very"
+            },
+            {
+              "sq": "pak",
+              "en": "a little"
+            },
+            {
+              "sq": "por",
+              "en": "but"
+            },
+            {
+              "sq": "i lumtur",
+              "en": "happy"
+            },
+            {
+              "sq": "interesant",
+              "en": "interesting"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “the good book”?",
+          "options": [
+            "një libër i mirë",
+            "libri i mirë",
+            "libri mirë",
+            "i mirë libri"
+          ],
+          "answer": 1,
+          "explain": "“The” is the ending on the thing (libër → libri). The little word i and the describing word then follow as usual."
+        },
+        {
+          "type": "truefalse",
+          "statement": "After është you drop the little word: “Libri është mirë” is the correct way to say “The book is good”.",
+          "answer": false,
+          "explain": "The little word stays after është: Libri është i mirë. Dropping it is the most common mistake of English speakers."
+        },
+        {
+          "type": "fill",
+          "sentence": "Shtëpia është ___ vjetër.",
+          "en": "The house is old.",
+          "options": [
+            "i",
+            "një",
+            "e"
+          ],
+          "answer": 2,
+          "explain": "Shtëpia is feminine, so the little word is e — also after është."
+        },
+        {
+          "type": "fill",
+          "sentence": "Si është deti? — Deti është ___ i bukur.",
+          "en": "How is the sea? — The sea is very beautiful.",
+          "options": [
+            "shumë",
+            "por",
+            "një"
+          ],
+          "answer": 0,
+          "explain": "Shumë means very and stands in front of the little word: shumë i bukur."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Interesant” takes no little word: you say “një libër interesant”.",
+          "answer": true,
+          "explain": "Interesant belongs to the group without i / e, like blu and shqiptar. It still comes after the thing."
+        },
+        {
+          "type": "fill",
+          "sentence": "Makina është ___ e vjetër.",
+          "en": "The car is a little old.",
+          "options": [
+            "por",
+            "pak",
+            "si"
+          ],
+          "answer": 1,
+          "explain": "Pak means a little. Like shumë, it goes before the little word: pak e vjetër."
+        },
+        {
+          "type": "fill",
+          "sentence": "Arta është ___.",
+          "en": "Arta is Albanian.",
+          "options": [
+            "shqiptar",
+            "e shqiptare",
+            "shqiptare"
+          ],
+          "answer": 2,
+          "explain": "Shqiptar takes no little word, but for a woman it adds -e: shqiptare. The form shqiptar is for a man or a masculine thing."
+        },
+        {
+          "type": "listen",
+          "sq": "Djali është shumë i lumtur",
+          "en": "The boy is very happy",
+          "explain": "Djali is masculine, so it is i lumtur, and shumë (very) comes before the little word."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Qyteti është shumë interesant",
+          "answer": "The city is very interesting",
+          "distractors": [
+            "but",
+            "old",
+            "sea"
+          ],
+          "explain": "Qyteti has the “the” ending -i, shumë = very, and interesant needs no little word."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Vajza është e lumtur.",
+          "answers": [
+            "The girl is happy",
+            "The girl's happy",
+            "The daughter is happy",
+            "The girl is glad"
+          ],
+          "explain": "Vajza = the girl. She is feminine, so happy is e lumtur — the word lumtur itself does not change."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "The house is small but beautiful.",
+          "answer": "Shtëpia është e vogël por e bukur",
+          "distractors": [
+            "i",
+            "shumë",
+            "një"
+          ],
+          "explain": "Shtëpia is feminine, so both describing words take e. Por means but."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "The book is very good.",
+          "answers": [
+            "Libri është shumë i mirë"
+          ],
+          "explain": "Libri is masculine, so the little word i stays after është, and shumë (very) goes in front of it: shumë i mirë."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "How is the city?",
+          "answers": [
+            "Si është qyteti",
+            "Qyteti si është"
+          ],
+          "explain": "Si është …? asks what something is like. The thing has its “the” ending: qytet → qyteti."
+        }
+      ]
+    },
+    {
+      "id": "u07l4",
+      "title": "The houses are white",
+      "goal": "You can describe several things at once with të, and use everything from this unit together.",
+      "rule": {
+        "title": "More than one: the little word becomes të",
+        "intro": "When you describe several things (the books, the girls), the little word is no longer i or e. It becomes **të** — for masculine and feminine alike. This lesson shows the safe, regular pattern and then puts the whole unit together.",
+        "sections": [
+          {
+            "heading": "The plural words you need",
+            "body": "These are the “the …s” forms used in this lesson. Learn them as ready-made words. With them you use **janë** (are) instead of është (is).",
+            "table": {
+              "headers": [
+                "One",
+                "Several",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "libri",
+                  "librat",
+                  "the books"
+                ],
+                [
+                  "djali",
+                  "djemtë",
+                  "the boys"
+                ],
+                [
+                  "vajza",
+                  "vajzat",
+                  "the girls"
+                ],
+                [
+                  "shtëpia",
+                  "shtëpitë",
+                  "the houses"
+                ],
+                [
+                  "makina",
+                  "makinat",
+                  "the cars"
+                ],
+                [
+                  "lulja",
+                  "lulet",
+                  "the flowers"
+                ]
+              ]
+            }
+          },
+          {
+            "heading": "të + describing word",
+            "body": "After **janë** say **të** and then the describing word.\n\nMasculine plural (librat, djemtë): the describing word usually looks the same as in the singular. Feminine plural (vajzat, shtëpitë, makinat, lulet): many describing words add **-a**. If the word ends in -ë, that ë turns into a: mirë → mira, bardhë → bardha. One word to watch: vjetër loses its ë — **vjetra**.",
+            "table": {
+              "headers": [
+                "One (m / f)",
+                "Several, masculine",
+                "Several, feminine",
+                "Meaning"
+              ],
+              "rows": [
+                [
+                  "i mirë / e mirë",
+                  "të mirë",
+                  "të mira",
+                  "good"
+                ],
+                [
+                  "i bukur / e bukur",
+                  "të bukur",
+                  "të bukura",
+                  "beautiful"
+                ],
+                [
+                  "i lumtur / e lumtur",
+                  "të lumtur",
+                  "të lumtura",
+                  "happy"
+                ],
+                [
+                  "i vjetër / e vjetër",
+                  "të vjetër",
+                  "të vjetra",
+                  "old"
+                ],
+                [
+                  "i bardhë / e bardhë",
+                  "të bardhë",
+                  "të bardha",
+                  "white"
+                ]
+              ]
+            },
+            "examples": [
+              {
+                "sq": "Librat janë të mirë.",
+                "en": "The books are good."
+              },
+              {
+                "sq": "Djemtë janë të lumtur.",
+                "en": "The boys are happy."
+              },
+              {
+                "sq": "Vajzat janë të lumtura.",
+                "en": "The girls are happy."
+              },
+              {
+                "sq": "Shtëpitë janë të bardha.",
+                "en": "The houses are white."
+              },
+              {
+                "sq": "Lulet janë shumë të bukura.",
+                "en": "The flowers are very beautiful."
+              }
+            ]
+          },
+          {
+            "heading": "Honest note: what comes later",
+            "body": "A few describing words have a special plural (big, small, new and black are among them), and a few do not add -a in the feminine plural (red is one), so this unit practises only the five in the table.\n\nAlso, the little word changes in some other situations — for example after verbs like *kam* and *dua*, or in “the good books”. You will meet those later. For now, stay with the patterns from this unit: **një … i / e …**, **… është i / e …**, **… janë të …**."
+          },
+          {
+            "heading": "The whole unit on one card",
+            "body": "1. The describing word comes **after** the thing.\n2. One masculine thing → **i**; one feminine thing → **e**; several things after **janë** → **të**.\n3. Some words change their ending in the feminine (madh → madhe, ri → re, kuq → kuqe, zi → zezë).\n4. **blu, interesant, shqiptar** take no little word.\n5. The little word stays after **është** and **janë**.",
+            "examples": [
+              {
+                "sq": "Kjo është një lule e bukur.",
+                "en": "This is a beautiful flower."
+              },
+              {
+                "sq": "Lulja është e kuqe.",
+                "en": "The flower is red."
+              },
+              {
+                "sq": "Lulet janë të bardha.",
+                "en": "The flowers are white."
+              }
+            ]
+          }
+        ],
+        "tip": "Do not carry i or e into the plural: *Librat janë i mirë* is wrong. After **janë** it is always **të**: Librat janë **të** mirë."
+      },
+      "vocab": [
+        {
+          "sq": "lule",
+          "en": "flower",
+          "gender": "f",
+          "pron": "LOO-leh",
+          "emoji": "🌸",
+          "note": "the flower: lulja; the flowers: lulet"
+        },
+        {
+          "sq": "librat",
+          "en": "the books",
+          "gender": "m",
+          "pron": "LEE-braht",
+          "emoji": "📚"
+        },
+        {
+          "sq": "djemtë",
+          "en": "the boys",
+          "gender": "m",
+          "pron": "DYEM-tuh",
+          "emoji": "👦"
+        },
+        {
+          "sq": "vajzat",
+          "en": "the girls",
+          "gender": "f",
+          "pron": "VAI-zaht",
+          "emoji": "👧"
+        },
+        {
+          "sq": "shtëpitë",
+          "en": "the houses",
+          "gender": "f",
+          "pron": "shtuh-PEE-tuh",
+          "emoji": "🏘️"
+        },
+        {
+          "sq": "makinat",
+          "en": "the cars",
+          "gender": "f",
+          "pron": "mah-KEE-naht",
+          "emoji": "🚗"
+        },
+        {
+          "sq": "të lumtur",
+          "en": "happy (several people)",
+          "pron": "tuh LOOM-toor",
+          "emoji": "😄",
+          "note": "feminine plural: të lumtura"
+        }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "You say what SEVERAL things are like (“The books are …”). Which little word comes after janë?",
+          "options": [
+            "i",
+            "të",
+            "e"
+          ],
+          "answer": 1,
+          "explain": "After janë the little word is të for masculine and feminine alike: Librat janë të mirë, Vajzat janë të lumtura."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "librat",
+              "en": "the books"
+            },
+            {
+              "sq": "vajzat",
+              "en": "the girls"
+            },
+            {
+              "sq": "djemtë",
+              "en": "the boys"
+            },
+            {
+              "sq": "shtëpitë",
+              "en": "the houses"
+            },
+            {
+              "sq": "lulet",
+              "en": "the flowers"
+            }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "Lulet janë të bukura.",
+          "options": [
+            "The flowers are beautiful.",
+            "The flower is beautiful.",
+            "The girls are beautiful."
+          ],
+          "answer": 0,
+          "explain": "Lulet = the flowers (several), janë = are. Të bukura is the feminine plural of i bukur."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Makinat janë të mirë” is the correct way to say “The cars are good”.",
+          "answer": false,
+          "explain": "Makinat is feminine plural, so the describing word takes -a, and a final ë turns into a: Makinat janë të mira. Të mirë is for masculine things such as librat."
+        },
+        {
+          "type": "fill",
+          "sentence": "Makinat janë ___ bukura.",
+          "en": "The cars are beautiful.",
+          "options": [
+            "i",
+            "e",
+            "të"
+          ],
+          "answer": 2,
+          "explain": "Makinat is plural, so after janë the little word must be të — not i or e. The ending -a (bukura) shows the feminine plural."
+        },
+        {
+          "type": "fill",
+          "sentence": "Vajzat janë të ___.",
+          "en": "The girls are happy.",
+          "options": [
+            "lumtura",
+            "lumtur",
+            "lumture"
+          ],
+          "answer": 0,
+          "explain": "Vajzat is feminine plural, and feminine plural adds -a: të lumtura."
+        },
+        {
+          "type": "fill",
+          "sentence": "Djemtë janë ___.",
+          "en": "The boys are happy.",
+          "options": [
+            "i lumtur",
+            "të lumtura",
+            "të lumtur"
+          ],
+          "answer": 2,
+          "explain": "Djemtë is masculine plural: the little word is të and the describing word keeps its singular shape, të lumtur. Të lumtura would be for girls."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which sentence is correct?",
+          "options": [
+            "Shtëpitë janë e bukura.",
+            "Shtëpitë është të bukura.",
+            "Shtëpitë janë të bukur.",
+            "Shtëpitë janë të bukura."
+          ],
+          "answer": 3,
+          "explain": "Several houses need janë (are) and të. Shtëpitë is feminine plural, so the describing word adds -a: të bukura."
+        },
+        {
+          "type": "listen",
+          "sq": "Makinat janë të vjetra",
+          "en": "The cars are old",
+          "explain": "Makinat is feminine plural, so you hear të and the ending -a: të vjetra."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kjo është një lule ___.",
+          "en": "This is a beautiful flower.",
+          "options": [
+            "i bukur",
+            "e bukur",
+            "të bukura"
+          ],
+          "answer": 1,
+          "explain": "Here there is only ONE flower, and lule is feminine (kjo lule), so the little word is e. Të bukura would be for several flowers."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Librat janë të vjetër por të mirë",
+          "answer": "The books are old but good",
+          "distractors": [
+            "new",
+            "book",
+            "is"
+          ],
+          "explain": "Librat janë = the books are. Both describing words carry the plural little word të, which English does not translate."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Lulet janë të bardha.",
+          "answers": [
+            "The flowers are white"
+          ],
+          "explain": "Lulet = the flowers, janë = are, and të bardha is the feminine plural of i bardhë (white)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "The girls are very happy.",
+          "answer": "Vajzat janë shumë të lumtura",
+          "distractors": [
+            "e",
+            "lumtur",
+            "është"
+          ],
+          "explain": "Shumë (very) stands before the little word. Vajzat is feminine plural, so it is të lumtura with -a."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "The books are good.",
+          "answers": [
+            "Librat janë të mirë"
+          ],
+          "explain": "Several things take janë and the little word të. Librat is masculine, so mirë keeps its shape: të mirë."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "By the sea in Vlorë",
+    "intro": "Luan has just arrived in Vlorë. His friend Besa, who lives there, meets him on the Lungomare promenade by the sea.",
+    "lines": [
+      {
+        "speaker": "Luan",
+        "sq": "Mirëdita, Besa! Si është Vlora?",
+        "en": "Good afternoon, Besa! What is Vlorë like?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Vlora është shumë e bukur! Është një qytet i madh dhe interesant.",
+        "en": "Vlorë is very beautiful! It is a big and interesting city."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Dhe deti? Si është deti?",
+        "en": "And the sea? What is the sea like?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Deti është blu dhe shumë i bukur.",
+        "en": "The sea is blue and very beautiful."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Ky është flamuri shqiptar. Çfarë ngjyre është?",
+        "en": "This is the Albanian flag. What colour is it?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Flamuri është i kuq. Shqiponja është e zezë.",
+        "en": "The flag is red. The eagle is black."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Shtëpitë këtu janë të bardha.",
+        "en": "The houses here are white."
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Po, janë të vjetra, por shumë të bukura.",
+        "en": "Yes, they are old, but very beautiful."
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Je e lumtur këtu, Besa?",
+        "en": "Are you happy here, Besa?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Po, jam shumë e lumtur. Vlora është një qytet i mirë!",
+        "en": "Yes, I am very happy. Vlorë is a good city!"
+      },
+      {
+        "speaker": "Luan",
+        "sq": "Edhe unë jam i lumtur!",
+        "en": "I am happy too!"
+      }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "What colour is the sea in the story?",
+        "options": [
+          "red",
+          "blue",
+          "white"
+        ],
+        "answer": 1,
+        "explain": "Besa says “Deti është blu” — the sea is blue. Blu is the colour that needs no little word."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Besa says the houses are white and new.",
+        "answer": false,
+        "explain": "The houses are white (të bardha), but Besa calls them old: “janë të vjetra, por shumë të bukura”."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Why does Besa say “e lumtur” but Luan says “i lumtur”?",
+        "options": [
+          "Besa is older than Luan",
+          "Luan is talking about the flag",
+          "Besa is a woman and Luan is a man"
+        ],
+        "answer": 2,
+        "explain": "The little word copies the gender of the person described: e for a woman, i for a man."
+      },
+      {
+        "type": "truefalse",
+        "statement": "In the story the flag is red and the eagle is black.",
+        "answer": true,
+        "explain": "“Flamuri është i kuq. Shqiponja është e zezë.” Flamuri is masculine (i kuq); shqiponja, the eagle, is feminine (e zezë)."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "How do you say “a beautiful city”?",
+        "options": [
+          "një qytet i bukur",
+          "një i bukur qytet",
+          "një qytet bukur",
+          "një qytet e bukur"
+        ],
+        "answer": 0,
+        "explain": "The describing word comes after the thing with its little word, and qytet is masculine, so the little word is i."
+      },
+      {
+        "type": "fill",
+        "sentence": "Kjo është një makinë ___ re.",
+        "en": "This is a new car.",
+        "options": [
+          "i",
+          "të",
+          "e"
+        ],
+        "answer": 2,
+        "explain": "Makinë is one feminine thing, so the little word is e: e re is the feminine of i ri."
+      },
+      {
+        "type": "mcq",
+        "prompt": "“i madh” means big for a masculine thing. Which form goes with “një shtëpi”?",
+        "options": [
+          "i madhe",
+          "e madhe",
+          "e madh"
+        ],
+        "answer": 1,
+        "explain": "Shtëpi is feminine: the little word becomes e and madh adds -e, giving një shtëpi e madhe."
+      },
+      {
+        "type": "truefalse",
+        "statement": "For a woman you say “Arta është shqiptare” — with -e at the end and without a little word.",
+        "answer": true,
+        "explain": "Shqiptar belongs to the group without i / e, like interesant. With a feminine noun or a woman it adds -e: shqiptare."
+      },
+      {
+        "type": "fill",
+        "sentence": "Flamuri është ___ kuq.",
+        "en": "The flag is red.",
+        "options": [
+          "i",
+          "e",
+          "të"
+        ],
+        "answer": 0,
+        "explain": "Flamuri is one masculine thing, so the little word is i — and it stays after është."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Choose the answer that fits the question.",
+        "sq": "Çfarë ngjyre është deti?",
+        "options": [
+          "Deti është shumë.",
+          "Deti është një qytet.",
+          "Deti është blu."
+        ],
+        "answer": 2,
+        "explain": "Çfarë ngjyre është …? asks for a colour, so the answer must contain one: blu (blue)."
+      },
+      {
+        "type": "fill",
+        "sentence": "Lulja është ___.",
+        "en": "The flower is white.",
+        "options": [
+          "i bardhë",
+          "e bardhë",
+          "të bardha"
+        ],
+        "answer": 1,
+        "explain": "Lulja is ONE feminine thing, so the little word is e. Të bardha would describe several flowers."
+      },
+      {
+        "type": "listen",
+        "sq": "Shtëpia është shumë e vjetër",
+        "en": "The house is very old",
+        "explain": "Shumë (very) comes before the little word, and shtëpia is feminine, so it is e vjetër."
+      },
+      {
+        "type": "fill",
+        "sentence": "Vajzat janë ___ lumtura.",
+        "en": "The girls are happy.",
+        "options": [
+          "e",
+          "të",
+          "i"
+        ],
+        "answer": 1,
+        "explain": "Vajzat is plural, and after janë the little word for several people or things is të."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you say “The books are good”?",
+        "options": [
+          "Librat janë i mirë.",
+          "Librat është të mirë.",
+          "Librat janë të mira.",
+          "Librat janë të mirë."
+        ],
+        "answer": 3,
+        "explain": "Several things need janë and të. Librat is masculine, so the describing word keeps its shape: të mirë (të mira is the feminine plural)."
+      },
+      {
+        "type": "truefalse",
+        "statement": "In “Libri është i mirë” you may leave out the little word i.",
+        "answer": false,
+        "explain": "The little word is part of the describing word and stays after është: Libri është i mirë."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Qyteti është i vjetër por shumë interesant",
+        "answer": "The city is old but very interesting",
+        "distractors": [
+          "new",
+          "beach",
+          "sea"
+        ],
+        "explain": "I vjetër = old, por = but, shumë = very. Interesant is one of the words without a little word."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "një mace e zezë",
+        "answers": [
+          "a black cat",
+          "black cat"
+        ],
+        "explain": "E zezë is the irregular feminine form of i zi (black); mace (cat) is feminine."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "The houses are white.",
+        "answer": "Shtëpitë janë të bardha",
+        "distractors": [
+          "e",
+          "bardhë",
+          "është"
+        ],
+        "explain": "Several houses take janë and të. Shtëpitë is feminine plural, so bardhë changes to bardha."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "The car is red.",
+        "answers": [
+          "Makina është e kuqe"
+        ],
+        "explain": "Makina is feminine: the little word is e and kuq takes its feminine ending, e kuqe."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "a big beach",
+        "answers": [
+          "një plazh i madh",
+          "plazh i madh"
+        ],
+        "explain": "Plazh is masculine, so the helper is i, and the describing word follows the thing: plazh i madh."
+      }
+    ]
+  }
+}

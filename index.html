@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <title>Shqipe — learn Albanian</title>
+  <meta name="description" content="Learn Albanian on a road trip across Albania and Kosovo. Rules explained first, every mistake explained.">
+  <meta name="theme-color" content="#fbf6ee">
+  <meta name="color-scheme" content="light dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Shqipe">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e41e20'/%3E%3Ccircle cx='32' cy='30' r='17' fill='%231d1a17'/%3E%3Cellipse cx='32' cy='33' rx='12' ry='10' fill='%23fff3dc'/%3E%3Ccircle cx='26.500' cy='30' r='3' fill='%231d1a17'/%3E%3Ccircle cx='37.500' cy='30' r='3' fill='%231d1a17'/%3E%3Cpath d='M27 35q5-3 10 0q-2 7-5 8q-3-1-5-8z' fill='%23f6b93b'/%3E%3C/svg%3E">
+  <script>
+    // Set the theme before first paint (auto follows the phone).
+    (function () {
+      var pref = 'auto';
+      try { pref = (JSON.parse(localStorage.getItem('shqipe.v1') || '{}').settings || {}).theme || 'auto'; } catch (e) {}
+      var dark = pref === 'dark' || (pref !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+    })();
+  </script>
+  <link rel="stylesheet" href="css/app.css">
+  <link rel="stylesheet" href="css/extras.css">
+</head>
+<body>
+  <div id="app">
+    <main id="view">
+      <div class="splash" role="status" aria-live="polite">
+        <div class="splash-mark" aria-hidden="true">🦅</div>
+        <p class="splash-name">Shqipe</p>
+        <p class="splash-sub">Packing the bags…</p>
+      </div>
+    </main>
+    <nav id="tabbar" class="tabbar" aria-label="Main"></nav>
+  </div>
+  <noscript><p style="padding:24px;font-family:system-ui">Shqipe needs JavaScript to run.</p></noscript>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

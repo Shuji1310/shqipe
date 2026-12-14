@@ -1,0 +1,882 @@
+{
+  "id": "u04",
+  "place": "Berat",
+  "title": "Numbers and age",
+  "subtitle": "Numbers, kam (to have) and plurals",
+  "emoji": "🏘️",
+  "color": "#c8553d",
+  "cefr": "A1",
+  "culture": {
+    "title": "The city of windows",
+    "emoji": "🪟",
+    "text": "Berat is one of the oldest towns in Albania: there has been a town here for more than 2,400 years, and its old centre has been a UNESCO World Heritage site since 2008. White Ottoman-era houses climb the hill in rows, their big windows stacked one above another. Albanians call it “qyteti i një mbi një dritareve” (the city of windows one above another), which is often rendered in English as “the city of a thousand windows”. Families still live inside the castle walls at the top of the hill, where the Onufri museum shows icons by the 16th-century painter famous for his glowing red. Below, the stone Gorica Bridge crosses the river Osum on seven arches."
+  },
+  "lessons": [
+    {
+      "id": "u04l1",
+      "title": "Zero to ten",
+      "goal": "You can count from 0 to 10 and say a phone number digit by digit.",
+      "rule": {
+        "title": "The numbers 0–10",
+        "intro": "Numbers are the building blocks of this whole unit: ages, prices and counting things all need them. The first ten are simply words to learn by heart, but you already know one of them. Everything bigger is built from these, so learn them well.",
+        "sections": [
+          {
+            "heading": "Zero to five",
+            "body": "You met **një** in Shkodër as “a / an” (*një libër* = a book). It is also the number **one**: *një libër* means both “a book” and “one book”.\n\n**dy** is said with the Albanian **y**: say “ee” with your lips rounded, like French *tu*.",
+            "table": {
+              "headers": ["Number", "Albanian", "Say it"],
+              "rows": [
+                ["0", "zero", "ZEH-roh"],
+                ["1", "një", "nyuh"],
+                ["2", "dy", "dü"],
+                ["3", "tre", "treh"],
+                ["4", "katër", "KAH-tuhr"],
+                ["5", "pesë", "PEH-suh"]
+              ]
+            },
+            "examples": [
+              { "sq": "një libër", "en": "a book / one book", "note": "një = a, an, one" },
+              { "sq": "një, dy, tre", "en": "one, two, three" }
+            ]
+          },
+          {
+            "heading": "Six to ten",
+            "body": "From 5 to 10 every number ends in a soft **-ë** and the stress is on the syllable before it: PE-së, TE-të.\n\n**gj** in *gjashtë* sounds roughly like the “j” in English “jam”, but softer, close to the “d y” in “did you” said quickly. **dh** in *dhjetë* is the “th” of English “this”.",
+            "table": {
+              "headers": ["Number", "Albanian", "Say it"],
+              "rows": [
+                ["6", "gjashtë", "JAHSH-tuh"],
+                ["7", "shtatë", "SHTAH-tuh"],
+                ["8", "tetë", "TEH-tuh"],
+                ["9", "nëntë", "NUHN-tuh"],
+                ["10", "dhjetë", "DHYEH-tuh"]
+              ]
+            },
+            "examples": [
+              { "sq": "tetë, nëntë, dhjetë", "en": "eight, nine, ten" },
+              { "sq": "zero, gjashtë, nëntë", "en": "zero, six, nine", "note": "Albanian mobile numbers start with 06" }
+            ]
+          }
+        ],
+        "tip": "The classic mix-up is gjashtë (6) and shtatë (7), because both contain “sht”. Remember: six starts with gj-, seven starts with sht-. Also keep tre (3) and tetë (8) apart: tre looks like “three”."
+      },
+      "vocab": [
+        { "sq": "zero", "en": "zero", "pron": "ZEH-roh", "emoji": "0️⃣" },
+        { "sq": "dy", "en": "two", "pron": "dü", "emoji": "2️⃣", "note": "y = “ee” with rounded lips" },
+        { "sq": "tre", "en": "three", "pron": "treh", "emoji": "3️⃣" },
+        { "sq": "katër", "en": "four", "pron": "KAH-tuhr", "emoji": "4️⃣" },
+        { "sq": "pesë", "en": "five", "pron": "PEH-suh", "emoji": "5️⃣" },
+        { "sq": "gjashtë", "en": "six", "pron": "JAHSH-tuh", "emoji": "6️⃣" },
+        { "sq": "shtatë", "en": "seven", "pron": "SHTAH-tuh", "emoji": "7️⃣" },
+        { "sq": "tetë", "en": "eight", "pron": "TEH-tuh", "emoji": "8️⃣" },
+        { "sq": "nëntë", "en": "nine", "pron": "NUHN-tuh", "emoji": "9️⃣" },
+        { "sq": "dhjetë", "en": "ten", "pron": "DHYEH-tuh", "emoji": "🔟" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Which number is this?",
+          "sq": "tre",
+          "options": ["2", "3", "8"],
+          "answer": 1,
+          "explain": "Tre is 3: it even looks like “three”. 2 is dy and 8 is tetë."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "zero", "en": "zero" },
+            { "sq": "dy", "en": "two" },
+            { "sq": "katër", "en": "four" },
+            { "sq": "pesë", "en": "five" },
+            { "sq": "dhjetë", "en": "ten" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “seven”?",
+          "options": ["gjashtë", "shtatë", "tetë", "nëntë"],
+          "answer": 1,
+          "explain": "7 is shtatë. Its look-alike gjashtë is 6: six starts with gj-, seven starts with sht-."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "tre", "en": "three" },
+            { "sq": "gjashtë", "en": "six" },
+            { "sq": "shtatë", "en": "seven" },
+            { "sq": "tetë", "en": "eight" },
+            { "sq": "nëntë", "en": "nine" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "një, dy, ___, katër",
+          "en": "one, two, three, four",
+          "options": ["tre", "tetë", "pesë"],
+          "answer": 0,
+          "explain": "The number between dy (2) and katër (4) is tre (3). Tetë is 8 and pesë is 5."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Një” means both “one” and “a / an”.",
+          "answer": true,
+          "explain": "Albanian uses the same word for the number one and for “a/an”, so një libër is “a book” and also “one book”."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which number comes right after nëntë?",
+          "options": ["tetë", "zero", "dhjetë"],
+          "answer": 2,
+          "explain": "Nëntë is 9, so the next number is 10 = dhjetë. Tetë (8) comes before nëntë."
+        },
+        {
+          "type": "fill",
+          "sentence": "gjashtë, ___, tetë",
+          "en": "six, seven, eight",
+          "options": ["nëntë", "pesë", "shtatë"],
+          "answer": 2,
+          "explain": "Between gjashtë (6) and tetë (8) comes shtatë (7). Pesë is 5 and nëntë is 9."
+        },
+        {
+          "type": "listen",
+          "sq": "pesë gjashtë shtatë",
+          "en": "five six seven",
+          "explain": "5, 6, 7: all three end in a soft -ë, and the stress falls on the syllable before it: PE-së, GJASH-të, SHTA-të."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What is katër + pesë?",
+          "options": ["tetë", "nëntë", "dhjetë"],
+          "answer": 1,
+          "explain": "Katër is 4 and pesë is 5, so the sum is 9 = nëntë."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "zero gjashtë nëntë",
+          "answer": "zero six nine",
+          "distractors": ["seven", "eight", "ten"],
+          "explain": "Gjashtë (starts with gj-) is 6, not 7, and nëntë is 9. Albanian mobile numbers begin like this: 06…"
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "nëntë",
+          "answers": ["nine", "9"],
+          "explain": "Nëntë is 9. Do not confuse it with tetë (8), which has no n."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "two, four, ten",
+          "answer": "dy katër dhjetë",
+          "distractors": ["tre", "tetë", "pesë"],
+          "explain": "2 = dy, 4 = katër, 10 = dhjetë. Tre is 3 and tetë is 8: they only look similar to “two” and “ten”."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "eight",
+          "answers": ["tetë"],
+          "explain": "8 is tetë, with a soft -ë at the end like every number from 5 to 10."
+        }
+      ]
+    },
+    {
+      "id": "u04l2",
+      "title": "Big numbers and prices",
+      "goal": "You can say any number up to 100 and ask and understand what something costs.",
+      "rule": {
+        "title": "From 11 to 100, and “Sa kushton?”",
+        "intro": "Good news: you do not need new words for the bigger numbers. Albanian glues together the numbers 1–10 you already know. With them you can understand prices, which is the first thing you need in a shop in Berat.",
+        "sections": [
+          {
+            "heading": "11–19: “on ten”",
+            "body": "Take a number from 1 to 9 and add **-mbëdhjetë**, which literally means “on ten”. So *një-mbë-dhjetë* is “one on ten” = 11. It is written as one word and the stress is on **-DHJE-**.",
+            "table": {
+              "headers": ["Number", "Albanian", "Built from"],
+              "rows": [
+                ["11", "njëmbëdhjetë", "një + mbëdhjetë"],
+                ["12", "dymbëdhjetë", "dy + mbëdhjetë"],
+                ["13", "trembëdhjetë", "tre + mbëdhjetë"],
+                ["14", "katërmbëdhjetë", "katër + mbëdhjetë"],
+                ["15", "pesëmbëdhjetë", "pesë + mbëdhjetë"],
+                ["16", "gjashtëmbëdhjetë", "gjashtë + mbëdhjetë"],
+                ["17", "shtatëmbëdhjetë", "shtatë + mbëdhjetë"],
+                ["18", "tetëmbëdhjetë", "tetë + mbëdhjetë"],
+                ["19", "nëntëmbëdhjetë", "nëntë + mbëdhjetë"]
+              ]
+            }
+          },
+          {
+            "heading": "The tens: 20–100",
+            "body": "Most tens are a number + **dhjetë** (ten): *pesë-dhjetë* = “five tens” = 50. Note that 30 is **tri**dhjetë, with *tri*, not *tre*.\n\nTwo tens are special. Albanians once counted in twenties (**zet**): **njëzet** is “one twenty” = 20 and **dyzet** is “two twenties” = 40.",
+            "table": {
+              "headers": ["Number", "Albanian", "Literally"],
+              "rows": [
+                ["20", "njëzet", "one twenty"],
+                ["30", "tridhjetë", "three tens"],
+                ["40", "dyzet", "two twenties"],
+                ["50", "pesëdhjetë", "five tens"],
+                ["60", "gjashtëdhjetë", "six tens"],
+                ["70", "shtatëdhjetë", "seven tens"],
+                ["80", "tetëdhjetë", "eight tens"],
+                ["90", "nëntëdhjetë", "nine tens"],
+                ["100", "njëqind", "one hundred"]
+              ]
+            }
+          },
+          {
+            "heading": "Numbers in between: tens + e + ones",
+            "body": "For 21, 22 … 99 say the tens, then the little word **e** (“and”), then the ones, as three separate words: *njëzet e një* = “twenty and one”. In numbers “and” is always **e**, never *dhe*.",
+            "examples": [
+              { "sq": "njëzet e një", "en": "21" },
+              { "sq": "tridhjetë e dy", "en": "32" },
+              { "sq": "dyzet e pesë", "en": "45" },
+              { "sq": "nëntëdhjetë e nëntë", "en": "99" }
+            ]
+          },
+          {
+            "heading": "Asking the price",
+            "body": "**Sa kushton?** means “How much does it cost?” (*sa* = how much, *kushton* = it costs). To ask about one thing, put it after the question in its “the” form: *Sa kushton libri?* = How much does **the** book cost?\n\nAlbania's money is the **lek**. After any number above one, standard Albanian says **lekë**: *një lek*, but *dy lekë*, *njëqind lekë* (in fast speech you will also hear plain *lek*). **euro** never changes: *një euro*, *dhjetë euro*.",
+            "examples": [
+              { "sq": "Sa kushton?", "en": "How much does it cost?" },
+              { "sq": "Sa kushton libri?", "en": "How much does the book cost?" },
+              { "sq": "Kushton njëqind lekë.", "en": "It costs one hundred lek." },
+              { "sq": "Libri kushton dymbëdhjetë euro.", "en": "The book costs twelve euros." }
+            ]
+          }
+        ],
+        "tip": "Watch the middle of the word: -mbë- means a teen, no -mbë- means tens. Trembëdhjetë is 13, tridhjetë is 30. Dymbëdhjetë is 12, dyzet is 40. Travel tip: many Albanians still quote prices in “old lek”, which is ten times the real price, so if a coffee sounds far too expensive, just ask again."
+      },
+      "vocab": [
+        { "sq": "njëmbëdhjetë", "en": "eleven", "pron": "nyuhm-buh-DHYEH-tuh" },
+        { "sq": "dymbëdhjetë", "en": "twelve", "pron": "düm-buh-DHYEH-tuh" },
+        { "sq": "pesëmbëdhjetë", "en": "fifteen", "pron": "peh-suhm-buh-DHYEH-tuh" },
+        { "sq": "njëzet", "en": "twenty", "pron": "nyuh-ZET", "note": "literally “one twenty”" },
+        { "sq": "tridhjetë", "en": "thirty", "pron": "tree-DHYEH-tuh", "note": "tri-, not tre-" },
+        { "sq": "dyzet", "en": "forty", "pron": "dü-ZET", "note": "literally “two twenties”" },
+        { "sq": "pesëdhjetë", "en": "fifty", "pron": "peh-suh-DHYEH-tuh" },
+        { "sq": "njëqind", "en": "one hundred", "pron": "nyuh-CHEEND", "emoji": "💯" },
+        { "sq": "Sa kushton?", "en": "How much does it cost?", "pron": "sah koosh-TOHN", "emoji": "🏷️" },
+        { "sq": "lekë", "en": "lek (Albanian money, after a number)", "pron": "LEH-kuh", "emoji": "💵", "note": "një lek, dy lekë" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Which number is this?",
+          "sq": "dymbëdhjetë",
+          "options": ["2", "12", "20"],
+          "answer": 1,
+          "explain": "Dy + mbëdhjetë is “two on ten” = 12. Every number with -mbëdhjetë is a teen."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "njëmbëdhjetë", "en": "eleven" },
+            { "sq": "pesëmbëdhjetë", "en": "fifteen" },
+            { "sq": "njëzet", "en": "twenty" },
+            { "sq": "dyzet", "en": "forty" },
+            { "sq": "njëqind", "en": "one hundred" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say 30?",
+          "options": ["trembëdhjetë", "tre", "tridhjetë"],
+          "answer": 2,
+          "explain": "Tens are a number + dhjetë, and 30 uses tri-: tridhjetë. Trembëdhjetë has -mbë- in the middle, so it is the teen 13."
+        },
+        {
+          "type": "fill",
+          "sentence": "njëzet ___ pesë",
+          "en": "twenty-five",
+          "options": ["e", "dhe", "mbë"],
+          "answer": 0,
+          "explain": "Between the tens and the ones Albanian puts the little word e (“and”): njëzet e pesë. In numbers it is never dhe."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Dyzet” (40) literally means “two twenties”.",
+          "answer": true,
+          "explain": "Zet is an old word for twenty: njëzet is one twenty (20) and dyzet is two twenties (40). The other tens use dhjetë."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “Sa kushton?” mean?",
+          "options": ["How are you?", "What is it?", "How much does it cost?"],
+          "answer": 2,
+          "explain": "Sa means “how much” and kushton means “it costs”, so Sa kushton? asks for the price."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which number is this?",
+          "sq": "pesëdhjetë e tre",
+          "options": ["35", "53", "15"],
+          "answer": 1,
+          "explain": "The tens come first: pesëdhjetë (50), then e (and), then tre (3) = 53. 15 would be the single word pesëmbëdhjetë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Një lule kushton njëqind ___.",
+          "en": "A flower costs one hundred lek.",
+          "options": ["libër", "lekë", "sa"],
+          "answer": 1,
+          "explain": "A price needs the money word, and after any number above one its standard form is lekë: një lek, but njëqind lekë. Libër means “book” and sa is the question word “how much”."
+        },
+        {
+          "type": "listen",
+          "sq": "Sa kushton libri?",
+          "en": "How much does the book cost?",
+          "explain": "Sa kushton + the thing in its “the” form: libri = the book."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which one is 11?",
+          "options": ["njëmbëdhjetë", "pesëmbëdhjetë", "njëzet e një"],
+          "answer": 0,
+          "explain": "11 is një + mbëdhjetë, “one on ten”. Pesëmbëdhjetë is 15 (pesë + mbëdhjetë) and njëzet e një is 21."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Libri kushton dyzet e dy euro",
+          "answer": "The book costs forty-two euros",
+          "distractors": ["twelve", "twenty-four", "lek"],
+          "explain": "Dyzet is 40 (two twenties), e dy adds 2: forty-two. Twelve would be dymbëdhjetë, one word with -mbë-."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "tridhjetë e gjashtë",
+          "answers": ["thirty-six", "thirty six", "36"],
+          "explain": "Tridhjetë is 30 (three tens), then e gjashtë adds 6: thirty-six."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "It costs fifty-one euros.",
+          "answer": "Kushton pesëdhjetë e një euro",
+          "distractors": ["dymbëdhjetë", "lekë", "dhe"],
+          "explain": "Tens + e + ones: pesëdhjetë e një. The “and” inside a number is e, not dhe, and the price is in euro, not lekë."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "How much does it cost?",
+          "answers": ["Sa kushton?", "Sa kushton", "Sa kushton kjo", "Sa kushton ky"],
+          "explain": "Sa (how much) + kushton (it costs). Albanian needs no extra word for “does” or “it”."
+        }
+      ]
+    },
+    {
+      "id": "u04l3",
+      "title": "I have, you have",
+      "goal": "You can say what people have and ask and tell someone's age.",
+      "rule": {
+        "title": "The verb kam (to have) and saying your age",
+        "intro": "After jam (to be), the most useful Albanian verb is kam, “to have”. Like jam, it has a different form for each person, so the little words unë, ti, ne are often left out. In this lesson you also learn to say how old someone is.",
+        "sections": [
+          {
+            "heading": "The six forms of kam",
+            "body": "The form of the verb tells you who has something. **Kam një qen** already means “I have a dog”; adding *unë* only gives extra stress, as in “*I* have a dog”.\n\nFor he, she or one name, use **ka**. For they or several names, use **kanë**.",
+            "table": {
+              "headers": ["Who", "Form", "English"],
+              "rows": [
+                ["unë", "kam", "I have"],
+                ["ti", "ke", "you have (one person, informal)"],
+                ["ai / ajo", "ka", "he / she has"],
+                ["ne", "kemi", "we have"],
+                ["ju", "keni", "you have (several people, or formal)"],
+                ["ata / ato", "kanë", "they have"]
+              ]
+            },
+            "examples": [
+              { "sq": "Kam një qen.", "en": "I have a dog." },
+              { "sq": "Ti ke një mace.", "en": "You have a cat." },
+              { "sq": "Arta ka një libër.", "en": "Arta has a book." },
+              { "sq": "Kemi një shtëpi.", "en": "We have a house." },
+              { "sq": "Ata kanë një makinë.", "en": "They have a car." }
+            ]
+          },
+          {
+            "heading": "How old are you?",
+            "body": "Age works like English: you **are** an age, so you need **jam**, not kam. The pattern is **jam + number + vjeç**.\n\nThe word **vjeç** (“years old”) has a feminine form. A man or boy is … **vjeç**, a woman or girl is … **vjeçe**. (In everyday speech you will also hear *vjeç* for women; *vjeçe* is the careful standard form and the one this course asks for.)\n\nTo ask, say **Sa vjeç je?** (*sa* = how much / how many). To a woman or girl you can say **Sa vjeçe je?** With the polite *ju* it becomes **Sa vjeç jeni?** (to a woman: *Sa vjeçe jeni?*).",
+            "table": {
+              "headers": ["", "Male", "Female"],
+              "rows": [
+                ["Question", "Sa vjeç je?", "Sa vjeçe je?"],
+                ["Answer", "Jam njëzet vjeç.", "Jam njëzet vjeçe."],
+                ["About someone", "Agimi është tetë vjeç.", "Besa është tetë vjeçe."]
+              ]
+            },
+            "examples": [
+              { "sq": "Sa vjeç je?", "en": "How old are you?" },
+              { "sq": "Jam tridhjetë e dy vjeç.", "en": "I am thirty-two (years old).", "note": "a man speaking" },
+              { "sq": "Drita është dymbëdhjetë vjeçe.", "en": "Drita is twelve (years old)." }
+            ]
+          }
+        ],
+        "tip": "Two typical mistakes. First: if you speak French, Spanish or Italian you will want to “have” your age. In Albanian you are your age: Jam njëzet vjeç, never “Kam njëzet vjeç”. Second: ka is for he, she or one name, kanë for several people. Arta ka, but Arta dhe Besa kanë."
+      },
+      "vocab": [
+        { "sq": "kam", "en": "to have (I have)", "pron": "kahm" },
+        { "sq": "ke", "en": "you have (one person, informal)", "pron": "keh" },
+        { "sq": "ka", "en": "he / she has", "pron": "kah" },
+        { "sq": "kemi", "en": "we have", "pron": "KEH-mee" },
+        { "sq": "keni", "en": "you have (plural or formal)", "pron": "KEH-nee" },
+        { "sq": "kanë", "en": "they have", "pron": "KAH-nuh" },
+        { "sq": "vjeç", "en": "years old (for a male)", "pron": "vyech", "emoji": "🎂" },
+        { "sq": "vjeçe", "en": "years old (for a female)", "pron": "VYEH-cheh", "emoji": "🎂" },
+        { "sq": "qen", "en": "dog", "gender": "m", "pron": "chen", "emoji": "🐕" },
+        { "sq": "mace", "en": "cat", "gender": "f", "pron": "MAH-tseh", "emoji": "🐈" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "Which form of “to have” goes with unë (I)?",
+          "options": ["ke", "kam", "ka"],
+          "answer": 1,
+          "explain": "The “I” form ends in -m, just like jam: unë kam. Ke goes with ti and ka with ai / ajo."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "kam", "en": "I have" },
+            { "sq": "ke", "en": "you have (said to a friend)" },
+            { "sq": "ka", "en": "he / she has" },
+            { "sq": "kemi", "en": "we have" },
+            { "sq": "kanë", "en": "they have" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “Sa vjeç je?” mean?",
+          "options": ["How old are you?", "How much does it cost?", "How are you?"],
+          "answer": 0,
+          "explain": "Sa = how much / how many, vjeç = years old, je = you are: literally “How many years old are you?”"
+        },
+        {
+          "type": "fill",
+          "sentence": "Ne ___ një shtëpi.",
+          "en": "We have a house.",
+          "options": ["kemi", "keni", "kanë"],
+          "answer": 0,
+          "explain": "Ne (we) takes kemi. Keni goes with ju and kanë with ata / ato."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ti ___ një mace.",
+          "en": "You have a cat. (to a friend)",
+          "options": ["ka", "kemi", "ke"],
+          "answer": 2,
+          "explain": "Ti (you, one person you know well) takes ke. Ka is for he / she and kemi for we."
+        },
+        {
+          "type": "truefalse",
+          "statement": "To give your age in Albanian you use kam (to have): “Kam njëzet vjeç.”",
+          "answer": false,
+          "explain": "Age uses jam (to be), as in English: Jam njëzet vjeç = I am twenty years old."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "keni", "en": "you have (formal or several people)" },
+            { "sq": "vjeç", "en": "years old (a man)" },
+            { "sq": "vjeçe", "en": "years old (a woman)" },
+            { "sq": "qen", "en": "dog" },
+            { "sq": "mace", "en": "cat" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "Besa është dhjetë ___.",
+          "en": "Besa is ten years old.",
+          "options": ["vjeç", "vjeçe", "lekë"],
+          "answer": 1,
+          "explain": "Besa is a girl, so the feminine form vjeçe is needed. Vjeç is for men and boys."
+        },
+        {
+          "type": "listen",
+          "sq": "Sa vjeç je?",
+          "en": "How old are you?",
+          "explain": "The age question is built with je (you are), because in Albanian you are your age."
+        },
+        {
+          "type": "fill",
+          "sentence": "Arta dhe Besa ___ një qen.",
+          "en": "Arta and Besa have a dog.",
+          "options": ["ka", "kanë", "kemi"],
+          "answer": 1,
+          "explain": "Two names together are “they”, so the form is kanë. Ka is only for he, she or one name: Arta ka, but Arta dhe Besa kanë."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ju keni një libër",
+          "answer": "You have a book",
+          "distractors": ["has", "we", "dog"],
+          "explain": "Keni is the form for ju: “you” for several people or one person addressed politely."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "Jam tridhjetë vjeç.",
+          "answers": ["I am thirty years old", "I'm thirty years old", "I am thirty", "I'm thirty", "I am 30 years old", "I'm 30 years old", "I am 30", "I'm 30"],
+          "explain": "Jam + number + vjeç is the age pattern. Tridhjetë is 30, and vjeç shows that a man is speaking."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Agim is twelve years old.",
+          "answer": "Agimi është dymbëdhjetë vjeç",
+          "distractors": ["vjeçe", "ka", "dyzet"],
+          "explain": "Age takes është (is), not ka (has). Agim is a boy, so vjeç, and 12 is dymbëdhjetë (dyzet is 40)."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Arta has a dog.",
+          "answers": ["Arta ka një qen", "Arta ka qen"],
+          "explain": "He, she or one name takes ka: Arta ka. Kanë would be for several people."
+        }
+      ]
+    },
+    {
+      "id": "u04l4",
+      "title": "More than one",
+      "goal": "You can count things, ask how many there are and say how many you have.",
+      "rule": {
+        "title": "Plurals, “Sa …?” and “ka” (there is / there are)",
+        "intro": "Now you put the unit together: numbers + kam + things. To count things you need the plural, the form for “more than one”. English nearly always adds -s; Albanian has several patterns, so the best habit is to learn each plural together with its word.",
+        "sections": [
+          {
+            "heading": "The main plural patterns",
+            "body": "These are forms without “the”: *books*, not *the books*. Three endings are common: **-a**, **-e** and **-ë**. Many feminine words ending in -i or -e do not change at all, and neither do a few others such as *qen* and *ditë*. A few everyday words are irregular.\n\nThere is no reliable way to guess the pattern from the singular: *vajzë* becomes *vajza*, but *ditë* stays *ditë*.",
+            "table": {
+              "headers": ["Pattern", "One", "More than one"],
+              "rows": [
+                ["add -a", "telefon (phone)", "telefona"],
+                ["-ër often becomes -ra", "libër (book)", "libra"],
+                ["-ë often becomes -a", "vajzë (girl), makinë (car)", "vajza, makina"],
+                ["add -e", "qytet (city)", "qytete"],
+                ["add -ë", "student (student)", "studentë"],
+                ["no change", "shtëpi (house), lule (flower), mace (cat), qen (dog), ditë (day)", "shtëpi, lule, mace, qen, ditë"],
+                ["irregular", "djalë (boy), mik (friend)", "djem, miq"]
+              ]
+            },
+            "examples": [
+              { "sq": "një libër, dy libra", "en": "one book, two books" },
+              { "sq": "një qytet, pesë qytete", "en": "one city, five cities" },
+              { "sq": "një djalë, dy djem", "en": "one boy, two boys" },
+              { "sq": "një shtëpi, dhjetë shtëpi", "en": "one house, ten houses", "note": "no change" }
+            ]
+          },
+          {
+            "heading": "Counting: number + plural",
+            "body": "After any number above one, use the plural: *dy libra*, *njëzet studentë*.\n\nOne extra detail in standard Albanian: 3 is **tre** with masculine words but **tri** with feminine words: *tre djem*, but *tri vajza*. In everyday speech you will often hear *tre* for both.",
+            "examples": [
+              { "sq": "tre miq", "en": "three friends", "note": "mik is masculine" },
+              { "sq": "tri makina", "en": "three cars", "note": "makinë is feminine" }
+            ]
+          },
+          {
+            "heading": "How many? and there is / there are",
+            "body": "**Sa** + plural asks “how many?”: *Sa libra ke?* = How many books do you have?\n\n**ka** has a second job. Besides “he / she has”, it means **there is / there are**. It stays **ka** even when you talk about many things.",
+            "examples": [
+              { "sq": "Sa libra ke?", "en": "How many books do you have?" },
+              { "sq": "Kam dhjetë libra.", "en": "I have ten books." },
+              { "sq": "Sa studentë ka?", "en": "How many students are there?" },
+              { "sq": "Ka njëzet studentë.", "en": "There are twenty students." },
+              { "sq": "Në Berat ka shumë shtëpi.", "en": "There are many houses in Berat.", "note": "në = in, shumë = many" }
+            ]
+          }
+        ],
+        "tip": "The typical mistake is to leave the word in the singular after a number: say dy libra, not “dy libër”. And for “there are” never switch to kanë: Ka dy makina = There are two cars. Kanë dy makina means “They have two cars”."
+      },
+      "vocab": [
+        { "sq": "libra", "en": "books", "pron": "LEE-brah", "emoji": "📚", "note": "plural of libër" },
+        { "sq": "vajza", "en": "girls", "pron": "VAI-zah", "emoji": "👧", "note": "plural of vajzë" },
+        { "sq": "djem", "en": "boys", "pron": "dyem", "emoji": "👦", "note": "plural of djalë (irregular)" },
+        { "sq": "miq", "en": "friends", "pron": "meech", "emoji": "🤝", "note": "plural of mik (irregular)" },
+        { "sq": "qytete", "en": "cities", "pron": "chü-TEH-teh", "emoji": "🏙️", "note": "plural of qytet" },
+        { "sq": "makina", "en": "cars", "pron": "mah-KEE-nah", "emoji": "🚗", "note": "plural of makinë" },
+        { "sq": "studentë", "en": "students", "pron": "stoo-DEN-tuh", "emoji": "🎓", "note": "plural of student" },
+        { "sq": "sa", "en": "how many / how much", "pron": "sah", "emoji": "❓" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What is the plural of “libër” (book)?",
+          "options": ["libra", "libëra", "libre"],
+          "answer": 0,
+          "explain": "Libër follows the pattern “-ër becomes -ra”: the ë drops out and -a is added, giving libra."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "vajza", "en": "girls" },
+            { "sq": "djem", "en": "boys" },
+            { "sq": "miq", "en": "friends" },
+            { "sq": "qytete", "en": "cities" },
+            { "sq": "makina", "en": "cars" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "What is the plural of “student” (a male student)?",
+          "options": ["studenta", "studentë", "student"],
+          "answer": 1,
+          "explain": "Student belongs to the group that adds -ë in the plural: një student, dy studentë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Kemi dy ___.",
+          "en": "We have two cars.",
+          "options": ["makinë", "makina", "makinat"],
+          "answer": 1,
+          "explain": "After a number above one you need the plural without “the”: makinë becomes makina. Makinat means “the cars”."
+        },
+        {
+          "type": "truefalse",
+          "statement": "After a number above one the noun stays in the singular, as in “dy libër”.",
+          "answer": false,
+          "explain": "Numbers above one take the plural: dy libra. Only një is followed by the singular."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does “Sa libra ke?” mean?",
+          "options": ["How much does the book cost?", "How old are you?", "How many books do you have?"],
+          "answer": 2,
+          "explain": "Sa + a plural asks “how many”, and ke is “you have”. The price question would be Sa kushton libri?"
+        },
+        {
+          "type": "fill",
+          "sentence": "Besa ka ___ vajza.",
+          "en": "Besa has three girls (daughters). (standard Albanian)",
+          "options": ["tre", "tri", "tetë"],
+          "answer": 1,
+          "explain": "In standard Albanian 3 is tri before feminine words such as vajza. Tre is used with masculine words: tre djem. Tetë would be eight."
+        },
+        {
+          "type": "fill",
+          "sentence": "Në Berat ___ shumë shtëpi.",
+          "en": "There are many houses in Berat. (në = in, shumë = many)",
+          "options": ["kam", "kanë", "ka"],
+          "answer": 2,
+          "explain": "“There is / there are” is always ka, even with many things. Kanë would mean “they have” and kam “I have”."
+        },
+        {
+          "type": "listen",
+          "sq": "Sa miq ke?",
+          "en": "How many friends do you have?",
+          "explain": "Sa + plural asks how many. Miq is the irregular plural of mik (friend)."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which is correct for “two boys”?",
+          "options": ["dy djalë", "dy djem", "dy djale"],
+          "answer": 1,
+          "explain": "Djalë has an irregular plural that you simply have to learn: djem. After dy you must use it."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Genti ka tre miq",
+          "answer": "Genti has three friends",
+          "distractors": ["have", "two", "cities"],
+          "explain": "With a name, ka means “has”. Tre is 3 (masculine, because mik is masculine) and miq is the plural of mik."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "dhjetë qytete",
+          "answers": ["ten cities", "10 cities", "ten towns", "10 towns"],
+          "explain": "Qytet adds -e in the plural: qytete. Dhjetë is 10."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "How many books do you have? (to a friend)",
+          "answer": "Sa libra ke",
+          "distractors": ["libër", "ka", "kushton"],
+          "explain": "Sa is followed by the plural libra, not libër, and “you have” for a friend is ke. Ka would ask about him or her."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "There are twenty students.",
+          "answers": ["Ka njëzet studentë", "Ka 20 studentë", "Janë njëzet studentë", "Janë 20 studentë"],
+          "explain": "“There are” is ka, not kanë (which means “they have”), and after njëzet the noun is plural: studentë."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "A shop under the castle",
+    "intro": "Besa is visiting Berat. In a small shop below the castle (kala) she talks to Luan, the owner.",
+    "lines": [
+      { "speaker": "Besa", "sq": "Mirëdita! Sa kushton libri?", "en": "Good afternoon! How much does the book cost?" },
+      { "speaker": "Luan", "sq": "Mirëdita! Libri kushton dhjetë euro.", "en": "Good afternoon! The book costs ten euros." },
+      { "speaker": "Besa", "sq": "Dhe një lule?", "en": "And a flower?" },
+      { "speaker": "Luan", "sq": "Një lule kushton njëqind lekë.", "en": "A flower costs one hundred lek." },
+      { "speaker": "Besa", "sq": "Mirë. A jeni nga Berati?", "en": "Good. Are you from Berat?" },
+      { "speaker": "Luan", "sq": "Po, jam nga Berati. Kam një shtëpi në kala.", "en": "Yes, I am from Berat. I have a house in the castle." },
+      { "speaker": "Besa", "sq": "Në kala? Sa shtëpi ka në kala?", "en": "In the castle? How many houses are there in the castle?" },
+      { "speaker": "Luan", "sq": "Ka shumë shtëpi. Dhe shumë mace!", "en": "There are many houses. And many cats!" },
+      { "speaker": "Luan", "sq": "Unë kam dy djem dhe një vajzë.", "en": "I have two boys and a girl." },
+      { "speaker": "Besa", "sq": "Sa vjeç janë?", "en": "How old are they?" },
+      { "speaker": "Luan", "sq": "Agimi është tetë vjeç, Genti është gjashtë vjeç dhe Drita është katër vjeçe.", "en": "Agim is eight, Genti is six and Drita is four." },
+      { "speaker": "Besa", "sq": "Shumë mirë! Faleminderit. Mirupafshim!", "en": "Very nice! Thank you. Goodbye!" }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "How much does the book cost?",
+        "options": ["ten lek", "ten euros", "one hundred euros"],
+        "answer": 1,
+        "explain": "Luan says “Libri kushton dhjetë euro”: dhjetë is 10. The njëqind lekë (100 lek) is the price of a flower."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Luan has two girls and one boy.",
+        "answer": false,
+        "explain": "He says “Unë kam dy djem dhe një vajzë”: djem is the plural of djalë (boy), so two boys and one girl."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How old is Genti?",
+        "options": ["six", "eight", "four"],
+        "answer": 0,
+        "explain": "“Genti është gjashtë vjeç”: gjashtë is 6. Agim is tetë (8) and Drita is katër (4)."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Luan says there are many houses in the castle.",
+        "answer": true,
+        "explain": "“Ka shumë shtëpi”: ka means “there are” here, and shtëpi has the same form in the plural."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "Which number is this?",
+        "sq": "shtatë",
+        "options": ["6", "7", "8"],
+        "answer": 1,
+        "explain": "Shtatë is 7. Six is gjashtë (it starts with gj-) and eight is tetë."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you say 14?",
+        "options": ["katërmbëdhjetë", "dyzet", "katër"],
+        "answer": 0,
+        "explain": "Teens are a number + mbëdhjetë (“on ten”): katër + mbëdhjetë = 14. Dyzet is 40."
+      },
+      {
+        "type": "fill",
+        "sentence": "Unë ___ një qen.",
+        "en": "I have a dog.",
+        "options": ["ke", "ka", "kam"],
+        "answer": 2,
+        "explain": "Unë takes kam: the “I” form ends in -m, like jam."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which number is this?",
+        "sq": "gjashtëdhjetë e tetë",
+        "options": ["86", "68", "18"],
+        "answer": 1,
+        "explain": "Tens first, then e, then ones: gjashtëdhjetë (60) e tetë (8) = 68."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Ka” can mean “he / she has” and also “there is / there are”.",
+        "answer": true,
+        "explain": "Ka has both jobs: Arta ka një mace (Arta has a cat) and Ka dy mace (There are two cats)."
+      },
+      {
+        "type": "fill",
+        "sentence": "Teuta është nëntë ___.",
+        "en": "Teuta is nine years old.",
+        "options": ["vjeçe", "vjeç", "vajza"],
+        "answer": 0,
+        "explain": "Teuta is a girl, so “years old” takes its feminine form vjeçe."
+      },
+      {
+        "type": "listen",
+        "sq": "Kam dy libra.",
+        "en": "I have two books.",
+        "explain": "Kam = I have, and after dy the noun is plural: libër becomes libra."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ata ___ tre qen.",
+        "en": "They have three dogs.",
+        "options": ["ka", "kemi", "kanë"],
+        "answer": 2,
+        "explain": "Ata (they) takes kanë. Qen is one of the words that does not change in the plural."
+      },
+      {
+        "type": "mcq",
+        "prompt": "What is the plural of “qytet” (city)?",
+        "options": ["qyteta", "qytetë", "qytete"],
+        "answer": 2,
+        "explain": "Qytet belongs to the group that adds -e: një qytet, dy qytete."
+      },
+      {
+        "type": "fill",
+        "sentence": "Sa ___ libri?",
+        "en": "How much does the book cost?",
+        "options": ["kushton", "vjeç", "libra"],
+        "answer": 0,
+        "explain": "The price question is Sa kushton + the thing in its “the” form: Sa kushton libri?"
+      },
+      {
+        "type": "truefalse",
+        "statement": "The plural of “djalë” (boy) is “djalë”: the word does not change.",
+        "answer": false,
+        "explain": "Djalë is irregular: one djalë, two djem. Words like shtëpi and mace are the ones that stay the same."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Ne kemi tri mace",
+        "answer": "We have three cats",
+        "distractors": ["has", "dogs", "thirteen"],
+        "explain": "Kemi is the “we” form of kam. Tri is 3 before a feminine word, and mace is the same in the plural."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "Sa vjeç je?",
+        "answers": ["How old are you?", "How old are you", "What is your age?", "What's your age?"],
+        "explain": "Sa vjeç je? is literally “How many years old are you?”, built with je (you are) because Albanian says you are your age."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "Drita is twenty-two years old.",
+        "answer": "Drita është njëzet e dy vjeçe",
+        "distractors": ["vjeç", "ka", "dymbëdhjetë"],
+        "explain": "Age uses është, not ka. 22 is njëzet e dy (tens + e + ones), and Drita is a woman, so vjeçe."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "It costs one hundred lek.",
+        "answers": ["Kushton njëqind lekë", "Kushton 100 lekë", "Kushton njëqind lek", "Kushton 100 lek", "Ai kushton njëqind lekë", "Ajo kushton njëqind lekë"],
+        "explain": "Kushton = it costs, njëqind = 100, and after a number above one the money word is lekë."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "How many friends do you have? (to a friend)",
+        "answers": ["Sa miq ke?", "Sa miq ke", "Sa miq ke ti?", "Sa miq ke ti"],
+        "explain": "Sa + plural asks how many: mik becomes miq. “You have” for one friend is ke."
+      }
+    ]
+  }
+}

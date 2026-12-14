@@ -1,0 +1,847 @@
+{
+  "id": "u03",
+  "place": "Shkodër",
+  "title": "Things around you",
+  "subtitle": "Gender and the ending that means “the”",
+  "emoji": "🏰",
+  "color": "#2a9d8f",
+  "cefr": "A1",
+  "culture": {
+    "title": "Rozafa Castle and the city of bicycles",
+    "emoji": "🏰",
+    "text": "Shkodër is one of the oldest cities in Albania: more than 2,000 years ago it was the capital of the Illyrian king Gentius. Above the city stands Rozafa Castle, on a rocky hill close to the rivers Buna, Drin and Kir. A famous legend says its walls kept falling down every night until Rozafa, the wife of the youngest of three brothers, was walled in – and she asked that one side of her body be left free so she could still care for her baby son. Next to the city lies Lake Shkodër, the largest lake in the Balkan Peninsula, which Albania shares with Montenegro. Shkodër is also known as Albania's city of bicycles, because so many people of every age cycle there."
+  },
+  "lessons": [
+    {
+      "id": "u03l1",
+      "title": "Masculine or feminine?",
+      "goal": "You can say “a book”, “a girl”, “a house” with një and tell whether a noun is masculine or feminine.",
+      "rule": {
+        "title": "Every noun has a gender",
+        "intro": "A noun is a word for a thing or a person: book, city, girl. In Albanian almost every noun is either **masculine** or **feminine**. For things this has nothing to do with real life – a book is simply masculine and a house is feminine. You need the gender because it decides how you say “the” and “this” in the next lessons.",
+        "sections": [
+          {
+            "heading": "një = a / an",
+            "body": "The good news first: **një** means “a” or “an” and it never changes. You use the same **një** for masculine and feminine nouns. (It is also the number “one”.)",
+            "examples": [
+              { "sq": "një libër", "en": "a book", "note": "masculine" },
+              { "sq": "një vajzë", "en": "a girl", "note": "feminine" },
+              { "sq": "Tirana është një qytet.", "en": "Tirana is a city." }
+            ]
+          },
+          {
+            "heading": "How to guess the gender",
+            "body": "Look at the **last letter** of the word. This works for most nouns.",
+            "table": {
+              "headers": ["The word ends in", "Usually", "Examples"],
+              "rows": [
+                ["a consonant", "masculine", "libër, qytet"],
+                ["-ë", "feminine", "vajzë, makinë"],
+                ["-e", "feminine", "lule"],
+                ["a stressed -i", "feminine", "shtëpi"]
+              ]
+            },
+            "examples": [
+              { "sq": "një qytet", "en": "a city", "note": "ends in t → masculine" },
+              { "sq": "një makinë", "en": "a car", "note": "ends in -ë → feminine" },
+              { "sq": "një lule", "en": "a flower", "note": "ends in -e → feminine" },
+              { "sq": "një shtëpi", "en": "a house", "note": "ends in stressed -i → feminine" }
+            ]
+          },
+          {
+            "heading": "People keep their real gender",
+            "body": "Words for male people are masculine, even when the ending looks feminine. **djalë** (boy) ends in -ë, but it is **masculine**, because a boy is male.\n\nAlbanian also has a third gender, neuter, but it is very rare. You can ignore it for now.",
+            "examples": [
+              { "sq": "Genti është një djalë.", "en": "Genti is a boy.", "note": "masculine" },
+              { "sq": "Arta është një vajzë.", "en": "Arta is a girl.", "note": "feminine" }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: thinking that every word in -ë is feminine. Remember djalë! Learn each new noun together with its gender – the word list always shows m or f."
+      },
+      "vocab": [
+        { "sq": "një", "en": "a, an; one", "pron": "nyuh", "note": "same for masculine and feminine" },
+        { "sq": "libër", "en": "book", "gender": "m", "pron": "LEE-buhr", "emoji": "📕" },
+        { "sq": "djalë", "en": "boy", "gender": "m", "pron": "DYAH-luh", "emoji": "👦", "note": "masculine although it ends in -ë" },
+        { "sq": "qytet", "en": "city, town", "gender": "m", "pron": "chew-TET", "emoji": "🏙️" },
+        { "sq": "vajzë", "en": "girl", "gender": "f", "pron": "VAI-zuh", "emoji": "👧" },
+        { "sq": "shtëpi", "en": "house, home", "gender": "f", "pron": "shtuh-PEE", "emoji": "🏠" },
+        { "sq": "makinë", "en": "car", "gender": "f", "pron": "mah-KEE-nuh", "emoji": "🚗" },
+        { "sq": "lule", "en": "flower", "gender": "f", "pron": "LOO-leh", "emoji": "🌸" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "një libër",
+          "options": ["a house", "a book", "a boy"],
+          "answer": 1,
+          "explain": "një means “a” and libër means “book”. një stays the same in front of every noun."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "libër", "en": "book" },
+            { "sq": "vajzë", "en": "girl" },
+            { "sq": "shtëpi", "en": "house" },
+            { "sq": "makinë", "en": "car" },
+            { "sq": "lule", "en": "flower" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which of these words is feminine?",
+          "options": ["libër", "qytet", "makinë"],
+          "answer": 2,
+          "explain": "makinë ends in -ë, the typical feminine ending. libër and qytet end in a consonant, so they are masculine."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Which of these words is masculine?",
+          "options": ["qytet", "lule", "shtëpi", "vajzë"],
+          "answer": 0,
+          "explain": "qytet ends in a consonant (t), so it is masculine. Words in -e, stressed -i and -ë like lule, shtëpi and vajzë are usually feminine."
+        },
+        {
+          "type": "truefalse",
+          "statement": "The word një is the same for masculine and feminine nouns.",
+          "answer": true,
+          "explain": "një never changes: një libër (masculine), një vajzë (feminine)."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "djalë", "en": "boy" },
+            { "sq": "qytet", "en": "city" },
+            { "sq": "një", "en": "a / an" },
+            { "sq": "një lule", "en": "a flower" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "Genti është një ___.",
+          "en": "Genti is a boy.",
+          "options": ["vajzë", "djalë", "lule"],
+          "answer": 1,
+          "explain": "Genti is a boy’s name, and “boy” is djalë. vajzë is “girl” and lule is “flower”."
+        },
+        {
+          "type": "mcq",
+          "prompt": "“djalë” (boy) ends in -ë. What is its gender?",
+          "options": ["Feminine, because it ends in -ë", "Masculine, because a boy is male", "It has no gender"],
+          "answer": 1,
+          "explain": "Words for male people are masculine whatever their ending. djalë is the classic exception to “-ë = feminine”."
+        },
+        {
+          "type": "listen",
+          "sq": "Shkodra është një qytet.",
+          "en": "Shkodër is a city.",
+          "explain": "një qytet = “a city”. qytet ends in a consonant, so it is masculine – but një is the same for both genders. Shkodra is the form of the name Shkodër that you use in a sentence; lesson 3 explains why."
+        },
+        {
+          "type": "fill",
+          "sentence": "Arta është ___ vajzë.",
+          "en": "Arta is a girl.",
+          "options": ["një", "jam", "nga"],
+          "answer": 0,
+          "explain": "“a” is një, and it stands in front of the noun just like in English: një vajzë. jam means “I am” and nga means “from”."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Tirana është një qytet.",
+          "answer": "Tirana is a city",
+          "distractors": ["house", "boy", "are"],
+          "explain": "është = “is”, një = “a”, qytet = “city”. The word order is the same as in English."
+        },
+        {
+          "type": "type",
+          "direction": "sq2en",
+          "prompt": "një shtëpi",
+          "answers": ["a house", "one house", "a home", "house"],
+          "explain": "një = “a”, shtëpi = “house”. shtëpi ends in a stressed -i and is feminine."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "a car",
+          "answers": ["një makinë", "makinë", "një veturë"],
+          "explain": "“a” is always një, also in front of a feminine noun like makinë."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "Besa is a girl.",
+          "answer": "Besa është një vajzë",
+          "distractors": ["djalë", "jam", "lule"],
+          "explain": "With a name you use është (“is”), then një + the noun. Besa is female, so the noun is vajzë, not djalë."
+        }
+      ]
+    },
+    {
+      "id": "u03l2",
+      "title": "“The” for masculine nouns",
+      "goal": "You can say “the book”, “the friend”, “the dog” by adding -i or -u, and say that something is here or there.",
+      "rule": {
+        "title": "“The” is an ending: -i or -u",
+        "intro": "Albanian has **no separate word for “the”**. Instead, you stick a small ending onto the noun itself. So there are two forms of every noun: the plain form (*libër* – book, used after një) and the “the” form (*libri* – the book). This lesson is about masculine nouns.",
+        "sections": [
+          {
+            "heading": "Most masculine nouns add -i",
+            "body": "Take the noun and add **-i** at the end.\n\nTwo small things to notice: **libër** loses its ë (libri, not “libëri”), and **djalë** drops the final -ë before the -i (djali).",
+            "table": {
+              "headers": ["a …", "the …", "English"],
+              "rows": [
+                ["një qytet", "qyteti", "the city"],
+                ["një telefon", "telefoni", "the phone"],
+                ["një qen", "qeni", "the dog"],
+                ["një liqen", "liqeni", "the lake"],
+                ["një libër", "libri", "the book"],
+                ["një djalë", "djali", "the boy"]
+              ]
+            }
+          },
+          {
+            "heading": "After k, g, h add -u",
+            "body": "If the masculine noun ends in **k**, **g** or **h**, the ending is **-u** instead of -i. Just remember the three letters: k, g, h.",
+            "table": {
+              "headers": ["a …", "the …", "English"],
+              "rows": [
+                ["një mik", "miku", "the friend"],
+                ["një park", "parku", "the park"],
+                ["një zog", "zogu", "the bird"],
+                ["një krah", "krahu", "the arm"]
+              ]
+            }
+          },
+          {
+            "heading": "Here and there",
+            "body": "**këtu** = here, **atje** = there. Now you can say where things are.\n\nMen's names do the same thing when you talk about the person: Agim → **Agimi**, Dritan → **Dritani**. So the correct sentence is *Agimi është këtu* (Agim is here).",
+            "examples": [
+              { "sq": "Qeni është këtu.", "en": "The dog is here." },
+              { "sq": "Zogu është atje.", "en": "The bird is there." },
+              { "sq": "Miku është këtu.", "en": "The friend is here." },
+              { "sq": "Agimi është një mik.", "en": "Agim is a friend.", "note": "after një: plain form, no ending" }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: using both at once. It is either një + plain form (një qen = a dog) or the ending alone (qeni = the dog) – never “një qeni”."
+      },
+      "vocab": [
+        { "sq": "mik", "en": "friend (male)", "gender": "m", "pron": "meek", "emoji": "🧑", "note": "the friend = miku" },
+        { "sq": "telefon", "en": "phone", "gender": "m", "pron": "teh-leh-FON", "emoji": "📱", "note": "the phone = telefoni" },
+        { "sq": "qen", "en": "dog", "gender": "m", "pron": "chen", "emoji": "🐕", "note": "the dog = qeni" },
+        { "sq": "zog", "en": "bird", "gender": "m", "pron": "zohg", "emoji": "🐦", "note": "the bird = zogu" },
+        { "sq": "park", "en": "park", "gender": "m", "pron": "park", "emoji": "🌳", "note": "the park = parku" },
+        { "sq": "liqen", "en": "lake", "gender": "m", "pron": "lee-CHEN", "emoji": "🏞️", "note": "the lake = liqeni" },
+        { "sq": "këtu", "en": "here", "pron": "kuh-TOO" },
+        { "sq": "atje", "en": "there", "pron": "ah-TYEH" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "libri",
+          "options": ["a book", "the book", "the boy"],
+          "answer": 1,
+          "explain": "The ending -i on a masculine noun means “the”: libër (book) → libri (the book)."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "mik", "en": "friend (male)" },
+            { "sq": "qen", "en": "dog" },
+            { "sq": "zog", "en": "bird" },
+            { "sq": "liqen", "en": "lake" },
+            { "sq": "park", "en": "park" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “the dog”? (dog = qen)",
+          "options": ["qeni", "qenu", "një qen"],
+          "answer": 0,
+          "explain": "qen ends in n, so it takes the normal masculine ending -i: qeni. një qen would be “a dog”."
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “the friend”? (friend = mik)",
+          "options": ["miki", "një mik", "miku"],
+          "answer": 2,
+          "explain": "mik ends in k. After k, g and h the masculine “the” ending is -u, not -i: miku."
+        },
+        {
+          "type": "truefalse",
+          "statement": "Masculine nouns that end in k, g or h take -u instead of -i for “the”.",
+          "answer": true,
+          "explain": "That is the rule: mik → miku, zog → zogu, krah → krahu. All other masculine nouns in this lesson take -i."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "libri", "en": "the book" },
+            { "sq": "miku", "en": "the friend" },
+            { "sq": "zogu", "en": "the bird" },
+            { "sq": "telefoni", "en": "the phone" },
+            { "sq": "atje", "en": "there" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "___ është këtu.",
+          "en": "The phone is here.",
+          "options": ["Telefon", "Telefoni", "Telefonu"],
+          "answer": 1,
+          "explain": "“The phone” needs the ending. telefon ends in n (not k, g or h), so the ending is -i: telefoni."
+        },
+        {
+          "type": "fill",
+          "sentence": "Zogu është ___.",
+          "en": "The bird is there.",
+          "options": ["atje", "këtu", "një"],
+          "answer": 0,
+          "explain": "atje means “there”; këtu means “here”. zogu is “the bird” (zog + -u because of the g)."
+        },
+        {
+          "type": "fill",
+          "sentence": "Agimi është një ___.",
+          "en": "Agim is a friend.",
+          "options": ["miku", "miki", "mik"],
+          "answer": 2,
+          "explain": "After një you use the plain form with no ending: një mik. miku would mean “the friend”."
+        },
+        {
+          "type": "listen",
+          "sq": "Liqeni është atje.",
+          "en": "The lake is there.",
+          "explain": "liqen (lake) ends in n, so “the lake” is liqeni with -i. atje = there."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Djali është këtu.",
+          "answer": "The boy is here",
+          "distractors": ["a", "there", "dog"],
+          "explain": "djali = djalë + -i, so it is “the boy”, not “a boy”. këtu = here."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "the lake",
+          "answers": ["liqeni"],
+          "explain": "liqen is masculine and ends in n, so you add -i: liqeni. There is no separate word for “the”."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "The dog is here.",
+          "answers": ["Qeni është këtu", "Këtu është qeni"],
+          "explain": "“The dog” is one word, qeni (qen + -i). Then është (is) and këtu (here)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "The park is there.",
+          "answer": "Parku është atje",
+          "distractors": ["park", "këtu", "një"],
+          "explain": "park ends in k, so “the park” is parku with -u. “There” is atje; këtu would be “here”."
+        }
+      ]
+    },
+    {
+      "id": "u03l3",
+      "title": "“The” for feminine nouns",
+      "goal": "You can say “the girl”, “the bag”, “the cat”, “the window” by using the endings -a and -ja.",
+      "rule": {
+        "title": "Feminine “the”: -a or -ja",
+        "intro": "Feminine nouns also show “the” with an ending, not with a separate word. Which ending you need depends on the **last letter** of the plain form. Here are the three most common patterns.",
+        "sections": [
+          {
+            "heading": "Words in -ë: change ë to a",
+            "body": "Many feminine nouns end in -ë. For “the”, the **-ë turns into -a**.",
+            "table": {
+              "headers": ["a …", "the …", "English"],
+              "rows": [
+                ["një vajzë", "vajza", "the girl"],
+                ["një çantë", "çanta", "the bag"],
+                ["një tavolinë", "tavolina", "the table"],
+                ["një derë", "dera", "the door"],
+                ["një shkollë", "shkolla", "the school"],
+                ["një rrugë", "rruga", "the street"],
+                ["një makinë", "makina", "the car"]
+              ]
+            }
+          },
+          {
+            "heading": "Words in -e: change e to ja",
+            "body": "If the feminine noun ends in -e, the **-e usually disappears and you add -ja**.\n\n(A few words with a stressed final -e keep it, for example kafe → kafeja, “the coffee”. You will meet them later.)",
+            "table": {
+              "headers": ["a …", "the …", "English"],
+              "rows": [
+                ["një lule", "lulja", "the flower"],
+                ["një mace", "macja", "the cat"],
+                ["një dritare", "dritarja", "the window"],
+                ["një mike", "mikja", "the friend (female)"]
+              ]
+            }
+          },
+          {
+            "heading": "Words in stressed -i: just add -a",
+            "body": "**shtëpi** keeps its i and adds -a: **shtëpia** (the house).\n\nCity names take a “the” ending too: Tiranë → **Tirana** (ë → a, like vajzë → vajza) and Shkodër → **Shkodra**. That is why you say *Tirana është një qytet*.",
+            "examples": [
+              { "sq": "Çanta është këtu.", "en": "The bag is here." },
+              { "sq": "Macja është atje.", "en": "The cat is there." },
+              { "sq": "Shtëpia është këtu.", "en": "The house is here." },
+              { "sq": "Besa është një mike.", "en": "Besa is a friend.", "note": "after një: plain form" }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: reading the final -a as the English word “a”. It is the opposite! vajza = THE girl; “a girl” is një vajzë. And for -e words do not write “lulea” – the e goes away: lulja."
+      },
+      "vocab": [
+        { "sq": "çantë", "en": "bag", "gender": "f", "pron": "CHAHN-tuh", "emoji": "👜", "note": "the bag = çanta" },
+        { "sq": "tavolinë", "en": "table", "gender": "f", "pron": "tah-voh-LEE-nuh", "emoji": "🍽️","note": "the table = tavolina" },
+        { "sq": "derë", "en": "door", "gender": "f", "pron": "DEH-ruh", "emoji": "🚪", "note": "the door = dera" },
+        { "sq": "dritare", "en": "window", "gender": "f", "pron": "dree-TAH-reh", "emoji": "🪟", "note": "the window = dritarja" },
+        { "sq": "mace", "en": "cat", "gender": "f", "pron": "MAH-tseh", "emoji": "🐈", "note": "the cat = macja" },
+        { "sq": "shkollë", "en": "school", "gender": "f", "pron": "SHKOH-luh", "emoji": "🏫", "note": "the school = shkolla" },
+        { "sq": "rrugë", "en": "street, road", "gender": "f", "pron": "RROO-guh", "emoji": "🛣️", "note": "the street = rruga" },
+        { "sq": "mike", "en": "friend (female)", "gender": "f", "pron": "MEE-keh", "emoji": "👩", "note": "the friend = mikja; a male friend is mik" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this mean?",
+          "sq": "vajza",
+          "options": ["the girl", "a girl", "the boy"],
+          "answer": 0,
+          "explain": "vajzë → vajza: the -ë has turned into -a, and that ending means “the”. “A girl” would be një vajzë."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "çantë", "en": "bag" },
+            { "sq": "tavolinë", "en": "table" },
+            { "sq": "derë", "en": "door" },
+            { "sq": "dritare", "en": "window" },
+            { "sq": "mace", "en": "cat" }
+          ]
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “the house”? (house = shtëpi)",
+          "options": ["shtëpja", "shtëpi", "shtëpia"],
+          "answer": 2,
+          "explain": "shtëpi is feminine and ends in a stressed -i. It keeps the i and just adds -a: shtëpia. shtëpi alone is the plain form (një shtëpi = a house)."
+        },
+        {
+          "type": "mcq",
+          "prompt": "How do you say “the cat”? (cat = mace)",
+          "options": ["macea", "macja", "maci"],
+          "answer": 1,
+          "explain": "mace ends in -e. Feminine nouns in -e drop the e and add -ja: macja. The ending -i is for masculine nouns."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "shkollë", "en": "school" },
+            { "sq": "rrugë", "en": "street" },
+            { "sq": "mike", "en": "friend (female)" },
+            { "sq": "dera", "en": "the door" },
+            { "sq": "lulja", "en": "the flower" }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "statement": "A feminine noun in -e, like lule, drops the -e and adds -ja to say “the”.",
+          "answer": true,
+          "explain": "Yes: lule → lulja, mace → macja, dritare → dritarja. Nouns in -ë change ë to a instead."
+        },
+        {
+          "type": "fill",
+          "sentence": "___ është këtu.",
+          "en": "The table is here.",
+          "options": ["Tavolinë", "Tavolina", "Tavolini"],
+          "answer": 1,
+          "explain": "“The table” needs the feminine ending: tavolinë → tavolina (ë becomes a). -i is only for masculine nouns."
+        },
+        {
+          "type": "fill",
+          "sentence": "Besa është një ___.",
+          "en": "Besa is a friend.",
+          "options": ["mikja", "mik", "mike"],
+          "answer": 2,
+          "explain": "Besa is female, so the word is mike (mik is a male friend). After një you use the plain form, not mikja."
+        },
+        {
+          "type": "truefalse",
+          "statement": "“Rruga” means “a street”.",
+          "answer": false,
+          "explain": "The final -a is the “the” ending: rrugë → rruga = the street. “A street” is një rrugë."
+        },
+        {
+          "type": "listen",
+          "sq": "Dritarja është atje.",
+          "en": "The window is there.",
+          "explain": "dritare ends in -e, so “the window” is dritarja (e → ja). atje = there."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Shkolla është atje.",
+          "answer": "The school is there",
+          "distractors": ["a", "here", "street"],
+          "explain": "shkolla is shkollë with ë → a, so it means “the school”. atje = there (këtu = here)."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "the door",
+          "answers": ["dera"],
+          "explain": "derë is feminine and ends in -ë; for “the” the ë becomes a: derë → dera."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "The cat is here.",
+          "answers": ["Macja është këtu", "Këtu është macja"],
+          "explain": "“The cat” is one word: mace → macja (e → ja). Then është (is) and këtu (here)."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "The bag is there.",
+          "answer": "Çanta është atje",
+          "distractors": ["çantë", "këtu", "një"],
+          "explain": "“The bag” is çanta: the plain form çantë changes ë to a. You do not add një, because një means “a”."
+        }
+      ]
+    },
+    {
+      "id": "u03l4",
+      "title": "This is… What is this? Where is…?",
+      "goal": "You can point at things and people with ky/kjo, ask “What is this?” and “Where is…?”, and answer with the right form of the noun.",
+      "rule": {
+        "title": "Ky, kjo and two useful questions",
+        "intro": "Now you put the whole unit together. You will point at something and name it, ask what something is, and ask where something is. The only new idea: the word for “this” also has a masculine and a feminine form.",
+        "sections": [
+          {
+            "heading": "ky / kjo = this",
+            "body": "Use **ky** when the noun you name is masculine and **kjo** when it is feminine. After *ky është* / *kjo është* you normally say **një** + the plain form, because you are telling someone what kind of thing it is. With names there is no një.",
+            "table": {
+              "headers": ["Gender", "This is…", "English"],
+              "rows": [
+                ["masculine", "Ky është një libër.", "This is a book."],
+                ["feminine", "Kjo është një karrige.", "This is a chair."],
+                ["masculine", "Ky është Agimi.", "This is Agim."],
+                ["feminine", "Kjo është Arta.", "This is Arta."]
+              ]
+            }
+          },
+          {
+            "heading": "Çfarë është kjo? – What is this?",
+            "body": "**çfarë** means “what”. When you do not know what a thing is, you cannot know its gender either, so the question is normally asked with kjo: **Çfarë është kjo?** In the answer you choose ky or kjo to match the noun.",
+            "examples": [
+              { "sq": "Çfarë është kjo? – Kjo është një urë.", "en": "What is this? – This is a bridge.", "note": "urë is feminine → kjo" },
+              { "sq": "Çfarë është kjo? – Ky është një telefon.", "en": "What is this? – This is a phone.", "note": "telefon is masculine → ky" }
+            ]
+          },
+          {
+            "heading": "Ku është…? – Where is…?",
+            "body": "**ku** means “where”. When you ask where something is, you mean one particular thing, so the noun takes its **“the” ending**: -i / -u for masculine, -a / -ja for feminine. Answer with **këtu** (here) or **atje** (there). **dhe** means “and”.",
+            "examples": [
+              { "sq": "Ku është libri? – Libri është këtu.", "en": "Where is the book? – The book is here." },
+              { "sq": "Ku është çanta? – Çanta është atje.", "en": "Where is the bag? – The bag is there." },
+              { "sq": "Ku është ura?", "en": "Where is the bridge?" },
+              { "sq": "Qeni është këtu dhe macja është atje.", "en": "The dog is here and the cat is there." }
+            ]
+          }
+        ],
+        "tip": "Typical mistake: choosing ky/kjo by the speaker. It does not matter who is talking – only the noun counts. Ky është një djalë (djalë is masculine), kjo është një lule (lule is feminine). And after Ku është…? do not use the plain form: say Ku është çanta?, not “Ku është çantë?”."
+      },
+      "vocab": [
+        { "sq": "ky", "en": "this (masculine)", "pron": "kew", "note": "lips rounded, like French “tu”" },
+        { "sq": "kjo", "en": "this (feminine)", "pron": "kyoh" },
+        { "sq": "çfarë", "en": "what", "pron": "CHFAH-ruh" },
+        { "sq": "ku", "en": "where", "pron": "koo" },
+        { "sq": "dhe", "en": "and", "pron": "dheh", "note": "dh sounds like th in “this”" },
+        { "sq": "karrige", "en": "chair", "gender": "f", "pron": "kah-RREE-geh", "emoji": "🪑" },
+        { "sq": "urë", "en": "bridge", "gender": "f", "pron": "OO-ruh", "emoji": "🌉", "note": "the bridge = ura" }
+      ],
+      "exercises": [
+        {
+          "type": "mcq",
+          "prompt": "What does this question mean?",
+          "sq": "Çfarë është kjo?",
+          "options": ["What is this?", "Where is this?", "Is this a girl?"],
+          "answer": 0,
+          "explain": "çfarë = what, është = is, kjo = this. “Where” would be ku."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "ky", "en": "this (masculine)" },
+            { "sq": "kjo", "en": "this (feminine)" },
+            { "sq": "çfarë", "en": "what" },
+            { "sq": "ku", "en": "where" },
+            { "sq": "dhe", "en": "and" }
+          ]
+        },
+        {
+          "type": "fill",
+          "sentence": "___ është një libër.",
+          "en": "This is a book.",
+          "options": ["Kjo", "Ky", "Ku"],
+          "answer": 1,
+          "explain": "libër ends in a consonant and is masculine, so “this” is ky. kjo is for feminine nouns; ku means “where”."
+        },
+        {
+          "type": "fill",
+          "sentence": "___ është Arta.",
+          "en": "This is Arta.",
+          "options": ["Ky", "Ku", "Kjo"],
+          "answer": 2,
+          "explain": "Arta is a woman, so “this” is kjo; ky is for a man (Ky është Agimi). With a name you do not use një."
+        },
+        {
+          "type": "mcq",
+          "prompt": "What does this question mean?",
+          "sq": "Ku është ura?",
+          "options": ["What is a bridge?", "Where is the bridge?", "This is a bridge."],
+          "answer": 1,
+          "explain": "ku = where. ura is urë with ë → a, so it means “the bridge”."
+        },
+        {
+          "type": "match",
+          "pairs": [
+            { "sq": "karrige", "en": "chair" },
+            { "sq": "urë", "en": "bridge" },
+            { "sq": "tavolina", "en": "the table" },
+            { "sq": "qeni", "en": "the dog" }
+          ]
+        },
+        {
+          "type": "truefalse",
+          "statement": "You say “Kjo është një djalë”, because djalë ends in -ë.",
+          "answer": false,
+          "explain": "djalë (boy) is masculine even though it ends in -ë, so it must be Ky është një djalë."
+        },
+        {
+          "type": "fill",
+          "sentence": "Ku është ___?",
+          "en": "Where is the bag?",
+          "options": ["çantë", "një çantë", "çanta"],
+          "answer": 2,
+          "explain": "You are asking about one particular bag, so the noun needs its “the” ending: çantë → çanta."
+        },
+        {
+          "type": "mcq",
+          "prompt": "Someone points at a chair and asks: “Çfarë është kjo?” Which answer is correct?",
+          "options": ["Ky është një karrige.", "Kjo është një karrige.", "Ku është një karrige."],
+          "answer": 1,
+          "explain": "karrige ends in -e and is feminine, so “this” is kjo. ky is for masculine nouns, and ku means “where”."
+        },
+        {
+          "type": "listen",
+          "sq": "Kjo është një urë.",
+          "en": "This is a bridge.",
+          "explain": "urë is feminine (it ends in -ë), so the sentence starts with kjo. After një the noun stays in its plain form."
+        },
+        {
+          "type": "bank",
+          "direction": "sq2en",
+          "prompt": "Ky është Agimi dhe kjo është Arta.",
+          "answer": "This is Agim and this is Arta",
+          "distractors": ["where", "what", "a"],
+          "explain": "ky points at a male person, kjo at a female person – English uses “this” for both. dhe = and. With names there is no një."
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "What is this?",
+          "answers": ["Çfarë është kjo", "Çfarë është ky", "Ç'është kjo", "Ç’është kjo", "Çka është kjo"],
+          "explain": "çfarë = what. The question is normally asked with kjo: Çfarë është kjo?"
+        },
+        {
+          "type": "type",
+          "direction": "en2sq",
+          "prompt": "Where is the dog?",
+          "answers": ["Ku është qeni", "Qeni ku është"],
+          "explain": "ku = where. You mean one particular dog, so qen takes the masculine “the” ending -i: qeni."
+        },
+        {
+          "type": "bank",
+          "direction": "en2sq",
+          "prompt": "This is a chair.",
+          "answer": "Kjo është një karrige",
+          "distractors": ["Ky", "Ku", "tavolinë"],
+          "explain": "karrige is feminine (it ends in -e), so “this” is kjo, not ky. “A” is një, followed by the plain form."
+        }
+      ]
+    }
+  ],
+  "story": {
+    "title": "A walk in Shkodër",
+    "intro": "Arta shows her friend Luan around Shkodër. A dog and a cat join the walk.",
+    "lines": [
+      { "speaker": "Arta", "sq": "Mirëdita, Luan! Kjo është Shkodra.", "en": "Good afternoon, Luan! This is Shkodër." },
+      { "speaker": "Luan", "sq": "Mirëdita, Arta! Çfarë është kjo?", "en": "Good afternoon, Arta! What is this?" },
+      { "speaker": "Arta", "sq": "Kjo është një urë. Dhe ky është liqeni.", "en": "This is a bridge. And this is the lake." },
+      { "speaker": "Luan", "sq": "Dhe ku është shtëpia?", "en": "And where is the house?" },
+      { "speaker": "Arta", "sq": "Shtëpia është atje. Kjo është rruga.", "en": "The house is there. This is the street." },
+      { "speaker": "Luan", "sq": "Arta, një qen! Qeni është këtu!", "en": "Arta, a dog! The dog is here!" },
+      { "speaker": "Arta", "sq": "Po, ky është Reksi. Reksi është një mik.", "en": "Yes, this is Reksi. Reksi is a friend." },
+      { "speaker": "Luan", "sq": "Dhe çfarë është kjo? Një mace?", "en": "And what is this? A cat?" },
+      { "speaker": "Arta", "sq": "Po, kjo është një mace. Macja është një mike.", "en": "Yes, this is a cat. The cat is a friend." },
+      { "speaker": "Luan", "sq": "Arta! Ku është çanta?", "en": "Arta! Where is the bag?" },
+      { "speaker": "Arta", "sq": "Çanta është atje. Dhe macja është atje!", "en": "The bag is there. And the cat is there!" },
+      { "speaker": "Luan", "sq": "Jo! Macja dhe çanta!", "en": "No! The cat and the bag!" }
+    ],
+    "questions": [
+      {
+        "type": "mcq",
+        "prompt": "What is the first thing Luan asks about?",
+        "options": ["a school", "a bridge", "a car"],
+        "answer": 1,
+        "explain": "Luan asks “Çfarë është kjo?” and Arta answers “Kjo është një urë” – urë means bridge."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Reksi is a cat.",
+        "answer": false,
+        "explain": "Luan says “një qen!” (a dog) and Arta answers “ky është Reksi”. Reksi is the dog; the cat comes later."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Where is the house?",
+        "options": ["këtu (here)", "Arta does not say", "atje (there)"],
+        "answer": 2,
+        "explain": "Arta says “Shtëpia është atje” – atje means “there”."
+      },
+      {
+        "type": "truefalse",
+        "statement": "At the end, the cat is in the same place as the bag.",
+        "answer": true,
+        "explain": "Arta says “Çanta është atje. Dhe macja është atje!” – both the bag and the cat are “there”."
+      }
+    ]
+  },
+  "checkpoint": {
+    "exercises": [
+      {
+        "type": "mcq",
+        "prompt": "Which of these words is masculine?",
+        "options": ["lule", "shtëpi", "telefon", "çantë"],
+        "answer": 2,
+        "explain": "telefon ends in a consonant, the typical masculine ending. lule (-e), shtëpi (stressed -i) and çantë (-ë) are feminine."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you say “the friend” for a male friend? (mik)",
+        "options": ["miki", "miku", "mikja"],
+        "answer": 1,
+        "explain": "mik is masculine and ends in k; after k, g, h the ending is -u: miku. mikja is “the friend” for a woman (from mike)."
+      },
+      {
+        "type": "truefalse",
+        "statement": "Albanian puts a separate word for “the” in front of the noun, like English.",
+        "answer": false,
+        "explain": "There is no separate word. “The” is an ending on the noun: libri (the book), vajza (the girl)."
+      },
+      {
+        "type": "fill",
+        "sentence": "___ është një makinë.",
+        "en": "This is a car.",
+        "options": ["Ky", "Kjo", "Ku"],
+        "answer": 1,
+        "explain": "makinë ends in -ë and is feminine, so “this” is kjo. ky is for masculine nouns."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you say “the flower”? (lule)",
+        "options": ["lulea", "lula", "lulja"],
+        "answer": 2,
+        "explain": "Feminine nouns in -e drop the e and add -ja: lule → lulja."
+      },
+      {
+        "type": "fill",
+        "sentence": "Ku është ___?",
+        "en": "Where is the bird?",
+        "options": ["zogu", "zog", "zogi"],
+        "answer": 0,
+        "explain": "After Ku është…? the noun takes its “the” ending. zog ends in g, so the ending is -u: zogu."
+      },
+      {
+        "type": "mcq",
+        "prompt": "How do you say “the house”? (shtëpi)",
+        "options": ["shtëpja", "shtëpia", "shtëpiu"],
+        "answer": 1,
+        "explain": "shtëpi is feminine and ends in a stressed -i. It keeps the i and adds -a: shtëpia."
+      },
+      {
+        "type": "listen",
+        "sq": "Ku është libri?",
+        "en": "Where is the book?",
+        "explain": "ku = where. libri is libër with the masculine ending -i (the ë drops out), so it means “the book”."
+      },
+      {
+        "type": "fill",
+        "sentence": "Dritani është një ___.",
+        "en": "Dritan is a boy.",
+        "options": ["djalë", "djali", "vajzë"],
+        "answer": 0,
+        "explain": "After një the noun stays in its plain form: një djalë. djali would mean “the boy”."
+      },
+      {
+        "type": "truefalse",
+        "statement": "“Qyteti” means “the city”.",
+        "answer": true,
+        "explain": "qytet is masculine and ends in t, so it takes -i for “the”: qyteti. “A city” is një qytet."
+      },
+      {
+        "type": "mcq",
+        "prompt": "Which sentence answers the question “Ku është macja?”",
+        "options": ["Kjo është një mace.", "Po, një mace.", "Macja është atje."],
+        "answer": 2,
+        "explain": "Ku është…? asks “where”, so the answer must give a place: atje (there). The other sentences only say what the thing is."
+      },
+      {
+        "type": "bank",
+        "direction": "sq2en",
+        "prompt": "Shkolla është këtu dhe parku është atje.",
+        "answer": "The school is here and the park is there",
+        "distractors": ["a", "this", "where"],
+        "explain": "shkolla (ë → a) and parku (-u after k) both carry the “the” ending. këtu = here, atje = there, dhe = and."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "the girl",
+        "answers": ["vajza"],
+        "explain": "vajzë is feminine in -ë; for “the” the ë becomes a: vajza."
+      },
+      {
+        "type": "type",
+        "direction": "en2sq",
+        "prompt": "This is a book.",
+        "answers": ["Ky është një libër", "Ky është libër"],
+        "explain": "libër is masculine, so “this” is ky. “A book” is një libër – plain form after një."
+      },
+      {
+        "type": "bank",
+        "direction": "en2sq",
+        "prompt": "Where is the window?",
+        "answer": "Ku është dritarja",
+        "distractors": ["dritare", "Çfarë", "një"],
+        "explain": "ku = where. You ask about one particular window, so dritare takes its “the” ending: e → ja, dritarja."
+      },
+      {
+        "type": "type",
+        "direction": "sq2en",
+        "prompt": "Qeni është atje.",
+        "answers": ["The dog is there", "The dog is over there", "The dog's there"],
+        "explain": "qeni = qen + -i, “the dog”. atje means “there”."
+      }
+    ]
+  }
+}
