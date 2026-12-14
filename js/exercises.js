@@ -1,7 +1,7 @@
 // The 7 exercise types, the feedback sheet and the session runner.
-import { h, clear, append, mascot, speakerButton, confirmDialog, mdEl, sheetOpen } from './ui.js';
+import { h, clear, append, mascot, speakerButton, confirmDialog, mdEl, sheetOpen, toast } from './ui.js';
 import { canSpeak, speak, stopSpeaking, sfx } from './audio.js';
-import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle } from './check.js';
+import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle, glossOf } from './check.js';
 
 const PRAISE = [['Saktë!', 'Correct'], ['Bravo!', 'Well done'], ['Shumë mirë!', 'Very good'], ['Të lumtë!', 'Good for you']];
 let praiseTurn = 0;
@@ -81,12 +81,31 @@ function optionList(options, { cls, onPick }) {
   };
 }
 
+// ---------- tap-a-word hints ----------
+let hintsOn = true;
+/** Lessons and review show word hints; checkpoints switch them off. */
+export function setHints(on) { hintsOn = !!on; }
+
+/** Albanian text where every word the course has taught can be tapped for its meaning. */
+function hintText(text) {
+  if (!hintsOn) return [String(text)];
+  return String(text).split(/(\s+)/).map((part) => {
+    if (!part.trim()) return part;
+    const g = glossOf(part);
+    if (!g) return part;
+    return h('button', {
+      type: 'button', class: 'hint-word', 'aria-label': `${part}: meaning`,
+      onclick: (ev) => { ev.stopPropagation(); toast(g.exact ? `${g.base} = ${g.en}` : `from “${g.base}” = ${g.en}`, { ms: 2600 }); },
+    }, part);
+  });
+}
+
 // ---------- the 7 types: each returns { get(), lock(result), auto?:true, focus?() } ----------
 const TYPES = {
   mcq(ex, body, api) {
     body.append(h('h2', { class: 'ex-prompt' }, ex.prompt));
     if (ex.sq) {
-      body.append(h('div', { class: 'sq-card' }, speakerButton(ex.sq, { size: 'md' }), h('span', { class: 'sq-big', lang: 'sq' }, ex.sq)));
+      body.append(h('div', { class: 'sq-card' }, speakerButton(ex.sq, { size: 'md' }), h('span', { class: 'sq-big', lang: 'sq' }, hintText(ex.sq))));
       api.autoSpeak(ex.sq);
     }
     const list = optionList(ex.options || [], { cls: 'option', onPick: () => api.setReady(true) });
@@ -140,7 +159,7 @@ const TYPES = {
     const toSq = ex.direction === 'en2sq';
     body.append(h('div', { class: 'prompt-row' },
       !toSq ? speakerButton(ex.prompt, { size: 'md' }) : null,
-      h('h2', { class: 'ex-prompt', lang: toSq ? 'en' : 'sq' }, ex.prompt)));
+      h('h2', { class: 'ex-prompt', lang: toSq ? 'en' : 'sq' }, toSq ? ex.prompt : hintText(ex.prompt))));
     if (!toSq && !ex.fromListen) api.autoSpeak(ex.prompt);
 
     const tokens = bankTokens(ex, api.salt);
@@ -182,7 +201,7 @@ const TYPES = {
     const toSq = ex.direction === 'en2sq';
     body.append(h('div', { class: 'prompt-row' },
       !toSq ? speakerButton(ex.prompt, { size: 'md' }) : null,
-      h('h2', { class: 'ex-prompt', lang: toSq ? 'en' : 'sq' }, ex.prompt)));
+      h('h2', { class: 'ex-prompt', lang: toSq ? 'en' : 'sq' }, toSq ? ex.prompt : hintText(ex.prompt))));
     if (!toSq && !ex.fromListen) api.autoSpeak(ex.prompt);
     const box = textAnswer({
       lang: toSq ? 'sq' : 'en', placeholder: toSq ? 'Type in Albanian' : 'Type in English',

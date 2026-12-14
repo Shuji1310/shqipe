@@ -62,8 +62,8 @@
       },
       "vocab": [
         { "sq": "zero", "en": "zero", "pron": "ZEH-roh", "emoji": "0️⃣" },
-        { "sq": "dy", "en": "two", "pron": "dü", "emoji": "2️⃣", "note": "y = “ee” with rounded lips" },
-        { "sq": "tre", "en": "three", "pron": "treh", "emoji": "3️⃣" },
+        { "sq": "dy", "en": "two", "pron": "DÜ", "emoji": "2️⃣", "note": "y = “ee” with rounded lips" },
+        { "sq": "tre", "en": "three", "pron": "TREH", "emoji": "3️⃣" },
         { "sq": "katër", "en": "four", "pron": "KAH-tuhr", "emoji": "4️⃣" },
         { "sq": "pesë", "en": "five", "pron": "PEH-suh", "emoji": "5️⃣" },
         { "sq": "gjashtë", "en": "six", "pron": "JAHSH-tuh", "emoji": "6️⃣" },
@@ -253,12 +253,12 @@
         { "sq": "njëmbëdhjetë", "en": "eleven", "pron": "nyuhm-buh-DHYEH-tuh" },
         { "sq": "dymbëdhjetë", "en": "twelve", "pron": "düm-buh-DHYEH-tuh" },
         { "sq": "pesëmbëdhjetë", "en": "fifteen", "pron": "peh-suhm-buh-DHYEH-tuh" },
-        { "sq": "njëzet", "en": "twenty", "pron": "nyuh-ZET", "note": "literally “one twenty”" },
+        { "sq": "njëzet", "en": "twenty", "pron": "nyuh-ZEHT", "note": "literally “one twenty”" },
         { "sq": "tridhjetë", "en": "thirty", "pron": "tree-DHYEH-tuh", "note": "tri-, not tre-" },
-        { "sq": "dyzet", "en": "forty", "pron": "dü-ZET", "note": "literally “two twenties”" },
+        { "sq": "dyzet", "en": "forty", "pron": "dü-ZEHT", "note": "literally “two twenties”" },
         { "sq": "pesëdhjetë", "en": "fifty", "pron": "peh-suh-DHYEH-tuh" },
         { "sq": "njëqind", "en": "one hundred", "pron": "nyuh-CHEEND", "emoji": "💯" },
-        { "sq": "Sa kushton?", "en": "How much does it cost?", "pron": "sah koosh-TOHN", "emoji": "🏷️" },
+        { "sq": "Sa kushton?", "en": "How much does it cost?", "pron": "SAH koosh-TOHN", "emoji": "🏷️" },
         { "sq": "lekë", "en": "lek (Albanian money, after a number)", "pron": "LEH-kuh", "emoji": "💵", "note": "një lek, dy lekë" }
       ],
       "exercises": [
@@ -420,15 +420,15 @@
         "tip": "Two typical mistakes. First: if you speak French, Spanish or Italian you will want to “have” your age. In Albanian you are your age: Jam njëzet vjeç, never “Kam njëzet vjeç”. Second: ka is for he, she or one name, kanë for several people. Arta ka, but Arta dhe Besa kanë."
       },
       "vocab": [
-        { "sq": "kam", "en": "to have (I have)", "pron": "kahm" },
-        { "sq": "ke", "en": "you have (one person, informal)", "pron": "keh" },
-        { "sq": "ka", "en": "he / she has", "pron": "kah" },
+        { "sq": "kam", "en": "to have (I have)", "pron": "KAHM" },
+        { "sq": "ke", "en": "you have (one person, informal)", "pron": "KEH" },
+        { "sq": "ka", "en": "he / she has", "pron": "KAH" },
         { "sq": "kemi", "en": "we have", "pron": "KEH-mee" },
         { "sq": "keni", "en": "you have (plural or formal)", "pron": "KEH-nee" },
         { "sq": "kanë", "en": "they have", "pron": "KAH-nuh" },
-        { "sq": "vjeç", "en": "years old (for a male)", "pron": "vyech", "emoji": "🎂" },
+        { "sq": "vjeç", "en": "years old (for a male)", "pron": "VYEHCH", "emoji": "🎂" },
         { "sq": "vjeçe", "en": "years old (for a female)", "pron": "VYEH-cheh", "emoji": "🎂" },
-        { "sq": "qen", "en": "dog", "gender": "m", "pron": "chen", "emoji": "🐕" },
+        { "sq": "qen", "en": "dog", "gender": "m", "pron": "CHEHN", "emoji": "🐕" },
         { "sq": "mace", "en": "cat", "gender": "f", "pron": "MAH-tseh", "emoji": "🐈" }
       ],
       "exercises": [
@@ -596,13 +596,13 @@
       },
       "vocab": [
         { "sq": "libra", "en": "books", "pron": "LEE-brah", "emoji": "📚", "note": "plural of libër" },
-        { "sq": "vajza", "en": "girls", "pron": "VAI-zah", "emoji": "👧", "note": "plural of vajzë" },
-        { "sq": "djem", "en": "boys", "pron": "dyem", "emoji": "👦", "note": "plural of djalë (irregular)" },
-        { "sq": "miq", "en": "friends", "pron": "meech", "emoji": "🤝", "note": "plural of mik (irregular)" },
+        { "sq": "vajza", "en": "girls", "pron": "VAHY-zah", "emoji": "👧", "note": "plural of vajzë" },
+        { "sq": "djem", "en": "boys", "pron": "DYEHM", "emoji": "👦", "note": "plural of djalë (irregular)" },
+        { "sq": "miq", "en": "friends", "pron": "MEECH", "emoji": "🤝", "note": "plural of mik (irregular)" },
         { "sq": "qytete", "en": "cities", "pron": "chü-TEH-teh", "emoji": "🏙️", "note": "plural of qytet" },
         { "sq": "makina", "en": "cars", "pron": "mah-KEE-nah", "emoji": "🚗", "note": "plural of makinë" },
-        { "sq": "studentë", "en": "students", "pron": "stoo-DEN-tuh", "emoji": "🎓", "note": "plural of student" },
-        { "sq": "sa", "en": "how many / how much", "pron": "sah", "emoji": "❓" }
+        { "sq": "studentë", "en": "students", "pron": "stoo-DEHN-tuh", "emoji": "🎓", "note": "plural of student" },
+        { "sq": "sa", "en": "how many / how much", "pron": "SAH", "emoji": "❓" }
       ],
       "exercises": [
         {
@@ -874,7 +874,7 @@
         "type": "type",
         "direction": "en2sq",
         "prompt": "How many friends do you have? (to a friend)",
-        "answers": ["Sa miq ke?", "Sa miq ke", "Sa miq ke ti?", "Sa miq ke ti"],
+        "answers": ["Sa miq ke?", "Sa miq ke", "Sa miq ke ti?", "Sa miq ke ti", "Ti sa miq ke"],
         "explain": "Sa + plural asks how many: mik becomes miq. “You have” for one friend is ke."
       }
     ]

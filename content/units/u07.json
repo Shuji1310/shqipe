@@ -138,7 +138,7 @@
         {
           "sq": "i madh",
           "en": "big",
-          "pron": "ee MAHDH (dh like th in “this”)",
+          "pron": "ee MAHDH",
           "emoji": "🐘",
           "note": "feminine: e madhe"
         },
@@ -174,7 +174,7 @@
           "sq": "qytet",
           "en": "city, town",
           "gender": "m",
-          "pron": "chew-TET",
+          "pron": "chü-TEHT",
           "emoji": "🏙️"
         },
         {
@@ -467,13 +467,13 @@
           "sq": "ngjyrë",
           "en": "colour",
           "gender": "f",
-          "pron": "n-JEW-ruh",
+          "pron": "NJÜ-ruh",
           "emoji": "🎨"
         },
         {
           "sq": "Çfarë ngjyre është?",
           "en": "What colour is it?",
-          "pron": "CHFAH-ruh n-JEW-reh UHSH-tuh",
+          "pron": "CHFAH-ruh NJÜ-reh UHSH-tuh",
           "emoji": "❓"
         },
         {
@@ -486,7 +486,7 @@
         {
           "sq": "i bardhë",
           "en": "white",
-          "pron": "ee BAR-dhuh",
+          "pron": "ee BAHR-dhuh",
           "emoji": "⚪",
           "note": "feminine: e bardhë"
         },
@@ -500,7 +500,7 @@
         {
           "sq": "i gjelbër",
           "en": "green",
-          "pron": "ee JEL-buhr",
+          "pron": "ee JEHL-buhr",
           "emoji": "🟢",
           "note": "feminine: e gjelbër"
         },
@@ -670,6 +670,9 @@
           "direction": "en2sq",
           "prompt": "What colour is the sea?",
           "answer": "Çfarë ngjyre është deti",
+          "alts": [
+            "deti Çfarë ngjyre është"
+          ],
           "distractors": [
             "flamuri",
             "si",
@@ -838,13 +841,13 @@
         {
           "sq": "por",
           "en": "but",
-          "pron": "POR",
+          "pron": "POHR",
           "emoji": "↔️"
         },
         {
           "sq": "Si është?",
           "en": "How is it? What is it like?",
-          "pron": "see UHSH-tuh",
+          "pron": "SEE UHSH-tuh",
           "emoji": "🤔"
         },
         {
@@ -864,7 +867,7 @@
         {
           "sq": "shqiptar",
           "en": "Albanian",
-          "pron": "shcheep-TAR",
+          "pron": "shcheep-TAHR",
           "emoji": "🦅",
           "note": "no little word; feminine: shqiptare"
         }
@@ -1192,14 +1195,14 @@
           "sq": "djemtë",
           "en": "the boys",
           "gender": "m",
-          "pron": "DYEM-tuh",
+          "pron": "DYEHM-tuh",
           "emoji": "👦"
         },
         {
           "sq": "vajzat",
           "en": "the girls",
           "gender": "f",
-          "pron": "VAI-zaht",
+          "pron": "VAHY-zaht",
           "emoji": "👧"
         },
         {

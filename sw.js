@@ -2,7 +2,7 @@
 // App shell: cache first (refreshed in the background). content/*.json: network first, cache as fallback
 // (also when the network is up but too slow to answer).
 // Bump VERSION when shipping a new build so old caches are dropped.
-const VERSION = 'v3';
+const VERSION = 'v4';
 const CACHE = `shqipe-${VERSION}`;
 const AUDIO_CACHE = 'shqipe-audio-1'; // recorded voice clips: kept across app versions
 const SCOPE = self.registration.scope;

@@ -47,6 +47,15 @@ function checkExercise(f, where, e, { allowMatch = true } = {}) {
         const toks = e.answer.split(/\s+/).map(norm);
         if (e.distractors.some((d) => toks.includes(norm(d)))) warn(f, where, 'distractor equals an answer token');
         if (toks.length < 2) warn(f, where, 'bank answer has a single token');
+        if (e.alts !== undefined) {
+          const key = (s) => s.split(/\s+/).map(norm).sort().join(' ');
+          if (!Array.isArray(e.alts) || e.alts.some((x) => !str(x))) err(f, where, 'alts must be a list of sentences');
+          else e.alts.forEach((x) => {
+            if (key(x) !== key(e.answer)) err(f, where, `alt "${x}" does not use the same words as the answer`);
+            if (/[.!?]$/.test(x.trim())) err(f, where, 'alt must not end in punctuation');
+            if (e.distractors.length && norm(x) === norm(e.answer)) err(f, where, 'alt equals the answer');
+          });
+        }
       }
       break;
     }

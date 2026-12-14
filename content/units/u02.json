@@ -24,16 +24,52 @@
             "heading": "The eight “who” words",
             "body": "These words stand in for a person or a group. Grammar books call them *pronouns*.\n\nAlbanian has two words for “they”. When you talk about people: **ata** for men or a mixed group, **ato** for women only.",
             "table": {
-              "headers": ["Albanian", "English", "Sounds like"],
+              "headers": [
+                "Albanian",
+                "English",
+                "Sounds like"
+              ],
               "rows": [
-                ["unë", "I", "OO-nuh"],
-                ["ti", "you (one person you know well)", "tee"],
-                ["ai", "he", "ah-EE"],
-                ["ajo", "she", "ah-YOH"],
-                ["ne", "we", "neh"],
-                ["ju", "you (several people, or one person politely)", "yoo"],
-                ["ata", "they (men, or men and women)", "ah-TAH"],
-                ["ato", "they (women only)", "ah-TOH"]
+                [
+                  "unë",
+                  "I",
+                  "OO-nuh"
+                ],
+                [
+                  "ti",
+                  "you (one person you know well)",
+                  "tee"
+                ],
+                [
+                  "ai",
+                  "he",
+                  "ah-EE"
+                ],
+                [
+                  "ajo",
+                  "she",
+                  "ah-YOH"
+                ],
+                [
+                  "ne",
+                  "we",
+                  "neh"
+                ],
+                [
+                  "ju",
+                  "you (several people, or one person politely)",
+                  "yoo"
+                ],
+                [
+                  "ata",
+                  "they (men, or men and women)",
+                  "ah-TAH"
+                ],
+                [
+                  "ato",
+                  "they (women only)",
+                  "ah-TOH"
+                ]
               ]
             }
           },
@@ -41,81 +77,222 @@
             "heading": "The verb jam = to be",
             "body": "Each “who” word has its own form of the verb. **Ai** and **ajo** share one form (**është**), and **ata** and **ato** share one form (**janë**).",
             "table": {
-              "headers": ["Who", "Verb", "English"],
+              "headers": [
+                "Who",
+                "Verb",
+                "English"
+              ],
               "rows": [
-                ["unë", "jam", "I am"],
-                ["ti", "je", "you are"],
-                ["ai / ajo", "është", "he / she is"],
-                ["ne", "jemi", "we are"],
-                ["ju", "jeni", "you are"],
-                ["ata / ato", "janë", "they are"]
+                [
+                  "unë",
+                  "jam",
+                  "I am"
+                ],
+                [
+                  "ti",
+                  "je",
+                  "you are"
+                ],
+                [
+                  "ai / ajo",
+                  "është",
+                  "he / she is"
+                ],
+                [
+                  "ne",
+                  "jemi",
+                  "we are"
+                ],
+                [
+                  "ju",
+                  "jeni",
+                  "you are"
+                ],
+                [
+                  "ata / ato",
+                  "janë",
+                  "they are"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Unë jam Arta.", "en": "I am Arta." },
-              { "sq": "Ti je Agim.", "en": "You are Agim." },
-              { "sq": "Ajo është këtu.", "en": "She is here.", "note": "këtu = here" },
-              { "sq": "Ne jemi këtu.", "en": "We are here." },
-              { "sq": "Ata janë mirë.", "en": "They are well." }
+              {
+                "sq": "Unë jam Arta.",
+                "en": "I am Arta."
+              },
+              {
+                "sq": "Ti je Agim.",
+                "en": "You are Agim."
+              },
+              {
+                "sq": "Ajo është këtu.",
+                "en": "She is here.",
+                "note": "këtu = here"
+              },
+              {
+                "sq": "Ne jemi këtu.",
+                "en": "We are here."
+              },
+              {
+                "sq": "Ata janë mirë.",
+                "en": "They are well."
+              }
             ]
           },
           {
             "heading": "ti or ju?",
             "body": "Say **ti** to one friend, a child or a family member. Say **ju** to a stranger, an older person, your boss — and always when you talk to more than one person. The verb follows: **ti je**, **ju jeni**.",
             "examples": [
-              { "sq": "Si je?", "en": "How are you?", "note": "to a friend (ti)" },
-              { "sq": "Si jeni?", "en": "How are you?", "note": "polite, or to several people (ju)" }
+              {
+                "sq": "Si je?",
+                "en": "How are you?",
+                "note": "to a friend (ti)"
+              },
+              {
+                "sq": "Si jeni?",
+                "en": "How are you?",
+                "note": "polite, or to several people (ju)"
+              }
             ]
           }
         ],
         "tip": "Typical mistake: mixing up je and jeni. Think of the pairs: ti → je (one friend, the short form), ju → jeni (more people or more politeness, the longer form). And remember that është has two dotted ë: ë-sh-t-ë."
       },
       "vocab": [
-        { "sq": "unë", "en": "I", "pron": "OO-nuh", "emoji": "🙋" },
-        { "sq": "ti", "en": "you (one person, informal)", "pron": "tee", "emoji": "👉" },
-        { "sq": "ai", "en": "he", "pron": "ah-EE", "emoji": "👨" },
-        { "sq": "ajo", "en": "she", "pron": "ah-YOH", "emoji": "👩" },
-        { "sq": "ne", "en": "we", "pron": "neh", "emoji": "👫" },
-        { "sq": "ju", "en": "you (plural or polite)", "pron": "yoo", "emoji": "👥" },
-        { "sq": "ata", "en": "they (men or mixed group)", "pron": "ah-TAH", "emoji": "👬" },
-        { "sq": "ato", "en": "they (women only)", "pron": "ah-TOH", "emoji": "👭" },
-        { "sq": "jam", "en": "to be (I am)", "pron": "yahm", "note": "jam, je, është, jemi, jeni, janë" },
-        { "sq": "këtu", "en": "here", "pron": "kuh-TOO", "emoji": "📍" }
+        {
+          "sq": "unë",
+          "en": "I",
+          "pron": "OO-nuh",
+          "emoji": "🙋"
+        },
+        {
+          "sq": "ti",
+          "en": "you (one person, informal)",
+          "pron": "TEE",
+          "emoji": "👉"
+        },
+        {
+          "sq": "ai",
+          "en": "he",
+          "pron": "ah-EE",
+          "emoji": "👨"
+        },
+        {
+          "sq": "ajo",
+          "en": "she",
+          "pron": "ah-YOH",
+          "emoji": "👩"
+        },
+        {
+          "sq": "ne",
+          "en": "we",
+          "pron": "NEH",
+          "emoji": "👫"
+        },
+        {
+          "sq": "ju",
+          "en": "you (plural or polite)",
+          "pron": "YOO",
+          "emoji": "👥"
+        },
+        {
+          "sq": "ata",
+          "en": "they (men or mixed group)",
+          "pron": "ah-TAH",
+          "emoji": "👬"
+        },
+        {
+          "sq": "ato",
+          "en": "they (women only)",
+          "pron": "ah-TOH",
+          "emoji": "👭"
+        },
+        {
+          "sq": "jam",
+          "en": "to be (I am)",
+          "pron": "YAHM",
+          "note": "jam, je, është, jemi, jeni, janë"
+        },
+        {
+          "sq": "këtu",
+          "en": "here",
+          "pron": "kuh-TOO",
+          "emoji": "📍"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "What does this word mean?",
           "sq": "unë",
-          "options": ["I", "you", "he", "we"],
+          "options": [
+            "I",
+            "you",
+            "he",
+            "we"
+          ],
           "answer": 0,
           "explain": "Unë is the “who” word for yourself: unë = I. It goes with the verb form jam (unë jam = I am)."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "unë", "en": "I" },
-            { "sq": "ti", "en": "you (one friend)" },
-            { "sq": "ai", "en": "he" },
-            { "sq": "ajo", "en": "she" },
-            { "sq": "ne", "en": "we" }
+            {
+              "sq": "unë",
+              "en": "I"
+            },
+            {
+              "sq": "ti",
+              "en": "you (one friend)"
+            },
+            {
+              "sq": "ai",
+              "en": "he"
+            },
+            {
+              "sq": "ajo",
+              "en": "she"
+            },
+            {
+              "sq": "ne",
+              "en": "we"
+            }
           ]
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "unë jam", "en": "I am" },
-            { "sq": "ti je", "en": "you are (one friend)" },
-            { "sq": "ai është", "en": "he is" },
-            { "sq": "ne jemi", "en": "we are" },
-            { "sq": "ato janë", "en": "they are (women only)" }
+            {
+              "sq": "unë jam",
+              "en": "I am"
+            },
+            {
+              "sq": "ti je",
+              "en": "you are (one friend)"
+            },
+            {
+              "sq": "ai është",
+              "en": "he is"
+            },
+            {
+              "sq": "ne jemi",
+              "en": "we are"
+            },
+            {
+              "sq": "ato janë",
+              "en": "they are (women only)"
+            }
           ]
         },
         {
           "type": "fill",
           "sentence": "Unë ___ Arta.",
           "en": "I am Arta.",
-          "options": ["je", "jam", "është"],
+          "options": [
+            "je",
+            "jam",
+            "është"
+          ],
           "answer": 1,
           "explain": "Each “who” word has its own verb form. With unë (I) the form is jam: unë jam."
         },
@@ -123,7 +300,11 @@
           "type": "fill",
           "sentence": "Ju ___ mirë.",
           "en": "You are well. (said politely to a stranger)",
-          "options": ["je", "janë", "jeni"],
+          "options": [
+            "je",
+            "janë",
+            "jeni"
+          ],
           "answer": 2,
           "explain": "Ju (polite or plural “you”) takes jeni. Je belongs to ti, and janë belongs to ata/ato (they)."
         },
@@ -136,7 +317,11 @@
         {
           "type": "mcq",
           "prompt": "You talk to an older person you have just met. Which word for “you” is right?",
-          "options": ["ju", "ti", "ata"],
+          "options": [
+            "ju",
+            "ti",
+            "ata"
+          ],
           "answer": 0,
           "explain": "Ju is the polite “you” for strangers and older people (and for several people). Ti is only for one person you know well."
         },
@@ -144,7 +329,11 @@
           "type": "fill",
           "sentence": "Ne ___ këtu.",
           "en": "We are here.",
-          "options": ["jemi", "jeni", "janë"],
+          "options": [
+            "jemi",
+            "jeni",
+            "janë"
+          ],
           "answer": 0,
           "explain": "Ne (we) takes jemi. Jeni goes with ju (you), janë with ata/ato (they)."
         },
@@ -158,7 +347,11 @@
           "type": "fill",
           "sentence": "___ janë këtu.",
           "en": "They (Besa and Drita, two women) are here.",
-          "options": ["Ata", "Ato", "Ajo"],
+          "options": [
+            "Ata",
+            "Ato",
+            "Ajo"
+          ],
           "answer": 1,
           "explain": "A group of women only is ato. Ata is for men or a mixed group, and ajo means one woman (she), which does not fit janë."
         },
@@ -167,7 +360,11 @@
           "direction": "sq2en",
           "prompt": "Ata janë këtu.",
           "answer": "They are here",
-          "distractors": ["is", "we", "am"],
+          "distractors": [
+            "is",
+            "we",
+            "am"
+          ],
           "explain": "Ata = they (men or a mixed group; ato would be women only), janë = are, këtu = here."
         },
         {
@@ -175,21 +372,33 @@
           "direction": "en2sq",
           "prompt": "They are well. (Arta and Teuta, two women)",
           "answer": "Ato janë mirë",
-          "distractors": ["jemi", "jeni", "ajo"],
+          "distractors": [
+            "jemi",
+            "jeni",
+            "ajo"
+          ],
           "explain": "A group of women only is ato, and ata/ato always go with janë. Jemi is the form for ne, jeni the form for ju; ajo is one woman and would need është."
         },
         {
           "type": "type",
           "direction": "sq2en",
           "prompt": "Ai është Dritan.",
-          "answers": ["He is Dritan", "He's Dritan"],
+          "answers": [
+            "He is Dritan",
+            "He's Dritan"
+          ],
           "explain": "Ai = he, and the verb form for ai/ajo is është = is."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "You are here. (to a friend)",
-          "answers": ["Ti je këtu", "Je këtu", "Këtu je", "Ti këtu je"],
+          "answers": [
+            "Ti je këtu",
+            "Je këtu",
+            "Këtu je",
+            "Ti këtu je"
+          ],
           "explain": "To one friend you use ti, and ti takes the form je: ti je. Këtu = here."
         }
       ]
@@ -206,86 +415,233 @@
             "heading": "Quhem = my name is",
             "body": "Albanians normally do not say “my name is”. They use one verb, **quhem**, which means *I am called*. Like **jam**, it changes with the person. The question uses **si** (how): **Si quhesh?** is word for word “How are you called?”.\n\nThe letter **q** sounds like a soft *ch*: **quhem** = CHOO-hem.\n\nThe table shows the forms you need now; the forms for *we* and *they* come later.",
             "table": {
-              "headers": ["Who", "Verb", "English"],
+              "headers": [
+                "Who",
+                "Verb",
+                "English"
+              ],
               "rows": [
-                ["unë", "quhem", "my name is"],
-                ["ti", "quhesh", "your name is"],
-                ["ai / ajo", "quhet", "his / her name is"],
-                ["ju", "quheni", "your name is (polite or plural)"]
+                [
+                  "unë",
+                  "quhem",
+                  "my name is"
+                ],
+                [
+                  "ti",
+                  "quhesh",
+                  "your name is"
+                ],
+                [
+                  "ai / ajo",
+                  "quhet",
+                  "his / her name is"
+                ],
+                [
+                  "ju",
+                  "quheni",
+                  "your name is (polite or plural)"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Si quhesh?", "en": "What is your name?", "note": "to a friend (ti)" },
-              { "sq": "Si quheni?", "en": "What is your name?", "note": "polite (ju)" },
-              { "sq": "Unë quhem Arta.", "en": "My name is Arta." },
-              { "sq": "Ai quhet Luan.", "en": "His name is Luan." }
+              {
+                "sq": "Si quhesh?",
+                "en": "What is your name?",
+                "note": "to a friend (ti)"
+              },
+              {
+                "sq": "Si quheni?",
+                "en": "What is your name?",
+                "note": "polite (ju)"
+              },
+              {
+                "sq": "Unë quhem Arta.",
+                "en": "My name is Arta."
+              },
+              {
+                "sq": "Ai quhet Luan.",
+                "en": "His name is Luan."
+              }
             ]
           },
           {
             "heading": "Nga = from",
             "body": "**Nga** means *from* and also *from where*. In the question it comes first: **Nga je?** = “From where are you?”. In the answer it stands before the country: **Jam nga Shqipëria.**\n\nPolite or plural: **Nga jeni?**\n\nAfter **nga**, use the country names exactly as they stand in the table (all of them end in **-a**). Why they end like that is explained in the next unit.",
             "table": {
-              "headers": ["Country", "English"],
+              "headers": [
+                "Country",
+                "English"
+              ],
               "rows": [
-                ["Shqipëria", "Albania"],
-                ["Kosova", "Kosovo"],
-                ["Belgjika", "Belgium"],
-                ["Gjermania", "Germany"],
-                ["Italia", "Italy"],
-                ["Anglia", "England"]
+                [
+                  "Shqipëria",
+                  "Albania"
+                ],
+                [
+                  "Kosova",
+                  "Kosovo"
+                ],
+                [
+                  "Belgjika",
+                  "Belgium"
+                ],
+                [
+                  "Gjermania",
+                  "Germany"
+                ],
+                [
+                  "Italia",
+                  "Italy"
+                ],
+                [
+                  "Anglia",
+                  "England"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Nga je?", "en": "Where are you from?" },
-              { "sq": "Jam nga Belgjika.", "en": "I am from Belgium." },
-              { "sq": "Ajo është nga Kosova.", "en": "She is from Kosovo." }
+              {
+                "sq": "Nga je?",
+                "en": "Where are you from?"
+              },
+              {
+                "sq": "Jam nga Belgjika.",
+                "en": "I am from Belgium."
+              },
+              {
+                "sq": "Ajo është nga Kosova.",
+                "en": "She is from Kosovo."
+              }
             ]
           },
           {
             "heading": "Po ti? = And you?",
             "body": "To send the same question back, say **Po ti?** (to a friend) or **Po ju?** (polite). You already know **po** as *yes*; at the start of a question it means *and what about …?*",
             "examples": [
-              { "sq": "Unë quhem Besa. Po ti?", "en": "My name is Besa. And you?" }
+              {
+                "sq": "Unë quhem Besa. Po ti?",
+                "en": "My name is Besa. And you?"
+              }
             ]
           }
         ],
         "tip": "Typical mistake: mixing the two verbs into “Unë jam quhem Arta”. Use only one: Quhem Arta (I am called Arta) or Jam Arta (I am Arta). And the question needs si (how), not a word for “what”: Si quhesh?"
       },
       "vocab": [
-        { "sq": "quhem", "en": "to be called (I am called)", "pron": "CHOO-hem", "note": "quhem, quhesh, quhet … quheni", "emoji": "🏷️" },
-        { "sq": "Si quhesh?", "en": "What is your name? (informal)", "pron": "see CHOO-hesh", "note": "Polite: Si quheni?" },
-        { "sq": "Po ti?", "en": "And you? (informal)", "pron": "poh TEE", "note": "Polite: Po ju?" },
-        { "sq": "nga", "en": "from; from where", "pron": "ngah", "note": "Nga je? = Where are you from?" },
-        { "sq": "Shqipëria", "en": "Albania", "gender": "f", "pron": "shchee-puh-REE-ah", "emoji": "🇦🇱" },
-        { "sq": "Kosova", "en": "Kosovo", "gender": "f", "pron": "koh-SOH-vah", "emoji": "🇽🇰" },
-        { "sq": "Belgjika", "en": "Belgium", "gender": "f", "pron": "bel-JEE-kah", "emoji": "🇧🇪" },
-        { "sq": "Gjermania", "en": "Germany", "gender": "f", "pron": "jer-mah-NEE-ah", "emoji": "🇩🇪" },
-        { "sq": "Italia", "en": "Italy", "gender": "f", "pron": "ee-tah-LEE-ah", "emoji": "🇮🇹" },
-        { "sq": "Anglia", "en": "England", "gender": "f", "pron": "ahn-GLEE-ah", "emoji": "🇬🇧" }
+        {
+          "sq": "quhem",
+          "en": "to be called (I am called)",
+          "pron": "CHOO-hehm",
+          "note": "quhem, quhesh, quhet … quheni",
+          "emoji": "🏷️"
+        },
+        {
+          "sq": "Si quhesh?",
+          "en": "What is your name? (informal)",
+          "pron": "see CHOO-hehsh",
+          "note": "Polite: Si quheni?"
+        },
+        {
+          "sq": "Po ti?",
+          "en": "And you? (informal)",
+          "pron": "poh TEE",
+          "note": "Polite: Po ju?"
+        },
+        {
+          "sq": "nga",
+          "en": "from; from where",
+          "pron": "NGAH",
+          "note": "Nga je? = Where are you from?"
+        },
+        {
+          "sq": "Shqipëria",
+          "en": "Albania",
+          "gender": "f",
+          "pron": "shchee-puh-REE-ah",
+          "emoji": "🇦🇱"
+        },
+        {
+          "sq": "Kosova",
+          "en": "Kosovo",
+          "gender": "f",
+          "pron": "koh-SOH-vah",
+          "emoji": "🇽🇰"
+        },
+        {
+          "sq": "Belgjika",
+          "en": "Belgium",
+          "gender": "f",
+          "pron": "behl-JEE-kah",
+          "emoji": "🇧🇪"
+        },
+        {
+          "sq": "Gjermania",
+          "en": "Germany",
+          "gender": "f",
+          "pron": "jehr-mah-NEE-ah",
+          "emoji": "🇩🇪"
+        },
+        {
+          "sq": "Italia",
+          "en": "Italy",
+          "gender": "f",
+          "pron": "ee-tah-LEE-ah",
+          "emoji": "🇮🇹"
+        },
+        {
+          "sq": "Anglia",
+          "en": "England",
+          "gender": "f",
+          "pron": "ahn-GLEE-ah",
+          "emoji": "🇬🇧"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "What does this question ask?",
           "sq": "Si quhesh?",
-          "options": ["Where are you from?", "What is your name?", "How are you?"],
+          "options": [
+            "Where are you from?",
+            "What is your name?",
+            "How are you?"
+          ],
           "answer": 1,
           "explain": "Quhesh is the ti form of quhem (to be called). Si quhesh? is word for word “How are you called?”, so it asks for your name."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "Shqipëria", "en": "Albania" },
-            { "sq": "Belgjika", "en": "Belgium" },
-            { "sq": "Gjermania", "en": "Germany" },
-            { "sq": "Italia", "en": "Italy" },
-            { "sq": "Anglia", "en": "England" }
+            {
+              "sq": "Shqipëria",
+              "en": "Albania"
+            },
+            {
+              "sq": "Belgjika",
+              "en": "Belgium"
+            },
+            {
+              "sq": "Gjermania",
+              "en": "Germany"
+            },
+            {
+              "sq": "Italia",
+              "en": "Italy"
+            },
+            {
+              "sq": "Anglia",
+              "en": "England"
+            }
           ]
         },
         {
           "type": "mcq",
           "prompt": "Arta says: “Unë quhem Arta. Po ti?” What do you answer?",
-          "options": ["Quhem Genti.", "Jam nga Belgjika.", "Mirë, faleminderit."],
+          "options": [
+            "Quhem Genti.",
+            "Jam nga Belgjika.",
+            "Mirë, faleminderit."
+          ],
           "answer": 0,
           "explain": "Po ti? sends the same question back to you. Arta gave her name with quhem, so you give your name: Quhem Genti."
         },
@@ -293,25 +649,48 @@
           "type": "fill",
           "sentence": "Unë ___ Teuta.",
           "en": "My name is Teuta.",
-          "options": ["quhesh", "quhem", "quhet"],
+          "options": [
+            "quhesh",
+            "quhem",
+            "quhet"
+          ],
           "answer": 1,
           "explain": "With unë (I) the verb is quhem. Quhesh goes with ti, quhet with ai/ajo."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "Si quhesh?", "en": "What is your name?" },
-            { "sq": "Nga je?", "en": "Where are you from?" },
-            { "sq": "Po ti?", "en": "And you?" },
-            { "sq": "quhem", "en": "my name is" },
-            { "sq": "nga", "en": "from" }
+            {
+              "sq": "Si quhesh?",
+              "en": "What is your name?"
+            },
+            {
+              "sq": "Nga je?",
+              "en": "Where are you from?"
+            },
+            {
+              "sq": "Po ti?",
+              "en": "And you?"
+            },
+            {
+              "sq": "quhem",
+              "en": "my name is"
+            },
+            {
+              "sq": "nga",
+              "en": "from"
+            }
           ]
         },
         {
           "type": "fill",
           "sentence": "Jam ___ Kosova.",
           "en": "I am from Kosovo.",
-          "options": ["nga", "si", "po"],
+          "options": [
+            "nga",
+            "si",
+            "po"
+          ],
           "answer": 0,
           "explain": "From = nga, placed right before the country: nga Kosova. Si means how and po means yes."
         },
@@ -319,7 +698,11 @@
           "type": "fill",
           "sentence": "Si ___? — Quhem Agim. Jam nga Italia.",
           "en": "What is your name? (polite, to a stranger) — My name is Agim. I am from Italy.",
-          "options": ["quheni", "quhesh", "quhet"],
+          "options": [
+            "quheni",
+            "quhesh",
+            "quhet"
+          ],
           "answer": 0,
           "explain": "To a stranger you use the polite ju, and the ju form of quhem is quheni: Si quheni? Quhesh is for a friend (ti), and quhet means “he/she is called”."
         },
@@ -327,7 +710,11 @@
           "type": "fill",
           "sentence": "Ai ___ Luan.",
           "en": "His name is Luan.",
-          "options": ["quhem", "quhesh", "quhet"],
+          "options": [
+            "quhem",
+            "quhesh",
+            "quhet"
+          ],
           "answer": 2,
           "explain": "For ai (he) and ajo (she) the form is quhet: ai quhet = he is called."
         },
@@ -340,7 +727,11 @@
         {
           "type": "mcq",
           "prompt": "Agim meets an older lady for the first time. How does he ask where she is from?",
-          "options": ["Nga je?", "Nga jeni?", "Nga janë?"],
+          "options": [
+            "Nga je?",
+            "Nga jeni?",
+            "Nga janë?"
+          ],
           "answer": 1,
           "explain": "To a stranger you use the polite ju, and ju takes jeni: Nga jeni? Nga je? is for a friend (ti); Nga janë? asks about “them”."
         },
@@ -349,7 +740,11 @@
           "direction": "sq2en",
           "prompt": "Ajo quhet Drita.",
           "answer": "Her name is Drita",
-          "distractors": ["His", "from", "am"],
+          "distractors": [
+            "His",
+            "from",
+            "am"
+          ],
           "explain": "Ajo = she, and quhet is the he/she form of quhem. “She is called Drita” = Her name is Drita."
         },
         {
@@ -357,21 +752,37 @@
           "direction": "en2sq",
           "prompt": "We are from Albania.",
           "answer": "Ne jemi nga Shqipëria",
-          "distractors": ["jeni", "Kosova", "si"],
+          "distractors": [
+            "jeni",
+            "Kosova",
+            "si"
+          ],
           "explain": "We are = ne jemi; from = nga, placed before the country: nga Shqipëria."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I am from Germany.",
-          "answers": ["Jam nga Gjermania", "Unë jam nga Gjermania", "Nga Gjermania jam"],
+          "answers": [
+            "Jam nga Gjermania",
+            "Unë jam nga Gjermania",
+            "Nga Gjermania jam"
+          ],
           "explain": "I am = (unë) jam, from = nga, Germany = Gjermania. You may leave out unë, because jam can only mean “I am”."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "My name is Besa.",
-          "answers": ["Quhem Besa", "Unë quhem Besa", "Emri im është Besa", "Më quajnë Besa", "Mua më quajnë Besa", "Jam Besa", "Unë jam Besa"],
+          "answers": [
+            "Quhem Besa",
+            "Unë quhem Besa",
+            "Emri im është Besa",
+            "Më quajnë Besa",
+            "Mua më quajnë Besa",
+            "Jam Besa",
+            "Unë jam Besa"
+          ],
           "explain": "Albanian says “I am called”: (unë) quhem + your name. No extra jam is needed."
         }
       ]
@@ -388,93 +799,263 @@
             "heading": "Nationalities",
             "body": "Add **-e** to the man's form to get the woman's form. Unlike English, nationalities are written with a **small letter**; only the country gets a capital.",
             "table": {
-              "headers": ["Country", "Man", "Woman"],
+              "headers": [
+                "Country",
+                "Man",
+                "Woman"
+              ],
               "rows": [
-                ["Shqipëria", "shqiptar", "shqiptare"],
-                ["Belgjika", "belg", "belge"],
-                ["Gjermania", "gjerman", "gjermane"],
-                ["Italia", "italian", "italiane"],
-                ["Anglia", "anglez", "angleze"]
+                [
+                  "Shqipëria",
+                  "shqiptar",
+                  "shqiptare"
+                ],
+                [
+                  "Belgjika",
+                  "belg",
+                  "belge"
+                ],
+                [
+                  "Gjermania",
+                  "gjerman",
+                  "gjermane"
+                ],
+                [
+                  "Italia",
+                  "italian",
+                  "italiane"
+                ],
+                [
+                  "Anglia",
+                  "anglez",
+                  "angleze"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Agimi është shqiptar.", "en": "Agim is Albanian." },
-              { "sq": "Arta është shqiptare.", "en": "Arta is Albanian." },
-              { "sq": "Jam belge.", "en": "I am Belgian.", "note": "a woman is speaking" }
+              {
+                "sq": "Agimi është shqiptar.",
+                "en": "Agim is Albanian."
+              },
+              {
+                "sq": "Arta është shqiptare.",
+                "en": "Arta is Albanian."
+              },
+              {
+                "sq": "Jam belge.",
+                "en": "I am Belgian.",
+                "note": "a woman is speaking"
+              }
             ]
           },
           {
             "heading": "Jobs",
             "body": "Jobs work the same way: add **-e** for a woman. And notice: Albanian uses **no word for “a”** here. *I am a student* is simply **Jam student**.",
             "table": {
-              "headers": ["Man", "Woman", "English"],
+              "headers": [
+                "Man",
+                "Woman",
+                "English"
+              ],
               "rows": [
-                ["student", "studente", "student"],
-                ["mësues", "mësuese", "teacher"],
-                ["mjek", "mjeke", "doctor"],
-                ["inxhinier", "inxhiniere", "engineer"]
+                [
+                  "student",
+                  "studente",
+                  "student"
+                ],
+                [
+                  "mësues",
+                  "mësuese",
+                  "teacher"
+                ],
+                [
+                  "mjek",
+                  "mjeke",
+                  "doctor"
+                ],
+                [
+                  "inxhinier",
+                  "inxhiniere",
+                  "engineer"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Dritani është mjek.", "en": "Dritan is a doctor." },
-              { "sq": "Besa është mjeke.", "en": "Besa is a doctor." },
-              { "sq": "Ti je mësuese.", "en": "You are a teacher.", "note": "said to a woman" }
+              {
+                "sq": "Dritani është mjek.",
+                "en": "Dritan is a doctor."
+              },
+              {
+                "sq": "Besa është mjeke.",
+                "en": "Besa is a doctor."
+              },
+              {
+                "sq": "Ti je mësuese.",
+                "en": "You are a teacher.",
+                "note": "said to a woman"
+              }
             ]
           },
           {
             "heading": "Which form do I pick?",
             "body": "Look at the person you are describing. With **ai** (he) use the man's form, with **ajo** (she) the woman's form. With **unë** pick the form that fits you, with **ti** the form that fits the person you are talking to.\n\nFor now we only describe **one** person. The forms for several people (*we are students*) come in a later unit.",
             "examples": [
-              { "sq": "Ai është italian.", "en": "He is Italian." },
-              { "sq": "Ajo është italiane.", "en": "She is Italian." }
+              {
+                "sq": "Ai është italian.",
+                "en": "He is Italian."
+              },
+              {
+                "sq": "Ajo është italiane.",
+                "en": "She is Italian."
+              }
             ]
           }
         ],
         "tip": "Three typical mistakes: (1) using the man's form for a woman — Arta është mësuese, not mësues; (2) writing a capital letter — it is shqiptar, not Shqiptar; (3) translating “a” — say Jam mjek, with nothing in between."
       },
       "vocab": [
-        { "sq": "shqiptar", "en": "Albanian (person)", "gender": "m", "pron": "shcheep-TAR", "note": "Woman: shqiptare", "emoji": "🇦🇱" },
-        { "sq": "belg", "en": "Belgian (person)", "gender": "m", "pron": "belg", "note": "Woman: belge", "emoji": "🇧🇪" },
-        { "sq": "gjerman", "en": "German (person)", "gender": "m", "pron": "jer-MAHN", "note": "Woman: gjermane", "emoji": "🇩🇪" },
-        { "sq": "italian", "en": "Italian (person)", "gender": "m", "pron": "ee-tah-lee-AHN", "note": "Woman: italiane", "emoji": "🇮🇹" },
-        { "sq": "anglez", "en": "English (person)", "gender": "m", "pron": "ahn-GLEZ", "note": "Woman: angleze", "emoji": "🇬🇧" },
-        { "sq": "student", "en": "student", "gender": "m", "pron": "stoo-DENT", "note": "Woman: studente", "emoji": "🎓" },
-        { "sq": "mësues", "en": "teacher", "gender": "m", "pron": "muh-SOO-es", "note": "Woman: mësuese", "emoji": "🧑‍🏫" },
-        { "sq": "mjek", "en": "doctor", "gender": "m", "pron": "myek", "note": "Woman: mjeke", "emoji": "🩺" },
-        { "sq": "inxhinier", "en": "engineer", "gender": "m", "pron": "een-jee-nee-ER", "note": "Woman: inxhiniere", "emoji": "👷" }
+        {
+          "sq": "shqiptar",
+          "en": "Albanian (person)",
+          "gender": "m",
+          "pron": "shcheep-TAHR",
+          "note": "Woman: shqiptare",
+          "emoji": "🇦🇱"
+        },
+        {
+          "sq": "belg",
+          "en": "Belgian (person)",
+          "gender": "m",
+          "pron": "BEHLG",
+          "note": "Woman: belge",
+          "emoji": "🇧🇪"
+        },
+        {
+          "sq": "gjerman",
+          "en": "German (person)",
+          "gender": "m",
+          "pron": "jehr-MAHN",
+          "note": "Woman: gjermane",
+          "emoji": "🇩🇪"
+        },
+        {
+          "sq": "italian",
+          "en": "Italian (person)",
+          "gender": "m",
+          "pron": "ee-tah-lee-AHN",
+          "note": "Woman: italiane",
+          "emoji": "🇮🇹"
+        },
+        {
+          "sq": "anglez",
+          "en": "English (person)",
+          "gender": "m",
+          "pron": "ahn-GLEHZ",
+          "note": "Woman: angleze",
+          "emoji": "🇬🇧"
+        },
+        {
+          "sq": "student",
+          "en": "student",
+          "gender": "m",
+          "pron": "stoo-DEHNT",
+          "note": "Woman: studente",
+          "emoji": "🎓"
+        },
+        {
+          "sq": "mësues",
+          "en": "teacher",
+          "gender": "m",
+          "pron": "muh-SOO-ehs",
+          "note": "Woman: mësuese",
+          "emoji": "🧑‍🏫"
+        },
+        {
+          "sq": "mjek",
+          "en": "doctor",
+          "gender": "m",
+          "pron": "MYEHK",
+          "note": "Woman: mjeke",
+          "emoji": "🩺"
+        },
+        {
+          "sq": "inxhinier",
+          "en": "engineer",
+          "gender": "m",
+          "pron": "een-jee-nee-EHR",
+          "note": "Woman: inxhiniere",
+          "emoji": "👷"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "What does this word mean?",
           "sq": "mjek",
-          "options": ["teacher", "doctor", "engineer", "student"],
+          "options": [
+            "teacher",
+            "doctor",
+            "engineer",
+            "student"
+          ],
           "answer": 1,
           "explain": "Mjek = doctor (a man). For a woman you add -e: mjeke."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "student", "en": "student" },
-            { "sq": "mësues", "en": "teacher" },
-            { "sq": "mjek", "en": "doctor" },
-            { "sq": "inxhinier", "en": "engineer" },
-            { "sq": "shqiptar", "en": "Albanian" }
+            {
+              "sq": "student",
+              "en": "student"
+            },
+            {
+              "sq": "mësues",
+              "en": "teacher"
+            },
+            {
+              "sq": "mjek",
+              "en": "doctor"
+            },
+            {
+              "sq": "inxhinier",
+              "en": "engineer"
+            },
+            {
+              "sq": "shqiptar",
+              "en": "Albanian"
+            }
           ]
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "belg", "en": "Belgian" },
-            { "sq": "gjerman", "en": "German" },
-            { "sq": "italian", "en": "Italian" },
-            { "sq": "anglez", "en": "English" }
+            {
+              "sq": "belg",
+              "en": "Belgian"
+            },
+            {
+              "sq": "gjerman",
+              "en": "German"
+            },
+            {
+              "sq": "italian",
+              "en": "Italian"
+            },
+            {
+              "sq": "anglez",
+              "en": "English"
+            }
           ]
         },
         {
           "type": "mcq",
           "prompt": "Which of these words describes a woman?",
-          "options": ["mësues", "mjek", "studente", "inxhinier"],
+          "options": [
+            "mësues",
+            "mjek",
+            "studente",
+            "inxhinier"
+          ],
           "answer": 2,
           "explain": "The woman's form adds -e to the man's form: student → studente. The other three have no -e, so they describe a man."
         },
@@ -482,7 +1063,11 @@
           "type": "fill",
           "sentence": "Arta është ___.",
           "en": "Arta is Albanian.",
-          "options": ["shqiptar", "shqiptare", "Shqipëria"],
+          "options": [
+            "shqiptar",
+            "shqiptare",
+            "Shqipëria"
+          ],
           "answer": 1,
           "explain": "Arta is a woman, so the nationality takes -e: shqiptare. Shqiptar is for a man, and Shqipëria is the country."
         },
@@ -490,7 +1075,11 @@
           "type": "fill",
           "sentence": "Agimi është ___.",
           "en": "Agim is a teacher.",
-          "options": ["mësues", "mësuese", "mjeke"],
+          "options": [
+            "mësues",
+            "mësuese",
+            "mjeke"
+          ],
           "answer": 0,
           "explain": "Agim is a man, so you use the form without -e: mësues. Mësuese is a woman teacher, and mjeke is a woman doctor."
         },
@@ -503,7 +1092,12 @@
         {
           "type": "mcq",
           "prompt": "Drita is from Germany. Complete: “Drita është …”",
-          "options": ["Gjermania", "italiane", "gjermane", "gjerman"],
+          "options": [
+            "Gjermania",
+            "italiane",
+            "gjermane",
+            "gjerman"
+          ],
           "answer": 2,
           "explain": "Drita is a woman, so the nationality needs -e: gjermane. Gjerman is the man's form, and Gjermania is the country, not the person."
         },
@@ -517,7 +1111,11 @@
           "type": "fill",
           "sentence": "Genti është nga Belgjika. Ai është ___.",
           "en": "Genti is from Belgium. He is Belgian.",
-          "options": ["belge", "Belgjika", "belg"],
+          "options": [
+            "belge",
+            "Belgjika",
+            "belg"
+          ],
           "answer": 2,
           "explain": "Ai (he) takes the man's form: belg. Belge is for a woman, and Belgjika is the name of the country."
         },
@@ -526,7 +1124,11 @@
           "direction": "sq2en",
           "prompt": "Luani është italian.",
           "answer": "Luan is Italian",
-          "distractors": ["German", "am", "from"],
+          "distractors": [
+            "German",
+            "am",
+            "from"
+          ],
           "explain": "Italian (small letter, no -e) is the man's form of the nationality; Luan is a man. Është = is."
         },
         {
@@ -534,21 +1136,31 @@
           "direction": "en2sq",
           "prompt": "He is an engineer.",
           "answer": "Ai është inxhinier",
-          "distractors": ["Ajo", "inxhiniere", "jam"],
+          "distractors": [
+            "Ajo",
+            "inxhiniere",
+            "jam"
+          ],
           "explain": "He = ai, so you need the man's form inxhinier (no -e), and the verb form for ai is është."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I am English. (a woman speaking)",
-          "answers": ["Jam angleze", "Unë jam angleze"],
+          "answers": [
+            "Jam angleze",
+            "Unë jam angleze"
+          ],
           "explain": "A woman uses the form with -e: angleze. Nationalities are written with a small letter."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "You are a student. (to a male friend)",
-          "answers": ["Ti je student", "Je student"],
+          "answers": [
+            "Ti je student",
+            "Je student"
+          ],
           "explain": "To a friend: ti je. He is a man, so student without -e, and there is no word for “a”."
         }
       ]
@@ -565,95 +1177,233 @@
             "heading": "Asking with a",
             "body": "To turn a sentence into a yes/no question, put the little word **a** in front, directly before the verb.\n\n**Je student.** → **A je student?**\n\nIf the sentence has a name or a “who” word, it usually moves behind the verb: **Arta është mësuese.** → **A është Arta mësuese?**\n\nIn relaxed speech people also just raise their voice: *Je student?* Both are correct; **a** makes the question clear.",
             "examples": [
-              { "sq": "A je student?", "en": "Are you a student?" },
-              { "sq": "A jeni nga Italia?", "en": "Are you from Italy?", "note": "polite or plural" },
-              { "sq": "A është Arta mësuese?", "en": "Is Arta a teacher?" }
+              {
+                "sq": "A je student?",
+                "en": "Are you a student?"
+              },
+              {
+                "sq": "A jeni nga Italia?",
+                "en": "Are you from Italy?",
+                "note": "polite or plural"
+              },
+              {
+                "sq": "A është Arta mësuese?",
+                "en": "Is Arta a teacher?"
+              }
             ]
           },
           {
             "heading": "Answering: po, jo and nuk",
             "body": "**Po** = yes, **jo** = no. To say *not*, put **nuk** **before** the verb. **Jo** answers the question; **nuk** makes the sentence negative — you often need both.",
             "table": {
-              "headers": ["Positive", "Negative (not)"],
+              "headers": [
+                "Positive",
+                "Negative (not)"
+              ],
               "rows": [
-                ["jam", "nuk jam"],
-                ["je", "nuk je"],
-                ["është", "nuk është"],
-                ["jemi", "nuk jemi"],
-                ["jeni", "nuk jeni"],
-                ["janë", "nuk janë"]
+                [
+                  "jam",
+                  "nuk jam"
+                ],
+                [
+                  "je",
+                  "nuk je"
+                ],
+                [
+                  "është",
+                  "nuk është"
+                ],
+                [
+                  "jemi",
+                  "nuk jemi"
+                ],
+                [
+                  "jeni",
+                  "nuk jeni"
+                ],
+                [
+                  "janë",
+                  "nuk janë"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Po, jam student.", "en": "Yes, I am a student." },
-              { "sq": "Jo, nuk jam student.", "en": "No, I am not a student." },
-              { "sq": "Ai nuk është italian.", "en": "He is not Italian." }
+              {
+                "sq": "Po, jam student.",
+                "en": "Yes, I am a student."
+              },
+              {
+                "sq": "Jo, nuk jam student.",
+                "en": "No, I am not a student."
+              },
+              {
+                "sq": "Ai nuk është italian.",
+                "en": "He is not Italian."
+              }
             ]
           },
           {
             "heading": "Dropping unë, ti, ne …",
             "body": "The verb form already tells you who is meant: **jam** can only be *I*, **je** only *you*, **jemi** only *we*. So Albanians usually leave the “who” word out: **Jam mjek.** They keep it to stress or contrast: **Unë jam mjek, ajo është mësuese.**\n\nWith **është** and **janë** a name or **ai / ajo / ata / ato** is often kept, so that it is clear who you mean.",
             "examples": [
-              { "sq": "Jam nga Belgjika.", "en": "I am from Belgium." },
-              { "sq": "Nuk jemi nga Anglia.", "en": "We are not from England." }
+              {
+                "sq": "Jam nga Belgjika.",
+                "en": "I am from Belgium."
+              },
+              {
+                "sq": "Nuk jemi nga Anglia.",
+                "en": "We are not from England."
+              }
             ]
           },
           {
             "heading": "Five handy little words",
             "body": "**dhe** = and · **edhe** = also, too · **apo** = or (in questions) · **por** = but · **kush** = who",
             "examples": [
-              { "sq": "Edhe unë jam student.", "en": "I am a student too." },
-              { "sq": "A je student apo mësues?", "en": "Are you a student or a teacher?" },
-              { "sq": "Nuk jam italian, por belg.", "en": "I am not Italian, but Belgian." },
-              { "sq": "Kush është ajo?", "en": "Who is she?" }
+              {
+                "sq": "Edhe unë jam student.",
+                "en": "I am a student too."
+              },
+              {
+                "sq": "A je student apo mësues?",
+                "en": "Are you a student or a teacher?"
+              },
+              {
+                "sq": "Nuk jam italian, por belg.",
+                "en": "I am not Italian, but Belgian."
+              },
+              {
+                "sq": "Kush është ajo?",
+                "en": "Who is she?"
+              }
             ]
           }
         ],
         "tip": "Typical mistake: copying English word order and saying “Jam nuk mjek”. Nuk always comes before the verb: Nuk jam mjek. And do not put jo in front of a verb: jo = “no” as an answer, nuk = “not” with a verb."
       },
       "vocab": [
-        { "sq": "a", "en": "(little word that starts a yes/no question)", "pron": "ah", "note": "A je student? = Are you a student?", "emoji": "❓" },
-        { "sq": "nuk", "en": "not", "pron": "nook", "note": "always before the verb: nuk jam" },
-        { "sq": "po", "en": "yes", "pron": "poh", "emoji": "✅" },
-        { "sq": "jo", "en": "no", "pron": "yoh", "emoji": "❌" },
-        { "sq": "dhe", "en": "and", "pron": "dheh", "note": "dh sounds like th in “this”" },
-        { "sq": "edhe", "en": "also, too", "pron": "eh-DHEH", "note": "dh as in “this”. Edhe unë = me too" },
-        { "sq": "apo", "en": "or (in questions)", "pron": "ah-POH" },
-        { "sq": "por", "en": "but", "pron": "pohr" },
-        { "sq": "kush", "en": "who", "pron": "koosh", "note": "Kush është ai? = Who is he?" }
+        {
+          "sq": "a",
+          "en": "(little word that starts a yes/no question)",
+          "pron": "AH",
+          "note": "A je student? = Are you a student?",
+          "emoji": "❓"
+        },
+        {
+          "sq": "nuk",
+          "en": "not",
+          "pron": "NOOK",
+          "note": "always before the verb: nuk jam"
+        },
+        {
+          "sq": "po",
+          "en": "yes",
+          "pron": "POH",
+          "emoji": "✅"
+        },
+        {
+          "sq": "jo",
+          "en": "no",
+          "pron": "YOH",
+          "emoji": "❌"
+        },
+        {
+          "sq": "dhe",
+          "en": "and",
+          "pron": "DHEH",
+          "note": "dh sounds like th in “this”"
+        },
+        {
+          "sq": "edhe",
+          "en": "also, too",
+          "pron": "eh-DHEH",
+          "note": "dh as in “this”. Edhe unë = me too"
+        },
+        {
+          "sq": "apo",
+          "en": "or (in questions)",
+          "pron": "ah-POH"
+        },
+        {
+          "sq": "por",
+          "en": "but",
+          "pron": "POHR"
+        },
+        {
+          "sq": "kush",
+          "en": "who",
+          "pron": "KOOSH",
+          "note": "Kush është ai? = Who is he?"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "Which little word turns a sentence into a yes/no question?",
-          "options": ["nuk", "a", "po", "dhe"],
+          "options": [
+            "nuk",
+            "a",
+            "po",
+            "dhe"
+          ],
           "answer": 1,
           "explain": "You put a in front of the sentence: Je student. → A je student? Nuk means not, po means yes, dhe means and."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "po", "en": "yes" },
-            { "sq": "jo", "en": "no" },
-            { "sq": "nuk", "en": "not" },
-            { "sq": "dhe", "en": "and" },
-            { "sq": "edhe", "en": "also" }
+            {
+              "sq": "po",
+              "en": "yes"
+            },
+            {
+              "sq": "jo",
+              "en": "no"
+            },
+            {
+              "sq": "nuk",
+              "en": "not"
+            },
+            {
+              "sq": "dhe",
+              "en": "and"
+            },
+            {
+              "sq": "edhe",
+              "en": "also"
+            }
           ]
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "apo", "en": "or" },
-            { "sq": "por", "en": "but" },
-            { "sq": "kush", "en": "who" },
-            { "sq": "nga", "en": "from" }
+            {
+              "sq": "apo",
+              "en": "or"
+            },
+            {
+              "sq": "por",
+              "en": "but"
+            },
+            {
+              "sq": "kush",
+              "en": "who"
+            },
+            {
+              "sq": "nga",
+              "en": "from"
+            }
           ]
         },
         {
           "type": "fill",
           "sentence": "Agimi ___ Besa janë nga Kosova.",
           "en": "Agim and Besa are from Kosovo.",
-          "options": ["por", "a", "dhe"],
+          "options": [
+            "por",
+            "a",
+            "dhe"
+          ],
           "answer": 2,
           "explain": "“And” between two names is dhe: Agimi dhe Besa. (A man's name gets -i when he is the subject; unit 3 explains why.) Por means but, and a only starts a yes/no question. Two people together take janë (they are)."
         },
@@ -661,7 +1411,11 @@
           "type": "fill",
           "sentence": "Jo, ___ jam mjek.",
           "en": "No, I am not a doctor.",
-          "options": ["nuk", "jo", "a"],
+          "options": [
+            "nuk",
+            "jo",
+            "a"
+          ],
           "answer": 0,
           "explain": "“Not” is nuk, placed directly before the verb: nuk jam. Jo is only the answer word “no”; a starts a question."
         },
@@ -669,7 +1423,11 @@
           "type": "mcq",
           "prompt": "You are from Belgium. Someone asks you this. What do you answer?",
           "sq": "A je nga Italia?",
-          "options": ["Po, jam nga Italia.", "Jo, nuk jam nga Italia.", "Jo, jam nga Italia."],
+          "options": [
+            "Po, jam nga Italia.",
+            "Jo, nuk jam nga Italia.",
+            "Jo, jam nga Italia."
+          ],
           "answer": 1,
           "explain": "The question is “Are you from Italy?”. You are not, so you answer jo and make the verb negative with nuk: Jo, nuk jam nga Italia."
         },
@@ -683,7 +1441,11 @@
           "type": "fill",
           "sentence": "A je student ___ mësues?",
           "en": "Are you a student or a teacher?",
-          "options": ["por", "apo", "nuk"],
+          "options": [
+            "por",
+            "apo",
+            "nuk"
+          ],
           "answer": 1,
           "explain": "“Or” between two choices in a question is apo. Por means but, and nuk means not and needs a verb after it."
         },
@@ -697,7 +1459,11 @@
           "type": "fill",
           "sentence": "___ është ajo? — Ajo është Besa.",
           "en": "Who is she? — She is Besa.",
-          "options": ["Kush", "Nga", "Si"],
+          "options": [
+            "Kush",
+            "Nga",
+            "Si"
+          ],
           "answer": 0,
           "explain": "The answer gives a name, so the question asks “who”: kush. Nga asks where someone is from, and si means how."
         },
@@ -706,7 +1472,11 @@
           "direction": "sq2en",
           "prompt": "Ajo nuk është mësuese, por mjeke.",
           "answer": "She is not a teacher but a doctor",
-          "distractors": ["He", "and", "or"],
+          "distractors": [
+            "He",
+            "and",
+            "or"
+          ],
           "explain": "Ajo = she; nuk është = is not (nuk stands before the verb); por = but. Mësuese and mjeke are the woman's forms of teacher and doctor."
         },
         {
@@ -714,21 +1484,41 @@
           "direction": "en2sq",
           "prompt": "Are you from Germany? (formal)",
           "answer": "A jeni nga Gjermania",
-          "distractors": ["je", "nuk", "Italia"],
+          "distractors": [
+            "je",
+            "nuk",
+            "Italia"
+          ],
           "explain": "A opens the yes/no question. Formal “you” is ju, so the verb is jeni; ju itself can be dropped. Nga = from."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I am not a teacher. (a man speaking)",
-          "answers": ["Nuk jam mësues", "Unë nuk jam mësues"],
+          "answers": [
+            "Nuk jam mësues",
+            "Unë nuk jam mësues"
+          ],
           "explain": "Nuk goes directly before jam. A man uses mësues (no -e), and there is no word for “a”."
         },
         {
           "type": "type",
           "direction": "sq2en",
           "prompt": "Edhe unë jam mjek.",
-          "answers": ["I am also a doctor", "I am a doctor too", "I'm also a doctor", "I'm a doctor too", "I am a doctor as well", "I'm a doctor as well", "I too am a doctor", "I am a doctor also", "I also am a doctor", "I am a doctor, too", "I'm a doctor, too", "I, too, am a doctor"],
+          "answers": [
+            "I am also a doctor",
+            "I am a doctor too",
+            "I'm also a doctor",
+            "I'm a doctor too",
+            "I am a doctor as well",
+            "I'm a doctor as well",
+            "I too am a doctor",
+            "I am a doctor also",
+            "I also am a doctor",
+            "I am a doctor, too",
+            "I'm a doctor, too",
+            "I, too, am a doctor"
+          ],
           "explain": "Edhe = also / too, and it stands before the word it adds: edhe unë = I too. Here unë is kept because it is stressed."
         }
       ]
@@ -738,24 +1528,76 @@
     "title": "At the port of Durrës",
     "intro": "The ferry from Italy has just arrived. Tom steps onto the quay, where Arta is waiting with a friend.",
     "lines": [
-      { "speaker": "Arta", "sq": "Mirëdita! Unë quhem Arta. Po ti, si quhesh?", "en": "Good afternoon! My name is Arta. And you, what is your name?" },
-      { "speaker": "Tom", "sq": "Mirëdita, Arta! Quhem Tom.", "en": "Good afternoon, Arta! My name is Tom." },
-      { "speaker": "Arta", "sq": "Nga je, Tom? A je anglez?", "en": "Where are you from, Tom? Are you English?" },
-      { "speaker": "Tom", "sq": "Jo, nuk jam anglez. Jam nga Belgjika. Jam belg.", "en": "No, I am not English. I am from Belgium. I am Belgian." },
-      { "speaker": "Arta", "sq": "A je student?", "en": "Are you a student?" },
-      { "speaker": "Tom", "sq": "Po, jam student. Po ti?", "en": "Yes, I am a student. And you?" },
-      { "speaker": "Arta", "sq": "Unë jam mësuese. Jam nga Durrësi.", "en": "I am a teacher. I am from Durrës." },
-      { "speaker": "Arta", "sq": "Ajo është Besa. Edhe ajo është nga Durrësi.", "en": "She is Besa. She is from Durrës too." },
-      { "speaker": "Tom", "sq": "Përshëndetje, Besa! A je edhe ti mësuese?", "en": "Hello, Besa! Are you a teacher too?" },
-      { "speaker": "Besa", "sq": "Jo, nuk jam mësuese. Jam mjeke.", "en": "No, I am not a teacher. I am a doctor." },
-      { "speaker": "Besa", "sq": "Mirë se vjen në Durrës, Tom!", "en": "Welcome to Durrës, Tom!" },
-      { "speaker": "Tom", "sq": "Faleminderit!", "en": "Thank you!" }
+      {
+        "speaker": "Arta",
+        "sq": "Mirëdita! Unë quhem Arta. Po ti, si quhesh?",
+        "en": "Good afternoon! My name is Arta. And you, what is your name?"
+      },
+      {
+        "speaker": "Tom",
+        "sq": "Mirëdita, Arta! Quhem Tom.",
+        "en": "Good afternoon, Arta! My name is Tom."
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Nga je, Tom? A je anglez?",
+        "en": "Where are you from, Tom? Are you English?"
+      },
+      {
+        "speaker": "Tom",
+        "sq": "Jo, nuk jam anglez. Jam nga Belgjika. Jam belg.",
+        "en": "No, I am not English. I am from Belgium. I am Belgian."
+      },
+      {
+        "speaker": "Arta",
+        "sq": "A je student?",
+        "en": "Are you a student?"
+      },
+      {
+        "speaker": "Tom",
+        "sq": "Po, jam student. Po ti?",
+        "en": "Yes, I am a student. And you?"
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Unë jam mësuese. Jam nga Durrësi.",
+        "en": "I am a teacher. I am from Durrës."
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Ajo është Besa. Edhe ajo është nga Durrësi.",
+        "en": "She is Besa. She is from Durrës too."
+      },
+      {
+        "speaker": "Tom",
+        "sq": "Përshëndetje, Besa! A je edhe ti mësuese?",
+        "en": "Hello, Besa! Are you a teacher too?"
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Jo, nuk jam mësuese. Jam mjeke.",
+        "en": "No, I am not a teacher. I am a doctor."
+      },
+      {
+        "speaker": "Besa",
+        "sq": "Mirë se vjen në Durrës, Tom!",
+        "en": "Welcome to Durrës, Tom!"
+      },
+      {
+        "speaker": "Tom",
+        "sq": "Faleminderit!",
+        "en": "Thank you!"
+      }
     ],
     "questions": [
       {
         "type": "mcq",
         "prompt": "Where is Tom from?",
-        "options": ["England", "Italy", "Belgium"],
+        "options": [
+          "England",
+          "Italy",
+          "Belgium"
+        ],
         "answer": 2,
         "explain": "Tom says “Jo, nuk jam anglez. Jam nga Belgjika.” — nuk jam means “I am not”, and nga Belgjika means from Belgium."
       },
@@ -768,7 +1610,11 @@
       {
         "type": "mcq",
         "prompt": "What does Tom do?",
-        "options": ["He is a student.", "He is a teacher.", "He is an engineer."],
+        "options": [
+          "He is a student.",
+          "He is a teacher.",
+          "He is an engineer."
+        ],
         "answer": 0,
         "explain": "Arta asks “A je student?” and Tom answers “Po, jam student” — po means yes."
       },
@@ -785,7 +1631,11 @@
       {
         "type": "mcq",
         "prompt": "Which word means “we”?",
-        "options": ["ju", "ne", "ata"],
+        "options": [
+          "ju",
+          "ne",
+          "ata"
+        ],
         "answer": 1,
         "explain": "Ne = we (ne jemi). Ju is “you” for several people or polite, and ata is “they”."
       },
@@ -793,7 +1643,11 @@
         "type": "fill",
         "sentence": "Ata ___ nga Kosova.",
         "en": "They are from Kosovo.",
-        "options": ["janë", "jemi", "është"],
+        "options": [
+          "janë",
+          "jemi",
+          "është"
+        ],
         "answer": 0,
         "explain": "Ata (they) takes janë. Jemi belongs to ne (we) and është to ai/ajo (he/she)."
       },
@@ -801,7 +1655,11 @@
         "type": "mcq",
         "prompt": "Who would you say this to?",
         "sq": "Si quheni?",
-        "options": ["A close friend", "A small child", "An older stranger"],
+        "options": [
+          "A close friend",
+          "A small child",
+          "An older stranger"
+        ],
         "answer": 2,
         "explain": "Quheni is the ju form, the polite “you”. To a friend or a child you would use ti: Si quhesh?"
       },
@@ -809,7 +1667,11 @@
         "type": "fill",
         "sentence": "Teuta është ___.",
         "en": "Teuta is a student.",
-        "options": ["student", "studente", "mësues"],
+        "options": [
+          "student",
+          "studente",
+          "mësues"
+        ],
         "answer": 1,
         "explain": "Teuta is a woman, so the job takes -e: studente. Student is the man's form, and mësues means teacher."
       },
@@ -823,14 +1685,22 @@
         "type": "fill",
         "sentence": "Edhe ___ është inxhiniere.",
         "en": "She is an engineer too.",
-        "options": ["ai", "ato", "ajo"],
+        "options": [
+          "ai",
+          "ato",
+          "ajo"
+        ],
         "answer": 2,
         "explain": "Inxhiniere ends in -e, the woman's form, and është is the form for one person, so the “who” word is ajo (she). Ai would need inxhinier, and ato (they) would need janë."
       },
       {
         "type": "mcq",
         "prompt": "Tom is a man from England. Which sentence is right?",
-        "options": ["Tom është angleze.", "Tom është anglez.", "Tom është Anglia."],
+        "options": [
+          "Tom është angleze.",
+          "Tom është anglez.",
+          "Tom është Anglia."
+        ],
         "answer": 1,
         "explain": "For a man you use the form without -e: anglez. Angleze is for a woman, and Anglia is the country itself."
       },
@@ -838,7 +1708,11 @@
         "type": "fill",
         "sentence": "Nuk jam italian, ___ belg.",
         "en": "I am not Italian, but Belgian.",
-        "options": ["por", "apo", "a"],
+        "options": [
+          "por",
+          "apo",
+          "a"
+        ],
         "answer": 0,
         "explain": "“But” is por. Apo means “or” in a question, and a starts a yes/no question."
       },
@@ -852,7 +1726,11 @@
         "type": "mcq",
         "prompt": "Besa is a teacher, not a doctor. Answer the question.",
         "sq": "A është Besa mjeke?",
-        "options": ["Jo, nuk është mjeke.", "Po, është mjeke.", "Jo, nuk jam mjeke."],
+        "options": [
+          "Jo, nuk është mjeke.",
+          "Po, është mjeke.",
+          "Jo, nuk jam mjeke."
+        ],
         "answer": 0,
         "explain": "The answer is no (jo), and “is not” is nuk është, because we talk about Besa (ajo). Nuk jam would mean “I am not”."
       },
@@ -867,7 +1745,11 @@
         "direction": "sq2en",
         "prompt": "Ne nuk jemi nga Italia.",
         "answer": "We are not from Italy",
-        "distractors": ["They", "is", "Germany"],
+        "distractors": [
+          "They",
+          "is",
+          "Germany"
+        ],
         "explain": "Ne jemi = we are; nuk before the verb makes it “are not”; nga Italia = from Italy."
       },
       {
@@ -875,7 +1757,11 @@
         "direction": "en2sq",
         "prompt": "She is a teacher.",
         "answer": "Ajo është mësuese",
-        "distractors": ["Ai", "mësues", "jam"],
+        "distractors": [
+          "Ai",
+          "mësues",
+          "jam"
+        ],
         "explain": "She = ajo, with the verb form është. A woman needs the form with -e: mësuese. There is no word for “a”."
       },
       {
@@ -883,21 +1769,32 @@
         "direction": "en2sq",
         "prompt": "What is your name? (informal)",
         "answer": "Si quhesh",
-        "distractors": ["quhem", "quheni", "nga"],
+        "distractors": [
+          "quhem",
+          "quheni",
+          "nga"
+        ],
         "explain": "Albanian asks “How are you called?”: si + the ti form quhesh. Quheni would be the polite ju form."
       },
       {
         "type": "type",
         "direction": "en2sq",
         "prompt": "Where are you from? (formal)",
-        "answers": ["Nga jeni", "Nga jeni ju", "Ju nga jeni"],
+        "answers": [
+          "Nga jeni",
+          "Nga jeni ju",
+          "Ju nga jeni"
+        ],
         "explain": "Nga (from where) comes first, then the verb. Formal “you” is ju, so the verb is jeni."
       },
       {
         "type": "type",
         "direction": "en2sq",
         "prompt": "I am a doctor. (a woman speaking)",
-        "answers": ["Jam mjeke", "Unë jam mjeke"],
+        "answers": [
+          "Jam mjeke",
+          "Unë jam mjeke"
+        ],
         "explain": "A woman uses the form with -e: mjeke. No word for “a”, and unë can be dropped because jam already means “I am”."
       }
     ]

@@ -122,6 +122,7 @@ If the device has no Albanian voice (`audio.canSpeak()` false) `listen` exercise
 Rules:
 - `mcq`/`fill`: 3 or 4 options, `answer` is the 0-based index, **exactly one option may be correct**. Vary the position of the right answer.
 - `bank`: `direction` `en2sq` or `sq2en`; `prompt` is in the source language, `answer` in the target language **without final punctuation**; tokens are split on spaces. 2–4 `distractors` (single words) that must not allow a second correct sentence.
+- `bank` may carry `"alts": ["…"]`: other word orders of the same tokens that are equally correct; the checker accepts them.
 - `type`: `answers` lists every reasonable correct translation (with and without the subject pronoun, common synonyms). Checking ignores case, final punctuation and missing ë/ç diacritics. Keep typed answers short (≤ 5 words).
 - `fill`: exactly one `___` in `sentence`.
 - `match`: 4 or 5 pairs, all `sq` and all `en` distinct.

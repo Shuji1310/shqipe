@@ -2,7 +2,7 @@
 import * as store from '../store.js';
 import { getLesson, getUnit, units, unitIndex } from '../content.js';
 import { h, clear, mascot, mdEl, ruleSection, ruleTip, ruleCard, sheet, stars, toast, confetti, speakerButton, safeColor, inkOn, scrollBehavior } from '../ui.js';
-import { runSession } from '../exercises.js';
+import { runSession, setHints } from '../exercises.js';
 import { sfx, canSpeak, voiceNotice, stopSpeaking, speak } from '../audio.js';
 import { promptText } from '../check.js';
 import { navigate, leaveTo } from '../main.js';
@@ -285,6 +285,7 @@ function checkpointResults(container, { unit, result, outcome }) {
 export const checkpointScreen = {
   tabbar: false,
   render(container, params) {
+    setHints(false); // a checkpoint is a test: no word hints
     const unit = getUnit(params.id);
     const list = unit && !unit.missing && unit.checkpoint && Array.isArray(unit.checkpoint.exercises) ? unit.checkpoint.exercises : [];
     if (!list.length) return blocked(container, 'No checkpoint here yet', 'This stop is still being mapped.', '#/');
@@ -327,6 +328,7 @@ export const checkpointScreen = {
   },
   canLeave: () => (active ? active.canLeave() : true),
   destroy() {
+    setHints(true);
     if (active) { active.destroy(); active = null; }
   },
 };

@@ -1,6 +1,6 @@
 // Loads the course JSON. Missing or broken unit files become "coming soon" placeholders.
 import { attachContent } from './store.js';
-import { buildLexicon, setLexicon } from './check.js';
+import { buildLexicon, setLexicon, buildGlossary, setGlossary } from './check.js';
 
 // The 12 stops of the trip — used for the map when a unit file is not there yet.
 const PLACES = [
@@ -63,6 +63,7 @@ export function loadCourse() {
       course = { units };
       attachContent(course);
       setLexicon(buildLexicon(units));
+      setGlossary(buildGlossary(units));
       return course;
     })();
   }

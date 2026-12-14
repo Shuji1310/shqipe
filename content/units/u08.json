@@ -139,57 +139,57 @@
         {
           "sq": "shkoj",
           "en": "to go (I go)",
-          "pron": "shkoy"
+          "pron": "SHKOHY"
         },
         {
           "sq": "ku",
           "en": "where",
-          "pron": "koo"
+          "pron": "KOO"
         },
         {
           "sq": "në",
           "en": "in, at, to",
-          "pron": "nuh"
+          "pron": "NUH"
         },
         {
           "sq": "plazh",
           "en": "beach",
           "gender": "m",
-          "pron": "plahzh",
+          "pron": "PLAHZH",
           "emoji": "🏖️"
         },
         {
           "sq": "det",
           "en": "sea",
           "gender": "m",
-          "pron": "det",
+          "pron": "DEHT",
           "emoji": "🌊"
         },
         {
           "sq": "qendër",
           "en": "centre",
           "gender": "f",
-          "pron": "CHEN-duhr",
+          "pron": "CHEHN-duhr",
           "emoji": "📍"
         },
         {
           "sq": "hotel",
           "en": "hotel",
           "gender": "m",
-          "pron": "ho-TEL",
+          "pron": "hoh-TEHL",
           "emoji": "🏨"
         },
         {
           "sq": "qytet",
           "en": "city, town",
           "gender": "m",
-          "pron": "chew-TET",
+          "pron": "chü-TEHT",
           "emoji": "🏙️"
         },
         {
           "sq": "sot",
           "en": "today",
-          "pron": "sot"
+          "pron": "SOHT"
         }
       ],
       "exercises": [
@@ -503,23 +503,23 @@
         {
           "sq": "udhëtoj",
           "en": "to travel (I travel)",
-          "pron": "oo-thuh-TOY",
+          "pron": "oo-dhuh-TOHY",
           "note": "dh sounds like th in 'this'"
         },
         {
           "sq": "marr",
           "en": "to take (I take)",
-          "pron": "mahrr"
+          "pron": "MAHRR"
         },
         {
           "sq": "me",
           "en": "with, by",
-          "pron": "meh"
+          "pron": "MEH"
         },
         {
           "sq": "për",
           "en": "for, to (a destination)",
-          "pron": "puhr"
+          "pron": "PUHR"
         },
         {
           "sq": "autobus",
@@ -532,7 +532,7 @@
           "sq": "tren",
           "en": "train",
           "gender": "m",
-          "pron": "tren",
+          "pron": "TREHN",
           "emoji": "🚆"
         },
         {
@@ -857,22 +857,22 @@
         {
           "sq": "vij",
           "en": "to come (I come)",
-          "pron": "veey"
+          "pron": "VEEY"
         },
         {
           "sq": "nga",
           "en": "from",
-          "pron": "ngah"
+          "pron": "NGAH"
         },
         {
           "sq": "te",
           "en": "to, at (a person or a spot)",
-          "pron": "teh"
+          "pron": "TEH"
         },
         {
           "sq": "tek",
           "en": "to, at (same as te)",
-          "pron": "tek"
+          "pron": "TEHK"
         },
         {
           "sq": "Shqipëria",
@@ -892,21 +892,21 @@
           "sq": "aeroport",
           "en": "airport",
           "gender": "m",
-          "pron": "ah-eh-roh-PORT",
+          "pron": "ah-eh-roh-POHRT",
           "emoji": "🛫"
         },
         {
           "sq": "mjek",
           "en": "doctor",
           "gender": "m",
-          "pron": "myek",
+          "pron": "MYEHK",
           "emoji": "🩺"
         },
         {
           "sq": "mik",
           "en": "friend (male)",
           "gender": "m",
-          "pron": "meek",
+          "pron": "MEEK",
           "emoji": "🤝"
         }
       ],
@@ -1230,7 +1230,7 @@
         {
           "sq": "drejt",
           "en": "straight, straight ahead",
-          "pron": "dreyt",
+          "pron": "DREHYT",
           "emoji": "⬆️"
         },
         {
@@ -1241,7 +1241,7 @@
         {
           "sq": "larg",
           "en": "far, far away",
-          "pron": "lahrg"
+          "pron": "LAHRG"
         },
         {
           "sq": "këtu",
@@ -1251,7 +1251,7 @@
         {
           "sq": "atje",
           "en": "there",
-          "pron": "aht-YEH"
+          "pron": "ah-TYEH"
         },
         {
           "sq": "rrugë",

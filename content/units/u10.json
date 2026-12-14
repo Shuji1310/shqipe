@@ -24,12 +24,37 @@
             "heading": "One thing or several things?",
             "body": "Because the thing you like is the boss, the verb follows **the thing**, not the person.\n\nOne thing → **pëlqen**. Several things → **pëlqejnë**.\n\nThe thing you like normally takes its “the” form: *kafja*, *muzika*, *librat* — even when English just says “coffee”, “music”, “books”.",
             "table": {
-              "headers": ["Thing liked", "Verb", "Example", "Meaning"],
+              "headers": [
+                "Thing liked",
+                "Verb",
+                "Example",
+                "Meaning"
+              ],
               "rows": [
-                ["one thing", "pëlqen", "Më pëlqen kafja.", "I like coffee."],
-                ["one thing", "pëlqen", "Më pëlqen fustani.", "I like the dress."],
-                ["several things", "pëlqejnë", "Më pëlqejnë librat.", "I like the books."],
-                ["several things", "pëlqejnë", "Më pëlqejnë këpucët.", "I like the shoes."]
+                [
+                  "one thing",
+                  "pëlqen",
+                  "Më pëlqen kafja.",
+                  "I like coffee."
+                ],
+                [
+                  "one thing",
+                  "pëlqen",
+                  "Më pëlqen fustani.",
+                  "I like the dress."
+                ],
+                [
+                  "several things",
+                  "pëlqejnë",
+                  "Më pëlqejnë librat.",
+                  "I like the books."
+                ],
+                [
+                  "several things",
+                  "pëlqejnë",
+                  "Më pëlqejnë këpucët.",
+                  "I like the shoes."
+                ]
               ]
             }
           },
@@ -37,55 +62,162 @@
             "heading": "Who likes it? më, të, i",
             "body": "To change the person, change only the little word in front. The verb does **not** change for the person.\n\n**i** is the same for “he” and “she”.",
             "table": {
-              "headers": ["Little word", "Means", "Example", "Meaning"],
+              "headers": [
+                "Little word",
+                "Means",
+                "Example",
+                "Meaning"
+              ],
               "rows": [
-                ["më", "to me", "Më pëlqen muzika.", "I like music."],
-                ["të", "to you (one friend)", "Të pëlqen muzika.", "You like music."],
-                ["i", "to him / to her", "I pëlqen muzika.", "He likes music. / She likes music."]
+                [
+                  "më",
+                  "to me",
+                  "Më pëlqen muzika.",
+                  "I like music."
+                ],
+                [
+                  "të",
+                  "to you (one friend)",
+                  "Të pëlqen muzika.",
+                  "You like music."
+                ],
+                [
+                  "i",
+                  "to him / to her",
+                  "I pëlqen muzika.",
+                  "He likes music. / She likes music."
+                ]
               ]
             },
             "examples": [
-              { "sq": "Të pëlqen dyqani?", "en": "Do you like the shop?", "note": "A question: just raise your voice, or start with A: A të pëlqen dyqani?" },
-              { "sq": "I pëlqejnë këmishat.", "en": "He / She likes the shirts.", "note": "several shirts → pëlqejnë" },
-              { "sq": "Nuk më pëlqen fustani.", "en": "I don't like the dress.", "note": "nuk comes first, then the little word, then the verb" }
+              {
+                "sq": "Të pëlqen dyqani?",
+                "en": "Do you like the shop?",
+                "note": "A question: just raise your voice, or start with A: A të pëlqen dyqani?"
+              },
+              {
+                "sq": "I pëlqejnë këmishat.",
+                "en": "He / She likes the shirts.",
+                "note": "several shirts → pëlqejnë"
+              },
+              {
+                "sq": "Nuk më pëlqen fustani.",
+                "en": "I don't like the dress.",
+                "note": "nuk comes first, then the little word, then the verb"
+              }
             ]
           }
         ],
         "tip": "Typical mistake: copying English word for word and saying “Unë pëlqen kafe”. Say **Më pëlqen kafja**. And choose pëlqen or pëlqejnë by counting the THINGS, not the people: Më pëlqen libri (one book), Më pëlqejnë librat (several books). You will also hear Mua më pëlqen… — mua only adds stress, like “Me, I like…”."
       },
       "vocab": [
-        { "sq": "më pëlqen", "en": "I like (one thing)", "pron": "muh puhl-CHEN", "emoji": "❤️", "note": "word for word: “to me pleases”" },
-        { "sq": "më pëlqejnë", "en": "I like (several things)", "pron": "muh puhl-CHEY-nuh", "emoji": "💕" },
-        { "sq": "muzikë", "en": "music", "gender": "f", "pron": "moo-ZEE-kuh", "emoji": "🎵", "note": "the music: muzika" },
-        { "sq": "dyqan", "en": "shop", "gender": "m", "pron": "dew-CHAHN (y like French u)", "emoji": "🏪", "note": "the shop: dyqani" },
-        { "sq": "këmishë", "en": "shirt", "gender": "f", "pron": "kuh-MEE-shuh", "emoji": "👔", "note": "the shirt: këmisha; the shirts: këmishat" },
-        { "sq": "fustan", "en": "dress", "gender": "m", "pron": "foos-TAHN", "emoji": "👗", "note": "the dress: fustani; the dresses: fustanet" },
-        { "sq": "këpucë", "en": "shoe", "gender": "f", "pron": "kuh-POO-tsuh", "emoji": "👟", "note": "the shoe: këpuca; the shoes: këpucët" },
-        { "sq": "librat", "en": "the books", "pron": "LEE-braht", "emoji": "📚", "note": "plural “the” form of libër" }
+        {
+          "sq": "më pëlqen",
+          "en": "I like (one thing)",
+          "pron": "muh puhl-CHEHN",
+          "emoji": "❤️",
+          "note": "word for word: “to me pleases”"
+        },
+        {
+          "sq": "më pëlqejnë",
+          "en": "I like (several things)",
+          "pron": "muh puhl-CHEHY-nuh",
+          "emoji": "💕"
+        },
+        {
+          "sq": "muzikë",
+          "en": "music",
+          "gender": "f",
+          "pron": "moo-ZEE-kuh",
+          "emoji": "🎵",
+          "note": "the music: muzika"
+        },
+        {
+          "sq": "dyqan",
+          "en": "shop",
+          "gender": "m",
+          "pron": "dü-CHAHN",
+          "emoji": "🏪",
+          "note": "the shop: dyqani"
+        },
+        {
+          "sq": "këmishë",
+          "en": "shirt",
+          "gender": "f",
+          "pron": "kuh-MEE-shuh",
+          "emoji": "👔",
+          "note": "the shirt: këmisha; the shirts: këmishat"
+        },
+        {
+          "sq": "fustan",
+          "en": "dress",
+          "gender": "m",
+          "pron": "foos-TAHN",
+          "emoji": "👗",
+          "note": "the dress: fustani; the dresses: fustanet"
+        },
+        {
+          "sq": "këpucë",
+          "en": "shoe",
+          "gender": "f",
+          "pron": "kuh-POO-tsuh",
+          "emoji": "👟",
+          "note": "the shoe: këpuca; the shoes: këpucët"
+        },
+        {
+          "sq": "librat",
+          "en": "the books",
+          "pron": "LEE-braht",
+          "emoji": "📚",
+          "note": "plural “the” form of libër"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "What does this sentence mean?",
           "sq": "Më pëlqen kafja.",
-          "options": ["You like coffee.", "I like coffee.", "He likes coffee."],
+          "options": [
+            "You like coffee.",
+            "I like coffee.",
+            "He likes coffee."
+          ],
           "answer": 1,
           "explain": "Më means “to me”, so “Coffee pleases me” = I like coffee. “You” would be të and “he” would be i."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "dyqan", "en": "shop" },
-            { "sq": "këmishë", "en": "shirt" },
-            { "sq": "fustan", "en": "dress" },
-            { "sq": "këpucë", "en": "shoe" },
-            { "sq": "muzikë", "en": "music" }
+            {
+              "sq": "dyqan",
+              "en": "shop"
+            },
+            {
+              "sq": "këmishë",
+              "en": "shirt"
+            },
+            {
+              "sq": "fustan",
+              "en": "dress"
+            },
+            {
+              "sq": "këpucë",
+              "en": "shoe"
+            },
+            {
+              "sq": "muzikë",
+              "en": "music"
+            }
           ]
         },
         {
           "type": "mcq",
           "prompt": "You ask one friend what he likes. Which little word means “to you”?",
-          "options": ["më", "i", "të"],
+          "options": [
+            "më",
+            "i",
+            "të"
+          ],
           "answer": 2,
           "explain": "të = to you (one friend). më = to me, i = to him / to her."
         },
@@ -93,7 +225,11 @@
           "type": "fill",
           "sentence": "Më ___ muzika.",
           "en": "I like music.",
-          "options": ["pëlqen", "pëlqejnë", "pëlqej"],
+          "options": [
+            "pëlqen",
+            "pëlqejnë",
+            "pëlqej"
+          ],
           "answer": 0,
           "explain": "Muzika (the “the” form of muzikë) is one thing, so the verb is pëlqen. The verb follows the thing liked, not the person."
         },
@@ -101,7 +237,11 @@
           "type": "fill",
           "sentence": "Më ___ këpucët.",
           "en": "I like the shoes.",
-          "options": ["pëlqej", "pëlqen", "pëlqejnë"],
+          "options": [
+            "pëlqej",
+            "pëlqen",
+            "pëlqejnë"
+          ],
           "answer": 2,
           "explain": "Këpucët (the shoes) are several things, so the verb must be plural: pëlqejnë."
         },
@@ -114,7 +254,11 @@
         {
           "type": "mcq",
           "prompt": "Arta sees a dress. How do you say “She likes the dress”?",
-          "options": ["I pëlqen fustani.", "Të pëlqen fustani.", "I pëlqejnë fustani."],
+          "options": [
+            "I pëlqen fustani.",
+            "Të pëlqen fustani.",
+            "I pëlqejnë fustani."
+          ],
           "answer": 0,
           "explain": "i = to her (or to him). Fustani is one dress, so the verb is pëlqen, not pëlqejnë."
         },
@@ -128,7 +272,11 @@
           "type": "fill",
           "sentence": "___ pëlqen dyqani?",
           "en": "Do you like the shop? (to a friend)",
-          "options": ["Më", "I", "Të"],
+          "options": [
+            "Më",
+            "I",
+            "Të"
+          ],
           "answer": 2,
           "explain": "You are asking a friend, so you need të = to you. Më would be “to me”, I would be “to him/her”."
         },
@@ -136,7 +284,11 @@
           "type": "fill",
           "sentence": "Nuk ___ pëlqen kjo këmishë.",
           "en": "He doesn't like this shirt.",
-          "options": ["i", "më", "të"],
+          "options": [
+            "i",
+            "më",
+            "të"
+          ],
           "answer": 0,
           "explain": "“He” needs the little word i (to him). The order is nuk + little word + verb: Nuk i pëlqen."
         },
@@ -145,7 +297,11 @@
           "direction": "sq2en",
           "prompt": "Më pëlqejnë këmishat.",
           "answer": "I like the shirts",
-          "distractors": ["shirt", "likes", "He"],
+          "distractors": [
+            "shirt",
+            "likes",
+            "He"
+          ],
           "explain": "Më = to me, so “I like”. Pëlqejnë and këmishat are both plural: several shirts."
         },
         {
@@ -153,21 +309,39 @@
           "direction": "en2sq",
           "prompt": "She likes the shoes.",
           "answer": "I pëlqejnë këpucët",
-          "distractors": ["pëlqen", "Më", "këpuca"],
+          "alts": [
+            "këpucët I pëlqejnë"
+          ],
+          "distractors": [
+            "pëlqen",
+            "Më",
+            "këpuca"
+          ],
           "explain": "“She” is the little word i. The shoes are several things, so the verb is pëlqejnë and the noun is the plural këpucët."
         },
         {
           "type": "type",
           "direction": "sq2en",
           "prompt": "Nuk më pëlqen dyqani.",
-          "answers": ["I don't like the shop", "I do not like the shop", "I dont like the shop", "I don't like the store", "I do not like the store", "I dont like the store"],
+          "answers": [
+            "I don't like the shop",
+            "I do not like the shop",
+            "I dont like the shop",
+            "I don't like the store",
+            "I do not like the store",
+            "I dont like the store"
+          ],
           "explain": "Nuk makes it negative, më = to me, and dyqani is “the shop”: the shop does not please me."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I like the dress.",
-          "answers": ["Më pëlqen fustani", "Mua më pëlqen fustani", "Fustani më pëlqen"],
+          "answers": [
+            "Më pëlqen fustani",
+            "Mua më pëlqen fustani",
+            "Fustani më pëlqen"
+          ],
           "explain": "Start with më (to me). One dress → pëlqen. The thing liked takes its “the” form: fustani."
         }
       ]
@@ -184,95 +358,277 @@
             "heading": "The full set of “to someone” words",
             "body": "The verb still follows the thing liked: **pëlqen** for one thing, **pëlqejnë** for several.",
             "table": {
-              "headers": ["Little word", "Means", "Example", "Meaning"],
+              "headers": [
+                "Little word",
+                "Means",
+                "Example",
+                "Meaning"
+              ],
               "rows": [
-                ["më", "to me", "Më pëlqen tregu.", "I like the market."],
-                ["të", "to you (a friend)", "Të pëlqen tregu.", "You like the market."],
-                ["i", "to him / to her", "I pëlqen tregu.", "He / She likes the market."],
-                ["na", "to us", "Na pëlqen tregu.", "We like the market."],
-                ["ju", "to you (polite / several)", "Ju pëlqen tregu.", "You like the market."],
-                ["u", "to them", "U pëlqen tregu.", "They like the market."]
+                [
+                  "më",
+                  "to me",
+                  "Më pëlqen tregu.",
+                  "I like the market."
+                ],
+                [
+                  "të",
+                  "to you (a friend)",
+                  "Të pëlqen tregu.",
+                  "You like the market."
+                ],
+                [
+                  "i",
+                  "to him / to her",
+                  "I pëlqen tregu.",
+                  "He / She likes the market."
+                ],
+                [
+                  "na",
+                  "to us",
+                  "Na pëlqen tregu.",
+                  "We like the market."
+                ],
+                [
+                  "ju",
+                  "to you (polite / several)",
+                  "Ju pëlqen tregu.",
+                  "You like the market."
+                ],
+                [
+                  "u",
+                  "to them",
+                  "U pëlqen tregu.",
+                  "They like the market."
+                ]
               ]
             },
             "examples": [
-              { "sq": "Ju pëlqejnë këpucët?", "en": "Do you like the shoes?", "note": "said politely, for example by a seller" },
-              { "sq": "U pëlqen muzika.", "en": "They like the music." }
+              {
+                "sq": "Ju pëlqejnë këpucët?",
+                "en": "Do you like the shoes?",
+                "note": "said politely, for example by a seller"
+              },
+              {
+                "sq": "U pëlqen muzika.",
+                "en": "They like the music."
+              }
             ]
           },
           {
             "heading": "Asking the price",
             "body": "**Sa kushton?** = How much does it cost? For several things say **Sa kushtojnë?** The answer uses the same verb: *Kushton dhjetë euro.*\n\n**i shtrenjtë** (expensive) and **i lirë** (cheap) work like the describing words from Vlorë: the little word in front changes with the noun.\n\nMoney is **para**. In Albania people pay in **lekë**; in Kosovo, and so in Prizren, in **euro**.",
             "table": {
-              "headers": ["Noun", "expensive", "cheap"],
+              "headers": [
+                "Noun",
+                "expensive",
+                "cheap"
+              ],
               "rows": [
-                ["fustani (masculine)", "i shtrenjtë", "i lirë"],
-                ["këmisha (feminine)", "e shtrenjtë", "e lirë"],
-                ["librat (masc. plural)", "të shtrenjtë", "të lirë"],
-                ["këpucët (fem. plural)", "të shtrenjta", "të lira"]
+                [
+                  "fustani (masculine)",
+                  "i shtrenjtë",
+                  "i lirë"
+                ],
+                [
+                  "këmisha (feminine)",
+                  "e shtrenjtë",
+                  "e lirë"
+                ],
+                [
+                  "librat (masc. plural)",
+                  "të shtrenjtë",
+                  "të lirë"
+                ],
+                [
+                  "këpucët (fem. plural)",
+                  "të shtrenjta",
+                  "të lira"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Sa kushton fustani?", "en": "How much does the dress cost?" },
-              { "sq": "Sa kushtojnë këpucët?", "en": "How much do the shoes cost?" },
-              { "sq": "Çmimi është i mirë.", "en": "The price is good." },
-              { "sq": "Nuk kam para.", "en": "I have no money." }
+              {
+                "sq": "Sa kushton fustani?",
+                "en": "How much does the dress cost?"
+              },
+              {
+                "sq": "Sa kushtojnë këpucët?",
+                "en": "How much do the shoes cost?"
+              },
+              {
+                "sq": "Çmimi është i mirë.",
+                "en": "The price is good."
+              },
+              {
+                "sq": "Nuk kam para.",
+                "en": "I have no money."
+              }
             ]
           },
           {
             "heading": "Blej — to buy",
             "body": "**Blej** is a -j verb and takes the same endings as the ones you met in Korçë. One surprise: in the *ju* form the **e** becomes **i**: **blini**.",
             "table": {
-              "headers": ["Person", "blej", "Meaning"],
+              "headers": [
+                "Person",
+                "blej",
+                "Meaning"
+              ],
               "rows": [
-                ["unë", "blej", "I buy"],
-                ["ti", "blen", "you buy"],
-                ["ai / ajo", "blen", "he / she buys"],
-                ["ne", "blejmë", "we buy"],
-                ["ju", "blini", "you buy (polite / several)"],
-                ["ata / ato", "blejnë", "they buy"]
+                [
+                  "unë",
+                  "blej",
+                  "I buy"
+                ],
+                [
+                  "ti",
+                  "blen",
+                  "you buy"
+                ],
+                [
+                  "ai / ajo",
+                  "blen",
+                  "he / she buys"
+                ],
+                [
+                  "ne",
+                  "blejmë",
+                  "we buy"
+                ],
+                [
+                  "ju",
+                  "blini",
+                  "you buy (polite / several)"
+                ],
+                [
+                  "ata / ato",
+                  "blejnë",
+                  "they buy"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Blej një këmishë në treg.", "en": "I buy a shirt at the market." }
+              {
+                "sq": "Blej një këmishë në treg.",
+                "en": "I buy a shirt at the market."
+              }
             ]
           }
         ],
         "tip": "Typical mistake: mixing up the little words with the “doer” words. In Ju pëlqen tregu the word ju means “to you” — the market is the doer. And u (to them) has nothing to do with unë (I): U pëlqen = THEY like."
       },
       "vocab": [
-        { "sq": "treg", "en": "market", "gender": "m", "pron": "TREG", "emoji": "🧺", "note": "the market: tregu" },
-        { "sq": "çmim", "en": "price", "gender": "m", "pron": "CHMEEM", "emoji": "🏷️", "note": "the price: çmimi" },
-        { "sq": "Sa kushton?", "en": "How much does it cost?", "pron": "sah koosh-TOHN", "emoji": "❓", "note": "several things: Sa kushtojnë?" },
-        { "sq": "i shtrenjtë", "en": "expensive", "pron": "ee SHTRENY-tuh", "emoji": "💎", "note": "feminine: e shtrenjtë" },
-        { "sq": "i lirë", "en": "cheap", "pron": "ee LEE-ruh", "emoji": "🪙", "note": "feminine: e lirë" },
-        { "sq": "para", "en": "money", "gender": "f", "pron": "pa-RAH", "emoji": "💰" },
-        { "sq": "lekë", "en": "lek (Albania's money)", "pron": "LEK-uh", "emoji": "💵", "note": "one lek, two lekë" },
-        { "sq": "euro", "en": "euro (the money used in Kosovo)", "pron": "EH-oo-ro", "emoji": "💶" },
-        { "sq": "blej", "en": "to buy (I buy)", "pron": "BLAY", "emoji": "🛒" }
+        {
+          "sq": "treg",
+          "en": "market",
+          "gender": "m",
+          "pron": "TREHG",
+          "emoji": "🧺",
+          "note": "the market: tregu"
+        },
+        {
+          "sq": "çmim",
+          "en": "price",
+          "gender": "m",
+          "pron": "CHMEEM",
+          "emoji": "🏷️",
+          "note": "the price: çmimi"
+        },
+        {
+          "sq": "Sa kushton?",
+          "en": "How much does it cost?",
+          "pron": "SAH koosh-TOHN",
+          "emoji": "❓",
+          "note": "several things: Sa kushtojnë?"
+        },
+        {
+          "sq": "i shtrenjtë",
+          "en": "expensive",
+          "pron": "ee SHTREHNY-tuh",
+          "emoji": "💎",
+          "note": "feminine: e shtrenjtë"
+        },
+        {
+          "sq": "i lirë",
+          "en": "cheap",
+          "pron": "ee LEE-ruh",
+          "emoji": "🪙",
+          "note": "feminine: e lirë"
+        },
+        {
+          "sq": "para",
+          "en": "money",
+          "gender": "f",
+          "pron": "pah-RAH",
+          "emoji": "💰"
+        },
+        {
+          "sq": "lekë",
+          "en": "lek (Albania's money)",
+          "pron": "LEH-kuh",
+          "emoji": "💵",
+          "note": "one lek, two lekë"
+        },
+        {
+          "sq": "euro",
+          "en": "euro (the money used in Kosovo)",
+          "pron": "EH-oo-roh",
+          "emoji": "💶"
+        },
+        {
+          "sq": "blej",
+          "en": "to buy (I buy)",
+          "pron": "BLEHY",
+          "emoji": "🛒"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "You want to know a price. What do you ask?",
-          "options": ["Sa kushton?", "Si je?", "Sa është ora?"],
+          "options": [
+            "Sa kushton?",
+            "Si je?",
+            "Sa është ora?"
+          ],
           "answer": 0,
           "explain": "Sa kushton? = How much does it cost? Si je? asks how someone is, and Sa është ora? asks the time."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "treg", "en": "market" },
-            { "sq": "çmim", "en": "price" },
-            { "sq": "para", "en": "money" },
-            { "sq": "i lirë", "en": "cheap" },
-            { "sq": "i shtrenjtë", "en": "expensive" }
+            {
+              "sq": "treg",
+              "en": "market"
+            },
+            {
+              "sq": "çmim",
+              "en": "price"
+            },
+            {
+              "sq": "para",
+              "en": "money"
+            },
+            {
+              "sq": "i lirë",
+              "en": "cheap"
+            },
+            {
+              "sq": "i shtrenjtë",
+              "en": "expensive"
+            }
           ]
         },
         {
           "type": "mcq",
           "prompt": "What does this sentence mean?",
           "sq": "Na pëlqen tregu.",
-          "options": ["They like the market.", "You like the market.", "We like the market."],
+          "options": [
+            "They like the market.",
+            "You like the market.",
+            "We like the market."
+          ],
           "answer": 2,
           "explain": "na = to us, so “the market pleases us” = We like the market. “They” would be u and “you” would be të or ju."
         },
@@ -280,7 +636,11 @@
           "type": "fill",
           "sentence": "Ne ___ mollë në treg.",
           "en": "We buy apples at the market.",
-          "options": ["blej", "blejmë", "blini"],
+          "options": [
+            "blej",
+            "blejmë",
+            "blini"
+          ],
           "answer": 1,
           "explain": "With ne (we) the verb blej takes the ending -më: blejmë. Blej is for unë and blini for ju."
         },
@@ -294,14 +654,22 @@
           "type": "fill",
           "sentence": "Fustani është ___.",
           "en": "The dress is expensive.",
-          "options": ["e shtrenjtë", "i shtrenjtë", "të shtrenjta"],
+          "options": [
+            "e shtrenjtë",
+            "i shtrenjtë",
+            "të shtrenjta"
+          ],
           "answer": 1,
           "explain": "Fustani is masculine and one thing, so the little word in front of the describing word is i: i shtrenjtë."
         },
         {
           "type": "mcq",
           "prompt": "You point at a pair of shoes (këpucët). How do you ask the price?",
-          "options": ["Sa kushton këpucët?", "Sa kushtojnë këpucët?", "Sa kushtoj këpucët?"],
+          "options": [
+            "Sa kushton këpucët?",
+            "Sa kushtojnë këpucët?",
+            "Sa kushtoj këpucët?"
+          ],
           "answer": 1,
           "explain": "Këpucët is plural, so the verb must be plural too: kushtojnë. Kushton is only for one thing."
         },
@@ -315,7 +683,11 @@
           "type": "fill",
           "sentence": "___ pëlqen muzika.",
           "en": "They like the music.",
-          "options": ["U", "Na", "Ju"],
+          "options": [
+            "U",
+            "Na",
+            "Ju"
+          ],
           "answer": 0,
           "explain": "u = to them. Na would mean “we like” and Ju “you like”."
         },
@@ -323,7 +695,11 @@
           "type": "fill",
           "sentence": "Në Tiranë një kafe kushton njëqind ___.",
           "en": "In Tirana a coffee costs one hundred lek.",
-          "options": ["lekë", "para", "çmim"],
+          "options": [
+            "lekë",
+            "para",
+            "çmim"
+          ],
           "answer": 0,
           "explain": "Lekë is the name of Albania's money, used after a number. Para means money in general and çmim means price."
         },
@@ -332,7 +708,11 @@
           "direction": "sq2en",
           "prompt": "Fustani i lirë kushton dhjetë euro.",
           "answer": "The cheap dress costs ten euros",
-          "distractors": ["expensive", "shirt", "five"],
+          "distractors": [
+            "expensive",
+            "shirt",
+            "five"
+          ],
           "explain": "i lirë = cheap (the opposite is i shtrenjtë), kushton = costs, dhjetë = ten."
         },
         {
@@ -340,21 +720,36 @@
           "direction": "en2sq",
           "prompt": "Do you like the shoes? (polite)",
           "answer": "Ju pëlqejnë këpucët",
-          "distractors": ["U", "pëlqen", "këpuca"],
+          "distractors": [
+            "U",
+            "pëlqen",
+            "këpuca"
+          ],
           "explain": "Polite “you like” = it pleases you: ju. The shoes are several things, so the verb is pëlqejnë and the noun is the plural këpucët."
         },
         {
           "type": "type",
           "direction": "sq2en",
           "prompt": "Nuk kam para.",
-          "answers": ["I don't have money", "I do not have money", "I dont have money", "I have no money", "I don't have any money", "I do not have any money", "I dont have any money"],
+          "answers": [
+            "I don't have money",
+            "I do not have money",
+            "I dont have money",
+            "I have no money",
+            "I don't have any money",
+            "I do not have any money",
+            "I dont have any money"
+          ],
           "explain": "Nuk kam = I don't have, and para = money."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I buy a shirt.",
-          "answers": ["Blej një këmishë", "Unë blej një këmishë"],
+          "answers": [
+            "Blej një këmishë",
+            "Unë blej një këmishë"
+          ],
           "explain": "The unë form of the verb is blej. “A shirt” is një këmishë; unë can be left out because the verb already shows who."
         }
       ]
@@ -371,34 +766,110 @@
             "heading": "Jap — to give",
             "body": "**Jap** is a little irregular: the **a** becomes **e** in the *ti*, *ai/ajo* and *ju* forms.\n\nTo ask for something, put **më** (to me) in front: **Më jep…** to a friend, **Më jepni…** politely. For *jap* the asking form looks just like the *ti* / *ju* form. Add *të lutem* (please, to a friend) or *ju lutem* (please, polite).",
             "table": {
-              "headers": ["Person", "jap", "Meaning"],
+              "headers": [
+                "Person",
+                "jap",
+                "Meaning"
+              ],
               "rows": [
-                ["unë", "jap", "I give"],
-                ["ti", "jep", "you give"],
-                ["ai / ajo", "jep", "he / she gives"],
-                ["ne", "japim", "we give"],
-                ["ju", "jepni", "you give (polite / several)"],
-                ["ata / ato", "japin", "they give"]
+                [
+                  "unë",
+                  "jap",
+                  "I give"
+                ],
+                [
+                  "ti",
+                  "jep",
+                  "you give"
+                ],
+                [
+                  "ai / ajo",
+                  "jep",
+                  "he / she gives"
+                ],
+                [
+                  "ne",
+                  "japim",
+                  "we give"
+                ],
+                [
+                  "ju",
+                  "jepni",
+                  "you give (polite / several)"
+                ],
+                [
+                  "ata / ato",
+                  "japin",
+                  "they give"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Më jep një kafe, të lutem.", "en": "Give me a coffee, please.", "note": "to a friend" },
-              { "sq": "Më jepni një kafe, ju lutem.", "en": "Give me a coffee, please.", "note": "polite, to a seller or waiter" }
+              {
+                "sq": "Më jep një kafe, të lutem.",
+                "en": "Give me a coffee, please.",
+                "note": "to a friend"
+              },
+              {
+                "sq": "Më jepni një kafe, ju lutem.",
+                "en": "Give me a coffee, please.",
+                "note": "polite, to a seller or waiter"
+              }
             ]
           },
           {
             "heading": "The “to someone” ending",
             "body": "Start from the “the” form of the noun (djali, miku, vajza) and change the ending. Names do the same.\n\nThe table shows the most common patterns. Feminine nouns whose “the” form ends in -ja or -ia are a little different: they take **-s** or **-së** (lulja → lule**s**, shtëpia → shtëpi**së**). You will meet those later.",
             "table": {
-              "headers": ["“The” form", "Change", "“To …” form", "Meaning"],
+              "headers": [
+                "“The” form",
+                "Change",
+                "“To …” form",
+                "Meaning"
+              ],
               "rows": [
-                ["djali", "-i → -it", "djalit", "to the boy"],
-                ["shitësi", "-i → -it", "shitësit", "to the seller"],
-                ["Agimi", "-i → -it", "Agimit", "to Agim"],
-                ["miku", "-u → -ut", "mikut", "to the friend"],
-                ["vajza", "-a → -ës", "vajzës", "to the girl"],
-                ["nëna", "-a → -ës", "nënës", "to the mother"],
-                ["Arta", "-a → -ës", "Artës", "to Arta"]
+                [
+                  "djali",
+                  "-i → -it",
+                  "djalit",
+                  "to the boy"
+                ],
+                [
+                  "shitësi",
+                  "-i → -it",
+                  "shitësit",
+                  "to the seller"
+                ],
+                [
+                  "Agimi",
+                  "-i → -it",
+                  "Agimit",
+                  "to Agim"
+                ],
+                [
+                  "miku",
+                  "-u → -ut",
+                  "mikut",
+                  "to the friend"
+                ],
+                [
+                  "vajza",
+                  "-a → -ës",
+                  "vajzës",
+                  "to the girl"
+                ],
+                [
+                  "nëna",
+                  "-a → -ës",
+                  "nënës",
+                  "to the mother"
+                ],
+                [
+                  "Arta",
+                  "-a → -ës",
+                  "Artës",
+                  "to Arta"
+                ]
               ]
             }
           },
@@ -406,47 +877,127 @@
             "heading": "Do not forget the little i",
             "body": "Even when the receiver is named, Albanian still puts **i** (to him / to her) before the verb. It feels like saying “I give-him the boy a book”.\n\nThe same happens with **pëlqen**: the person who likes something takes the “to” ending and the little word stays.",
             "examples": [
-              { "sq": "I jap djalit një libër.", "en": "I give the boy a book." },
-              { "sq": "I jap nënës një dhuratë.", "en": "I give mother a gift." },
-              { "sq": "I them shitësit “Faleminderit”.", "en": "I say “Thank you” to the seller." },
-              { "sq": "Artës i pëlqen muzika.", "en": "Arta likes music.", "note": "word for word: “To Arta, to-her pleases the music.”" }
+              {
+                "sq": "I jap djalit një libër.",
+                "en": "I give the boy a book."
+              },
+              {
+                "sq": "I jap nënës një dhuratë.",
+                "en": "I give mother a gift."
+              },
+              {
+                "sq": "I them shitësit “Faleminderit”.",
+                "en": "I say “Thank you” to the seller."
+              },
+              {
+                "sq": "Artës i pëlqen muzika.",
+                "en": "Arta likes music.",
+                "note": "word for word: “To Arta, to-her pleases the music.”"
+              }
             ]
           }
         ],
         "tip": "Typical mistake: leaving out the little word and saying “Jap djalit një libër”. It must be I jap djalit një libër. For one receiver, the noun ending and the little i travel together."
       },
       "vocab": [
-        { "sq": "jap", "en": "to give (I give)", "pron": "YAHP", "emoji": "🤲", "note": "jap, jep, jep, japim, jepni, japin" },
-        { "sq": "më jep", "en": "give me (to a friend)", "pron": "muh YEP", "emoji": "🙏", "note": "polite: më jepni" },
-        { "sq": "të lutem", "en": "please (to a friend)", "pron": "tuh LOO-tem", "emoji": "😊", "note": "polite: ju lutem" },
-        { "sq": "them", "en": "to say (I say)", "pron": "THEM (th as in think)", "emoji": "💬" },
-        { "sq": "shitës", "en": "seller, shop assistant", "gender": "m", "pron": "shee-TUHS", "emoji": "🧑‍💼", "note": "the seller: shitësi" },
-        { "sq": "dhuratë", "en": "gift", "gender": "f", "pron": "thoo-RAH-tuh (th as in this)", "emoji": "🎁", "note": "the gift: dhurata" },
-        { "sq": "mik", "en": "friend", "gender": "m", "pron": "MEEK", "emoji": "🤝", "note": "the friend: miku" }
+        {
+          "sq": "jap",
+          "en": "to give (I give)",
+          "pron": "YAHP",
+          "emoji": "🤲",
+          "note": "jap, jep, jep, japim, jepni, japin"
+        },
+        {
+          "sq": "më jep",
+          "en": "give me (to a friend)",
+          "pron": "muh YEHP",
+          "emoji": "🙏",
+          "note": "polite: më jepni"
+        },
+        {
+          "sq": "të lutem",
+          "en": "please (to a friend)",
+          "pron": "tuh LOO-tehm",
+          "emoji": "😊",
+          "note": "polite: ju lutem"
+        },
+        {
+          "sq": "them",
+          "en": "to say (I say)",
+          "pron": "THEHM",
+          "emoji": "💬"
+        },
+        {
+          "sq": "shitës",
+          "en": "seller, shop assistant",
+          "gender": "m",
+          "pron": "shee-TUHS",
+          "emoji": "🧑‍💼",
+          "note": "the seller: shitësi"
+        },
+        {
+          "sq": "dhuratë",
+          "en": "gift",
+          "gender": "f",
+          "pron": "dhoo-RAH-tuh",
+          "emoji": "🎁",
+          "note": "the gift: dhurata"
+        },
+        {
+          "sq": "mik",
+          "en": "friend",
+          "gender": "m",
+          "pron": "MEEK",
+          "emoji": "🤝",
+          "note": "the friend: miku"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "What does this sentence mean?",
           "sq": "Më jep një kafe, të lutem.",
-          "options": ["I give you a coffee, please.", "Give me a coffee, please.", "He gives her a coffee."],
+          "options": [
+            "I give you a coffee, please.",
+            "Give me a coffee, please.",
+            "He gives her a coffee."
+          ],
           "answer": 1,
           "explain": "më = to me and jep is the ti form of jap, used here to ask for something: Give me… Të lutem is “please” to a friend."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "jap", "en": "I give" },
-            { "sq": "them", "en": "I say" },
-            { "sq": "shitës", "en": "seller" },
-            { "sq": "dhuratë", "en": "gift" },
-            { "sq": "mik", "en": "friend" }
+            {
+              "sq": "jap",
+              "en": "I give"
+            },
+            {
+              "sq": "them",
+              "en": "I say"
+            },
+            {
+              "sq": "shitës",
+              "en": "seller"
+            },
+            {
+              "sq": "dhuratë",
+              "en": "gift"
+            },
+            {
+              "sq": "mik",
+              "en": "friend"
+            }
           ]
         },
         {
           "type": "mcq",
           "prompt": "Which form means “to the boy”?",
-          "options": ["djali", "djalin", "djalit"],
+          "options": [
+            "djali",
+            "djalin",
+            "djalit"
+          ],
           "answer": 2,
           "explain": "The “to someone” form of a masculine noun changes -i to -it: djali → djalit. Djali is the plain “the boy”, djalin is the form for the person or thing the action is done to."
         },
@@ -454,7 +1005,11 @@
           "type": "fill",
           "sentence": "Unë i ___ Agimit një libër.",
           "en": "I give Agim a book.",
-          "options": ["jap", "jep", "japin"],
+          "options": [
+            "jap",
+            "jep",
+            "japin"
+          ],
           "answer": 0,
           "explain": "With unë the verb is jap. Jep is for ti and ai/ajo, japin for ata/ato."
         },
@@ -468,14 +1023,22 @@
           "type": "fill",
           "sentence": "I jap ___ një dhuratë.",
           "en": "I give the friend a gift.",
-          "options": ["miku", "mikut", "mikun"],
+          "options": [
+            "miku",
+            "mikut",
+            "mikun"
+          ],
           "answer": 1,
           "explain": "The receiver needs the “to someone” ending. Miku ends in -u, so it becomes mikut."
         },
         {
           "type": "mcq",
           "prompt": "You speak politely to a seller. How do you ask for a shirt?",
-          "options": ["Më jap një këmishë, ju lutem.", "Më jepni një këmishë, ju lutem.", "Më japin një këmishë, ju lutem."],
+          "options": [
+            "Më jap një këmishë, ju lutem.",
+            "Më jepni një këmishë, ju lutem.",
+            "Më japin një këmishë, ju lutem."
+          ],
           "answer": 1,
           "explain": "A polite request uses the ju form of jap: jepni. Jap is “I give” and japin is “they give”."
         },
@@ -489,7 +1052,11 @@
           "type": "fill",
           "sentence": "Shitësi ___ jep vajzës një fustan.",
           "en": "The seller gives the girl a dress.",
-          "options": ["më", "i", "të"],
+          "options": [
+            "më",
+            "i",
+            "të"
+          ],
           "answer": 1,
           "explain": "The receiver is vajzës (to the girl), so the little word must be i = to her. It is needed even though the girl is named."
         },
@@ -497,7 +1064,11 @@
           "type": "fill",
           "sentence": "I them ___ “Faleminderit”.",
           "en": "I say “Thank you” to the seller.",
-          "options": ["shitësit", "shitësi", "shitës"],
+          "options": [
+            "shitësit",
+            "shitësi",
+            "shitës"
+          ],
           "answer": 0,
           "explain": "You say something TO the seller, so shitësi takes the “to someone” ending -it: shitësit."
         },
@@ -506,7 +1077,11 @@
           "direction": "sq2en",
           "prompt": "Artës i pëlqen dhurata.",
           "answer": "Arta likes the gift",
-          "distractors": ["gives", "friend", "I"],
+          "distractors": [
+            "gives",
+            "friend",
+            "I"
+          ],
           "explain": "Artës is the “to someone” form of Arta: the gift pleases her. In English that is simply “Arta likes the gift”."
         },
         {
@@ -514,21 +1089,42 @@
           "direction": "en2sq",
           "prompt": "I give the girl a book.",
           "answer": "I jap vajzës një libër",
-          "distractors": ["vajza", "jep", "Më"],
+          "alts": [
+            "I jap një libër vajzës",
+            "vajzës I jap një libër"
+          ],
+          "distractors": [
+            "vajza",
+            "jep",
+            "Më"
+          ],
           "explain": "The receiver is marked twice: the little word i before the verb and the ending -ës on the noun (vajza → vajzës). “I give” is jap."
         },
         {
           "type": "type",
           "direction": "sq2en",
           "prompt": "Më jep një libër, të lutem.",
-          "answers": ["Give me a book, please", "Give me a book please", "Please give me a book", "Please, give me a book", "Give me one book, please", "Give me one book please"],
+          "answers": [
+            "Give me a book, please",
+            "Give me a book please",
+            "Please give me a book",
+            "Please, give me a book",
+            "Give me one book, please",
+            "Give me one book please"
+          ],
           "explain": "Më jep = give me (jep is the ti form of jap), and të lutem = please, said to a friend."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I give Besa a coffee.",
-          "answers": ["I jap Besës një kafe", "Unë i jap Besës një kafe", "Besës i jap një kafe", "I jap një kafe Besës", "Unë i jap një kafe Besës"],
+          "answers": [
+            "I jap Besës një kafe",
+            "Unë i jap Besës një kafe",
+            "Besës i jap një kafe",
+            "I jap një kafe Besës",
+            "Unë i jap një kafe Besës"
+          ],
           "explain": "Names take the “to someone” ending too: Besa → Besës, like Arta → Artës. The little word i must still stand before jap: I jap Besës…"
         }
       ]
@@ -545,48 +1141,131 @@
             "heading": "e = it, i = them",
             "body": "The tiny word comes **before** the verb. With *nuk* the order is nuk + tiny word + verb.\n\n**e** also means “him” or “her”, so *E dua* can mean “I want it” or “I love him / her”.",
             "table": {
-              "headers": ["Tiny word", "Stands for", "Example", "Meaning"],
+              "headers": [
+                "Tiny word",
+                "Stands for",
+                "Example",
+                "Meaning"
+              ],
               "rows": [
-                ["e", "one thing (it)", "E dua.", "I want it."],
-                ["e", "one thing (it)", "E blej.", "I buy it."],
-                ["i", "several things (them)", "I dua.", "I want them."],
-                ["i", "several things (them)", "Nuk i blej.", "I don't buy them."]
+                [
+                  "e",
+                  "one thing (it)",
+                  "E dua.",
+                  "I want it."
+                ],
+                [
+                  "e",
+                  "one thing (it)",
+                  "E blej.",
+                  "I buy it."
+                ],
+                [
+                  "i",
+                  "several things (them)",
+                  "I dua.",
+                  "I want them."
+                ],
+                [
+                  "i",
+                  "several things (them)",
+                  "Nuk i blej.",
+                  "I don't buy them."
+                ]
               ]
             },
             "examples": [
-              { "sq": "Këmisha është e bukur. E dua.", "en": "The shirt is beautiful. I want it." },
-              { "sq": "Këpucët janë të lira. I blej.", "en": "The shoes are cheap. I buy them." },
-              { "sq": "Fustani është i shtrenjtë. Nuk e dua.", "en": "The dress is expensive. I don't want it." }
+              {
+                "sq": "Këmisha është e bukur. E dua.",
+                "en": "The shirt is beautiful. I want it."
+              },
+              {
+                "sq": "Këpucët janë të lira. I blej.",
+                "en": "The shoes are cheap. I buy them."
+              },
+              {
+                "sq": "Fustani është i shtrenjtë. Nuk e dua.",
+                "en": "The dress is expensive. I don't want it."
+              }
             ]
           },
           {
             "heading": "More shopping words",
             "body": "**Kam nevojë për…** = I need… (word for word “I have need for…”). After *për* comes the thing: *Kam nevojë për një çantë.*\n\n**madhësi** = size: *Madhësia është e mirë.*\n\nTwo more verbs: **paguaj** (to pay) and **shes** (to sell).",
             "table": {
-              "headers": ["Person", "paguaj (pay)", "shes (sell)"],
+              "headers": [
+                "Person",
+                "paguaj (pay)",
+                "shes (sell)"
+              ],
               "rows": [
-                ["unë", "paguaj", "shes"],
-                ["ti", "paguan", "shet"],
-                ["ai / ajo", "paguan", "shet"],
-                ["ne", "paguajmë", "shesim"],
-                ["ju", "paguani", "shisni"],
-                ["ata / ato", "paguajnë", "shesin"]
+                [
+                  "unë",
+                  "paguaj",
+                  "shes"
+                ],
+                [
+                  "ti",
+                  "paguan",
+                  "shet"
+                ],
+                [
+                  "ai / ajo",
+                  "paguan",
+                  "shet"
+                ],
+                [
+                  "ne",
+                  "paguajmë",
+                  "shesim"
+                ],
+                [
+                  "ju",
+                  "paguani",
+                  "shisni"
+                ],
+                [
+                  "ata / ato",
+                  "paguajnë",
+                  "shesin"
+                ]
               ]
             },
             "examples": [
-              { "sq": "Kam nevojë për një çantë.", "en": "I need a bag." },
-              { "sq": "Shitësi shet çanta.", "en": "The seller sells bags." },
-              { "sq": "Ne paguajmë dhjetë euro.", "en": "We pay ten euros." }
+              {
+                "sq": "Kam nevojë për një çantë.",
+                "en": "I need a bag."
+              },
+              {
+                "sq": "Shitësi shet çanta.",
+                "en": "The seller sells bags."
+              },
+              {
+                "sq": "Ne paguajmë dhjetë euro.",
+                "en": "We pay ten euros."
+              }
             ]
           },
           {
             "heading": "The unit in one picture",
             "body": "You now have two families of small words. Both stand before the verb.",
             "table": {
-              "headers": ["Job", "Words", "Example"],
+              "headers": [
+                "Job",
+                "Words",
+                "Example"
+              ],
               "rows": [
-                ["to someone (who likes, who receives)", "më, të, i, na, ju, u", "Më pëlqen çanta. — I like the bag."],
-                ["the thing itself (it / them)", "e, i", "E blej. — I buy it."]
+                [
+                  "to someone (who likes, who receives)",
+                  "më, të, i, na, ju, u",
+                  "Më pëlqen çanta. — I like the bag."
+                ],
+                [
+                  "the thing itself (it / them)",
+                  "e, i",
+                  "E blej. — I buy it."
+                ]
               ]
             }
           }
@@ -594,37 +1273,102 @@
         "tip": "Watch out: i has two jobs. In I jap Artës një libër it means “to her”; in I dua it means “them”. The rest of the sentence tells you which. And remember: one thing → e, several things → i."
       },
       "vocab": [
-        { "sq": "e dua", "en": "I want it", "pron": "eh DOO-ah", "emoji": "👉", "note": "also: I love him / her" },
-        { "sq": "i dua", "en": "I want them", "pron": "ee DOO-ah", "emoji": "👐" },
-        { "sq": "kam nevojë për", "en": "I need", "pron": "kahm neh-VOY-uh puhr", "emoji": "🙋", "note": "word for word: I have need for" },
-        { "sq": "madhësi", "en": "size", "gender": "f", "pron": "ma-thuh-SEE (th as in this)", "emoji": "📏", "note": "the size: madhësia" },
-        { "sq": "çantë", "en": "bag", "gender": "f", "pron": "CHAHN-tuh", "emoji": "👜", "note": "the bag: çanta; bags: çanta; the bags: çantat" },
-        { "sq": "paguaj", "en": "to pay (I pay)", "pron": "pa-GOO-eye", "emoji": "💳" },
-        { "sq": "shes", "en": "to sell (I sell)", "pron": "SHESS", "emoji": "🏷️", "note": "ti shet, ai/ajo shet" }
+        {
+          "sq": "e dua",
+          "en": "I want it",
+          "pron": "eh DOO-ah",
+          "emoji": "👉",
+          "note": "also: I love him / her"
+        },
+        {
+          "sq": "i dua",
+          "en": "I want them",
+          "pron": "ee DOO-ah",
+          "emoji": "👐"
+        },
+        {
+          "sq": "kam nevojë për",
+          "en": "I need",
+          "pron": "KAHM neh-VOH-yuh puhr",
+          "emoji": "🙋",
+          "note": "word for word: I have need for"
+        },
+        {
+          "sq": "madhësi",
+          "en": "size",
+          "gender": "f",
+          "pron": "mah-dhuh-SEE",
+          "emoji": "📏",
+          "note": "the size: madhësia"
+        },
+        {
+          "sq": "çantë",
+          "en": "bag",
+          "gender": "f",
+          "pron": "CHAHN-tuh",
+          "emoji": "👜",
+          "note": "the bag: çanta; bags: çanta; the bags: çantat"
+        },
+        {
+          "sq": "paguaj",
+          "en": "to pay (I pay)",
+          "pron": "pah-GOO-ahy",
+          "emoji": "💳"
+        },
+        {
+          "sq": "shes",
+          "en": "to sell (I sell)",
+          "pron": "SHEHS",
+          "emoji": "🏷️",
+          "note": "ti shet, ai/ajo shet"
+        }
       ],
       "exercises": [
         {
           "type": "mcq",
           "prompt": "What does “E dua” mean here?",
           "sq": "Këmisha është e bukur. E dua.",
-          "options": ["I want them.", "I want it.", "She wants me."],
+          "options": [
+            "I want them.",
+            "I want it.",
+            "She wants me."
+          ],
           "answer": 1,
           "explain": "e stands for one thing — here the shirt — so E dua = I want it. “Them” would be i."
         },
         {
           "type": "match",
           "pairs": [
-            { "sq": "madhësi", "en": "size" },
-            { "sq": "çantë", "en": "bag" },
-            { "sq": "paguaj", "en": "I pay" },
-            { "sq": "shes", "en": "I sell" },
-            { "sq": "kam nevojë për", "en": "I need" }
+            {
+              "sq": "madhësi",
+              "en": "size"
+            },
+            {
+              "sq": "çantë",
+              "en": "bag"
+            },
+            {
+              "sq": "paguaj",
+              "en": "I pay"
+            },
+            {
+              "sq": "shes",
+              "en": "I sell"
+            },
+            {
+              "sq": "kam nevojë për",
+              "en": "I need"
+            }
           ]
         },
         {
           "type": "mcq",
           "prompt": "“The shoes are cheap. I want them.” Finish it: Këpucët janë të lira. …",
-          "options": ["I dua.", "E dua.", "Më dua."],
+          "options": [
+            "I dua.",
+            "E dua.",
+            "Më dua."
+          ],
           "answer": 0,
           "explain": "The shoes are several things, so “them” is i: I dua. E would be “it”, for one thing only."
         },
@@ -632,7 +1376,11 @@
           "type": "fill",
           "sentence": "Fustani është i bukur. ___ dua.",
           "en": "The dress is beautiful. I want it.",
-          "options": ["I", "E", "U"],
+          "options": [
+            "I",
+            "E",
+            "U"
+          ],
           "answer": 1,
           "explain": "One dress = “it”, and the tiny word for one thing is e: E dua."
         },
@@ -646,7 +1394,11 @@
           "type": "fill",
           "sentence": "Kam ___ për një çantë.",
           "en": "I need a bag.",
-          "options": ["nevojë", "madhësi", "çmim"],
+          "options": [
+            "nevojë",
+            "madhësi",
+            "çmim"
+          ],
           "answer": 0,
           "explain": "“I need” is the fixed phrase kam nevojë për — word for word “I have need for”."
         },
@@ -654,7 +1406,11 @@
           "type": "fill",
           "sentence": "Shitësi ___ çanta.",
           "en": "The seller sells bags.",
-          "options": ["shes", "shet", "shesin"],
+          "options": [
+            "shes",
+            "shet",
+            "shesin"
+          ],
           "answer": 1,
           "explain": "The seller is “he”, and the ai/ajo form of shes is shet. Shes is for unë, shesin for ata/ato."
         },
@@ -668,14 +1424,22 @@
           "type": "fill",
           "sentence": "Ne ___ dhjetë euro.",
           "en": "We pay ten euros.",
-          "options": ["paguaj", "paguajnë", "paguajmë"],
+          "options": [
+            "paguaj",
+            "paguajnë",
+            "paguajmë"
+          ],
           "answer": 2,
           "explain": "With ne (we) the verb takes -më: paguajmë. Paguaj is for unë and paguajnë for ata/ato."
         },
         {
           "type": "mcq",
           "prompt": "Which pair of sentences means “I like the bags. I want them.”?",
-          "options": ["Më pëlqen çanta. E dua.", "Më pëlqejnë çantat. I dua.", "Më pëlqejnë çantat. E dua."],
+          "options": [
+            "Më pëlqen çanta. E dua.",
+            "Më pëlqejnë çantat. I dua.",
+            "Më pëlqejnë çantat. E dua."
+          ],
           "answer": 1,
           "explain": "Several bags need the plural everywhere: pëlqejnë, çantat, and i for “them”. E would point to only one thing."
         },
@@ -684,7 +1448,11 @@
           "direction": "sq2en",
           "prompt": "Madhësia është e mirë.",
           "answer": "The size is good",
-          "distractors": ["price", "bad", "bag"],
+          "distractors": [
+            "price",
+            "bad",
+            "bag"
+          ],
           "explain": "Madhësia is the “the” form of madhësi (size); it is feminine, so the describing word is e mirë."
         },
         {
@@ -692,21 +1460,37 @@
           "direction": "en2sq",
           "prompt": "I like the shirt and I buy it.",
           "answer": "Më pëlqen këmisha dhe e blej",
-          "distractors": ["i", "pëlqejnë", "Të"],
+          "alts": [
+            "këmisha Më pëlqen dhe e blej"
+          ],
+          "distractors": [
+            "i",
+            "pëlqejnë",
+            "Të"
+          ],
           "explain": "One shirt: pëlqen for liking it, and the tiny word e (it) before blej. Më shows that I am the one who likes it."
         },
         {
           "type": "type",
           "direction": "sq2en",
           "prompt": "(about a bag) Nuk e dua.",
-          "answers": ["I don't want it", "I do not want it", "I dont want it"],
+          "answers": [
+            "I don't want it",
+            "I do not want it",
+            "I dont want it"
+          ],
           "explain": "e stands for one thing, the bag, and nuk makes the sentence negative: I don't want it."
         },
         {
           "type": "type",
           "direction": "en2sq",
           "prompt": "I need money.",
-          "answers": ["Kam nevojë për para", "Unë kam nevojë për para", "Kam nevojë për lekë", "Unë kam nevojë për lekë"],
+          "answers": [
+            "Kam nevojë për para",
+            "Unë kam nevojë për para",
+            "Kam nevojë për lekë",
+            "Unë kam nevojë për lekë"
+          ],
           "explain": "“I need” = kam nevojë për, and then the thing you need: para (money)."
         }
       ]
@@ -716,37 +1500,93 @@
     "title": "Në treg në Prizren",
     "intro": "Arta and Genti walk through the old bazaar of Prizren and stop at a small clothes shop.",
     "lines": [
-      { "speaker": "Arta", "sq": "Genti, të pëlqen ky dyqan?", "en": "Genti, do you like this shop?" },
-      { "speaker": "Genti", "sq": "Po, më pëlqen shumë. Kam nevojë për një këmishë.", "en": "Yes, I like it a lot. I need a shirt." },
-      { "speaker": "Shitësi", "sq": "Mirëdita! Ju pëlqen kjo këmishë e bardhë?", "en": "Good afternoon! Do you like this white shirt?" },
-      { "speaker": "Genti", "sq": "Po, më pëlqen. Sa kushton?", "en": "Yes, I like it. How much does it cost?" },
-      { "speaker": "Shitësi", "sq": "Kushton njëzet euro.", "en": "It costs twenty euros." },
-      { "speaker": "Genti", "sq": "Është e shtrenjtë, por e dua.", "en": "It is expensive, but I want it." },
-      { "speaker": "Arta", "sq": "Më pëlqejnë këpucët e kuqe. Sa kushtojnë?", "en": "I like the red shoes. How much do they cost?" },
-      { "speaker": "Shitësi", "sq": "Këpucët janë të lira: pesëmbëdhjetë euro.", "en": "The shoes are cheap: fifteen euros." },
-      { "speaker": "Arta", "sq": "Mirë, i blej. Dhe i blej nënës një çantë.", "en": "Good, I'll buy them. And I'll buy mother a bag." },
-      { "speaker": "Genti", "sq": "Sot paguaj unë!", "en": "Today I'm paying!" },
-      { "speaker": "Shitësi", "sq": "Faleminderit! Mirupafshim!", "en": "Thank you! Goodbye!" }
+      {
+        "speaker": "Arta",
+        "sq": "Genti, të pëlqen ky dyqan?",
+        "en": "Genti, do you like this shop?"
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Po, më pëlqen shumë. Kam nevojë për një këmishë.",
+        "en": "Yes, I like it a lot. I need a shirt."
+      },
+      {
+        "speaker": "Shitësi",
+        "sq": "Mirëdita! Ju pëlqen kjo këmishë e bardhë?",
+        "en": "Good afternoon! Do you like this white shirt?"
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Po, më pëlqen. Sa kushton?",
+        "en": "Yes, I like it. How much does it cost?"
+      },
+      {
+        "speaker": "Shitësi",
+        "sq": "Kushton njëzet euro.",
+        "en": "It costs twenty euros."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Është e shtrenjtë, por e dua.",
+        "en": "It is expensive, but I want it."
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Më pëlqejnë këpucët e kuqe. Sa kushtojnë?",
+        "en": "I like the red shoes. How much do they cost?"
+      },
+      {
+        "speaker": "Shitësi",
+        "sq": "Këpucët janë të lira: pesëmbëdhjetë euro.",
+        "en": "The shoes are cheap: fifteen euros."
+      },
+      {
+        "speaker": "Arta",
+        "sq": "Mirë, i blej. Dhe i blej nënës një çantë.",
+        "en": "Good, I'll buy them. And I'll buy mother a bag."
+      },
+      {
+        "speaker": "Genti",
+        "sq": "Sot paguaj unë!",
+        "en": "Today I'm paying!"
+      },
+      {
+        "speaker": "Shitësi",
+        "sq": "Faleminderit! Mirupafshim!",
+        "en": "Thank you! Goodbye!"
+      }
     ],
     "questions": [
       {
         "type": "mcq",
         "prompt": "What does Genti need?",
-        "options": ["a shirt", "shoes", "a bag"],
+        "options": [
+          "a shirt",
+          "shoes",
+          "a bag"
+        ],
         "answer": 0,
         "explain": "Genti says: Kam nevojë për një këmishë — I need a shirt."
       },
       {
         "type": "mcq",
         "prompt": "How much do the red shoes cost?",
-        "options": ["twenty euros", "ten euros", "fifteen euros"],
+        "options": [
+          "twenty euros",
+          "ten euros",
+          "fifteen euros"
+        ],
         "answer": 2,
         "explain": "The seller says the shoes cost pesëmbëdhjetë euro, fifteen euros. Twenty euros (njëzet) is the price of the shirt."
       },
       {
         "type": "mcq",
         "prompt": "Who is the bag for?",
-        "options": ["Genti", "Arta's mother", "the seller"],
+        "options": [
+          "Genti",
+          "Arta's mother",
+          "the seller"
+        ],
         "answer": 1,
         "explain": "Arta says: I blej nënës një çantë. Nënës is the “to someone” form of nëna, so the bag is for her mother."
       },
@@ -763,7 +1603,11 @@
       {
         "type": "mcq",
         "prompt": "How do you say “I like music”?",
-        "options": ["Më pëlqen muzika.", "Unë pëlqen muzikë.", "Më pëlqejnë muzika."],
+        "options": [
+          "Më pëlqen muzika.",
+          "Unë pëlqen muzikë.",
+          "Më pëlqejnë muzika."
+        ],
         "answer": 0,
         "explain": "Albanian says “music pleases me”: më (to me) + pëlqen, because music is one thing, + the “the” form muzika."
       },
@@ -771,7 +1615,11 @@
         "type": "fill",
         "sentence": "Të ___ këpucët?",
         "en": "Do you like the shoes?",
-        "options": ["pëlqen", "pëlqejnë", "pëlqej"],
+        "options": [
+          "pëlqen",
+          "pëlqejnë",
+          "pëlqej"
+        ],
         "answer": 1,
         "explain": "The verb follows the thing liked. Këpucët is plural, so it must be pëlqejnë."
       },
@@ -779,7 +1627,11 @@
         "type": "mcq",
         "prompt": "Who likes the city?",
         "sq": "U pëlqen qyteti.",
-        "options": ["we", "you (several people)", "they"],
+        "options": [
+          "we",
+          "you (several people)",
+          "they"
+        ],
         "answer": 2,
         "explain": "u = to them, so THEY like the city. “We” would be na and “you” would be ju."
       },
@@ -787,7 +1639,11 @@
         "type": "fill",
         "sentence": "___ pëlqen Prizreni.",
         "en": "We like Prizren.",
-        "options": ["Na", "Ju", "U"],
+        "options": [
+          "Na",
+          "Ju",
+          "U"
+        ],
         "answer": 0,
         "explain": "“We like” = it pleases us, and “to us” is na."
       },
@@ -801,7 +1657,11 @@
         "type": "fill",
         "sentence": "Sa ___ këmishat?",
         "en": "How much do the shirts cost?",
-        "options": ["kushton", "kushtojnë", "kushtoj"],
+        "options": [
+          "kushton",
+          "kushtojnë",
+          "kushtoj"
+        ],
         "answer": 1,
         "explain": "Këmishat is plural, so the price question needs the plural verb: Sa kushtojnë?"
       },
@@ -809,14 +1669,22 @@
         "type": "fill",
         "sentence": "Ju ___ bukë në dyqan.",
         "en": "You (several people) buy bread in the shop.",
-        "options": ["blini", "blen", "blejnë"],
+        "options": [
+          "blini",
+          "blen",
+          "blejnë"
+        ],
         "answer": 0,
         "explain": "The ju form of blej is blini. Blen is for ti or ai/ajo, blejnë for ata/ato."
       },
       {
         "type": "mcq",
         "prompt": "Which form means “to the mother”?",
-        "options": ["nëna", "nënën", "nënës"],
+        "options": [
+          "nëna",
+          "nënën",
+          "nënës"
+        ],
         "answer": 2,
         "explain": "Feminine nouns like nëna change -a to -ës for the “to someone” form: nëna → nënës. Nënën is the form for the person the action is done to."
       },
@@ -824,7 +1692,11 @@
         "type": "fill",
         "sentence": "___ jap mikut një libër.",
         "en": "I give the friend a book.",
-        "options": ["I", "E", "Më"],
+        "options": [
+          "I",
+          "E",
+          "Më"
+        ],
         "answer": 0,
         "explain": "The receiver mikut (to the friend) must be repeated by the little word i = to him before the verb."
       },
@@ -837,7 +1709,11 @@
       {
         "type": "mcq",
         "prompt": "Which tiny word means “them” here? Këmishat janë të bukura. … blej.",
-        "options": ["E", "I", "U"],
+        "options": [
+          "E",
+          "I",
+          "U"
+        ],
         "answer": 1,
         "explain": "Several shirts = them, and the tiny word for several things is i: I blej. E is for one thing; u means “to them” (to people)."
       },
@@ -852,7 +1728,11 @@
         "direction": "sq2en",
         "prompt": "Këpucët janë të shtrenjta.",
         "answer": "The shoes are expensive",
-        "distractors": ["cheap", "shoe", "is"],
+        "distractors": [
+          "cheap",
+          "shoe",
+          "is"
+        ],
         "explain": "Këpucët is the plural “the shoes”, janë = are, and të shtrenjta is the feminine plural of i shtrenjtë, expensive."
       },
       {
@@ -860,21 +1740,36 @@
         "direction": "en2sq",
         "prompt": "The seller gives Agim a shirt.",
         "answer": "Shitësi i jep Agimit një këmishë",
-        "distractors": ["jap", "Agimi", "e"],
+        "alts": [
+          "Shitësi i jep një këmishë Agimit",
+          "Agimit Shitësi i jep një këmishë"
+        ],
+        "distractors": [
+          "jap",
+          "Agimi",
+          "e"
+        ],
         "explain": "The seller is “he”, so the verb is jep. The receiver is marked twice: the little word i before the verb, and the ending -it on the name (Agimi → Agimit)."
       },
       {
         "type": "type",
         "direction": "sq2en",
         "prompt": "Kam nevojë për një fustan.",
-        "answers": ["I need a dress", "I need one dress"],
+        "answers": [
+          "I need a dress",
+          "I need one dress"
+        ],
         "explain": "Kam nevojë për = I need, followed by the thing: një fustan, a dress."
       },
       {
         "type": "type",
         "direction": "en2sq",
         "prompt": "He likes the shop.",
-        "answers": ["I pëlqen dyqani", "Atij i pëlqen dyqani", "Dyqani i pëlqen"],
+        "answers": [
+          "I pëlqen dyqani",
+          "Atij i pëlqen dyqani",
+          "Dyqani i pëlqen"
+        ],
         "explain": "“He likes” = it pleases him: little word i + pëlqen (one shop) + the “the” form dyqani."
       }
     ]

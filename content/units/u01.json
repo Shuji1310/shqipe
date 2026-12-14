@@ -151,13 +151,13 @@
         {
           "sq": "po",
           "en": "yes",
-          "pron": "poh",
+          "pron": "POH",
           "emoji": "✅"
         },
         {
           "sq": "jo",
           "en": "no",
-          "pron": "yoh",
+          "pron": "YOH",
           "emoji": "❌"
         },
         {
@@ -169,35 +169,35 @@
         {
           "sq": "mirëdita",
           "en": "good day, hello (daytime)",
-          "pron": "mee-ruh-DEE-ta",
+          "pron": "mee-ruh-DEE-tah",
           "emoji": "☀️"
         },
         {
           "sq": "kafe",
           "en": "coffee",
           "gender": "f",
-          "pron": "ka-FEH",
+          "pron": "kah-FEH",
           "emoji": "☕"
         },
         {
           "sq": "taksi",
           "en": "taxi",
           "gender": "f",
-          "pron": "tak-SEE",
+          "pron": "tahk-SEE",
           "emoji": "🚕"
         },
         {
           "sq": "hotel",
           "en": "hotel",
           "gender": "m",
-          "pron": "ho-TEL",
+          "pron": "hoh-TEHL",
           "emoji": "🏨"
         },
         {
           "sq": "telefon",
           "en": "telephone",
           "gender": "m",
-          "pron": "teh-leh-FON",
+          "pron": "teh-leh-FOHN",
           "emoji": "📞"
         }
       ],
@@ -474,13 +474,13 @@
         {
           "sq": "mirëmëngjes",
           "en": "good morning",
-          "pron": "mee-ruh-muhn-JES",
+          "pron": "mee-ruh-muhn-JEHS",
           "emoji": "🌅"
         },
         {
           "sq": "mirëmbrëma",
           "en": "good evening",
-          "pron": "mee-ruhm-BRUH-ma",
+          "pron": "mee-ruhm-BRUH-mah",
           "emoji": "🌆"
         },
         {
@@ -492,7 +492,7 @@
         {
           "sq": "tungjatjeta",
           "en": "hello (polite, any time)",
-          "pron": "toon-jat-YEH-ta",
+          "pron": "toon-jaht-YEH-tah",
           "emoji": "👋",
           "note": "Literally “may your life be long”."
         },
@@ -506,14 +506,14 @@
           "sq": "çaj",
           "en": "tea",
           "gender": "m",
-          "pron": "chai (rhymes with “why”)",
+          "pron": "CHAHY",
           "emoji": "🍵"
         },
         {
           "sq": "qytet",
           "en": "city, town",
           "gender": "m",
-          "pron": "chü-TET",
+          "pron": "chü-TEHT",
           "emoji": "🏙️"
         },
         {
@@ -825,32 +825,32 @@
         {
           "sq": "përshëndetje",
           "en": "hello",
-          "pron": "puhr-shuhn-DET-yeh",
+          "pron": "puhr-shuhn-DEHT-yeh",
           "emoji": "👋"
         },
         {
           "sq": "faleminderit",
           "en": "thank you",
-          "pron": "fa-leh-meen-DEH-reet",
+          "pron": "fah-leh-meen-DEH-reet",
           "emoji": "🙏"
         },
         {
           "sq": "ju lutem",
           "en": "please",
-          "pron": "yoo LOO-tem",
+          "pron": "yoo LOO-tehm",
           "emoji": "🤲"
         },
         {
           "sq": "më fal",
           "en": "sorry, excuse me",
-          "pron": "muh FAL",
+          "pron": "muh FAHL",
           "emoji": "😅",
           "note": "To a stranger or a group: më falni."
         },
         {
           "sq": "mirupafshim",
           "en": "goodbye",
-          "pron": "mee-roo-PAF-sheem",
+          "pron": "mee-roo-PAHF-sheem",
           "emoji": "🫡"
         },
         {
@@ -862,7 +862,7 @@
         {
           "sq": "dhe",
           "en": "and",
-          "pron": "theh (th as in “this”)",
+          "pron": "DHEH",
           "emoji": "➕"
         },
         {
@@ -946,22 +946,41 @@
           "explain": "Only rrugë (street) is written with rr, the long roll. A single r, as in mirë and faleminderit, is one quick tap."
         },
         {
-          "type": "truefalse",
-          "statement": "In the Albanian alphabet, sh counts as one letter.",
-          "answer": true,
-          "explain": "Sh, like dh, th, ll, rr, nj, zh, xh and gj, is a single letter with a single sound, even though it is written with two characters."
+          "type": "match",
+          "pairs": [
+            {
+              "sq": "ll",
+              "en": "heavy l in “ball”"
+            },
+            {
+              "sq": "zh",
+              "en": "s in “pleasure”"
+            },
+            {
+              "sq": "x",
+              "en": "ds in “kids”"
+            },
+            {
+              "sq": "th",
+              "en": "th in “think”"
+            },
+            {
+              "sq": "nj",
+              "en": "ny in “canyon”"
+            }
+          ]
         },
         {
-          "type": "fill",
-          "sentence": "Kafe ___ çaj.",
-          "en": "Coffee and tea.",
+          "type": "mcq",
+          "prompt": "How is ll pronounced, as in “mollë” (apple)?",
+          "sq": "mollë",
           "options": [
-            "shumë",
-            "dhe",
-            "po"
+            "a light l, as in “leaf”",
+            "like the y in “yes”",
+            "a heavy l, as in “ball”"
           ],
-          "answer": 1,
-          "explain": "And is dhe, with dh as in “this”. Shumë means very or much, and po means yes."
+          "answer": 2,
+          "explain": "Ll is one letter: the heavy, dark l of “ball”. The light l of “leaf” is written with a single l, and ll is never a y sound."
         },
         {
           "type": "fill",
@@ -977,9 +996,9 @@
         },
         {
           "type": "truefalse",
-          "statement": "In “një” (one, a), nj is read as n followed by the English j of “jam”.",
+          "statement": "In “nxënës” (pupil), the letter x is read “ks”, like the x in “taxi”.",
           "answer": false,
-          "explain": "Nj is one letter and sounds like the ny in “canyon”. The j of “jam” is written xh in Albanian."
+          "explain": "The Albanian x is always “dz”, like the ds in “kids”, never “ks”. That is why taxi is spelled taksi in Albanian."
         },
         {
           "type": "listen",
@@ -1114,13 +1133,13 @@
         {
           "sq": "ti",
           "en": "you (one person, familiar)",
-          "pron": "tee",
+          "pron": "TEE",
           "emoji": "🫵"
         },
         {
           "sq": "ju",
           "en": "you (polite, or several people)",
-          "pron": "yoo",
+          "pron": "YOO",
           "emoji": "🤝"
         },
         {
@@ -1157,7 +1176,7 @@
           "sq": "zotëri",
           "en": "sir, gentleman",
           "gender": "m",
-          "pron": "zo-tuh-REE",
+          "pron": "zoh-tuh-REE",
           "emoji": "👨"
         },
         {

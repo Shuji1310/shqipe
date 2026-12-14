@@ -66,14 +66,14 @@
         "tip": "Typical mistake: using ky for everybody. English has only one word, “this”, but Albanian has two. Before you speak, look: man → ky, woman → kjo. So: Ky është babai, but Kjo është nëna."
       },
       "vocab": [
-        { "sq": "familje", "en": "family", "gender": "f", "pron": "fa-MEEL-yeh", "emoji": "👨‍👩‍👧‍👦", "note": "the family = familja" },
+        { "sq": "familje", "en": "family", "gender": "f", "pron": "fah-MEEL-yeh", "emoji": "👨‍👩‍👧‍👦", "note": "the family = familja" },
         { "sq": "nënë", "en": "mother", "gender": "f", "pron": "NUH-nuh", "emoji": "👩", "note": "the mother = nëna; everyday: mama, mami" },
         { "sq": "baba", "en": "father", "gender": "m", "pron": "bah-BAH", "emoji": "👨", "note": "the father = babai; everyday: babi" },
         { "sq": "vëlla", "en": "brother", "gender": "m", "pron": "vuh-LLAH", "emoji": "👦", "note": "the brother = vëllai; plural: vëllezër" },
         { "sq": "motër", "en": "sister", "gender": "f", "pron": "MOH-tuhr", "emoji": "👧", "note": "the sister = motra; plural: motra" },
-        { "sq": "ky", "en": "this (male)", "pron": "kew (y like French u)", "emoji": "👉" },
-        { "sq": "kjo", "en": "this (female)", "pron": "kyoh", "emoji": "👉" },
-        { "sq": "kush", "en": "who", "pron": "koosh", "emoji": "❓" }
+        { "sq": "ky", "en": "this (male)", "pron": "KÜ", "emoji": "👉" },
+        { "sq": "kjo", "en": "this (female)", "pron": "KYOH", "emoji": "👉" },
+        { "sq": "kush", "en": "who", "pron": "KOOSH", "emoji": "❓" }
       ],
       "exercises": [
         { "type": "mcq", "prompt": "What does this word mean?", "sq": "nënë", "options": ["father", "mother", "sister", "brother"], "answer": 1, "explain": "Nënë is “mother”. With the “the” ending it becomes nëna." },
@@ -88,7 +88,7 @@
         { "type": "mcq", "prompt": "What does this sentence mean?", "sq": "Kam një vëlla dhe dy motra.", "options": ["I have two brothers and a sister.", "I have a sister and two brothers.", "I have a brother and two sisters."], "answer": 2, "explain": "Një vëlla = one brother (singular). Dy motra = two sisters, because motra is the plural of motër." },
         { "type": "bank", "direction": "sq2en", "prompt": "Kjo është familja.", "answer": "This is the family", "distractors": ["father", "who", "brother"], "explain": "Familje is a feminine word, so “this” is kjo. Familje → familja is “the family”: the -a at the end is the word “the”." },
         { "type": "type", "direction": "sq2en", "prompt": "Kam një motër.", "answers": ["I have a sister", "I have one sister", "I've got a sister", "I have got a sister", "I've got one sister", "I have got one sister"], "explain": "Kam = I have, një = a / one, motër = sister. After një the word stays in its plain form: një motër." },
-        { "type": "bank", "direction": "en2sq", "prompt": "I have a brother and two sisters.", "answer": "Kam një vëlla dhe dy motra", "distractors": ["motër", "vëllezër", "kjo"], "explain": "One brother = një vëlla (singular). Two sisters needs the plural: dy motra, not dy motër." },
+        { "type": "bank", "direction": "en2sq", "prompt": "I have a brother and two sisters.", "answer": "Kam një vëlla dhe dy motra", "alts": ["Kam dy motra dhe një vëlla"], "distractors": ["motër", "vëllezër", "kjo"], "explain": "One brother = një vëlla (singular). Two sisters needs the plural: dy motra, not dy motër." },
         { "type": "type", "direction": "en2sq", "prompt": "Who is this? (a woman)", "answers": ["Kush është kjo", "Kjo kush është"], "explain": "Kush është = who is. You are pointing at a woman, so “this” must be the female form kjo, not ky." }
       ]
     },
@@ -139,13 +139,13 @@
         "tip": "Two typical mistakes. 1) Forgetting the “the” ending: it is vëllai im, never “vëlla im”. 2) Choosing by your own gender: a man also says motra ime, a woman also says vëllai im. Look at the noun, not at yourself."
       },
       "vocab": [
-        { "sq": "gjysh", "en": "grandfather", "gender": "m", "pron": "jewsh (y like French u)", "emoji": "👴", "note": "the grandfather = gjyshi" },
-        { "sq": "gjyshe", "en": "grandmother", "gender": "f", "pron": "JEW-sheh", "emoji": "👵", "note": "the grandmother = gjyshja" },
+        { "sq": "gjysh", "en": "grandfather", "gender": "m", "pron": "JÜSH", "emoji": "👴", "note": "the grandfather = gjyshi" },
+        { "sq": "gjyshe", "en": "grandmother", "gender": "f", "pron": "JÜ-sheh", "emoji": "👵", "note": "the grandmother = gjyshja" },
         { "sq": "djalë", "en": "boy; son", "gender": "m", "pron": "DYAH-luh", "emoji": "👦", "note": "the boy = djali; djali im = my son" },
-        { "sq": "vajzë", "en": "girl; daughter", "gender": "f", "pron": "VAI-zuh", "emoji": "👧", "note": "the girl = vajza; vajza ime = my daughter" },
-        { "sq": "im", "en": "my (after a masculine noun)", "pron": "eem" },
+        { "sq": "vajzë", "en": "girl; daughter", "gender": "f", "pron": "VAHY-zuh", "emoji": "👧", "note": "the girl = vajza; vajza ime = my daughter" },
+        { "sq": "im", "en": "my (after a masculine noun)", "pron": "EEM" },
         { "sq": "ime", "en": "my (after a feminine noun)", "pron": "EE-meh" },
-        { "sq": "yt", "en": "your (ti, after a masculine noun)", "pron": "ewt (y like French u)" },
+        { "sq": "yt", "en": "your (ti, after a masculine noun)", "pron": "ÜT" },
         { "sq": "jote", "en": "your (ti, after a feminine noun)", "pron": "YOH-teh" }
       ],
       "exercises": [
@@ -161,7 +161,7 @@
         { "type": "mcq", "prompt": "Which sentence is correct? (“My daughter is a student.”)", "options": ["Vajza im është studente.", "Vajzë ime është studente.", "Vajza ime është studente."], "answer": 2, "explain": "The noun needs its “the” ending (vajza, not vajzë), and because vajza is feminine “my” is ime." },
         { "type": "bank", "direction": "sq2en", "prompt": "Gjyshi yt është nga Gjirokastra.", "answer": "Your grandfather is from Gjirokastër", "distractors": ["My", "grandmother", "brother"], "explain": "Gjysh → gjyshi is “the grandfather”; yt is “your” after a masculine noun. Together: your grandfather." },
         { "type": "type", "direction": "sq2en", "prompt": "djali im", "answers": ["my son", "my boy"], "explain": "Djali is “the boy”, and with a possessive it means “son”. Im is “my” after a masculine noun." },
-        { "type": "bank", "direction": "en2sq", "prompt": "My grandmother has a son and a daughter.", "answer": "Gjyshja ime ka një djalë dhe një vajzë", "distractors": ["im", "gjyshi", "kam"], "explain": "Gjyshja is feminine, so “my” is ime. After një the words stay plain: një djalë, një vajzë. “She has” is ka." },
+        { "type": "bank", "direction": "en2sq", "prompt": "My grandmother has a son and a daughter.", "answer": "Gjyshja ime ka një djalë dhe një vajzë", "alts": ["Gjyshja ime ka një vajzë dhe një djalë"], "distractors": ["im", "gjyshi", "kam"], "explain": "Gjyshja is feminine, so “my” is ime. After një the words stay plain: një djalë, një vajzë. “She has” is ka." },
         { "type": "type", "direction": "en2sq", "prompt": "your sister (said to a friend)", "answers": ["motra jote", "jot motër"], "explain": "The noun takes “the” (motër → motra) and the possessive follows. Motra is feminine, so “your” is jote." }
       ]
     },
@@ -221,8 +221,8 @@
         { "sq": "fëmijë", "en": "child", "gender": "m", "pron": "fuh-MEE-yuh", "emoji": "🧒", "note": "the child = fëmija; masculine: fëmija i tij; dy fëmijë = two children" },
         { "sq": "prindër", "en": "parents", "pron": "PREEN-duhr", "emoji": "👫", "note": "plural; the parents = prindërit" },
         { "sq": "i tij / e tij", "en": "his", "pron": "ee TEEY / eh TEEY" },
-        { "sq": "i saj / e saj", "en": "her", "pron": "ee SAI / eh SAI" },
-        { "sq": "i tyre / e tyre", "en": "their", "pron": "ee TEW-reh / eh TEW-reh" }
+        { "sq": "i saj / e saj", "en": "her", "pron": "ee SAHY / eh SAHY" },
+        { "sq": "i tyre / e tyre", "en": "their", "pron": "ee TÜ-reh / eh TÜ-reh" }
       ],
       "exercises": [
         { "type": "match", "pairs": [ { "sq": "burrë", "en": "man, husband" }, { "sq": "grua", "en": "woman, wife" }, { "sq": "fëmijë", "en": "child" }, { "sq": "prindër", "en": "parents" } ] },
@@ -315,9 +315,9 @@
         { "sq": "teze", "en": "aunt (mother's sister)", "gender": "f", "pron": "TEH-zeh", "emoji": "👩", "note": "the aunt = tezja" },
         { "sq": "kushëri", "en": "cousin (male)", "gender": "m", "pron": "koo-shuh-REE", "emoji": "🧑", "note": "the cousin = kushëriri" },
         { "sq": "kushërirë", "en": "cousin (female)", "gender": "f", "pron": "koo-shuh-REE-ruh", "emoji": "👧", "note": "the cousin = kushërira" },
-        { "sq": "ynë", "en": "our (after a masculine noun)", "pron": "EW-nuh (y like French u)" },
+        { "sq": "ynë", "en": "our (after a masculine noun)", "pron": "Ü-nuh" },
         { "sq": "jonë", "en": "our (after a feminine noun)", "pron": "YOH-nuh" },
-        { "sq": "juaj", "en": "your (ju: polite or several people)", "pron": "YOO-ai" }
+        { "sq": "juaj", "en": "your (ju: polite or several people)", "pron": "YOO-ahy" }
       ],
       "exercises": [
         { "type": "match", "pairs": [ { "sq": "xhaxha", "en": "uncle (father's brother)" }, { "sq": "dajë", "en": "uncle (mother's brother)" }, { "sq": "hallë", "en": "aunt (father's sister)" }, { "sq": "teze", "en": "aunt (mother's sister)" }, { "sq": "kushëri", "en": "cousin (male)" } ] },

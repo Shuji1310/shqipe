@@ -204,7 +204,10 @@ export function checkExercise(ex, given) {
     case 'bank': {
       const text = Array.isArray(given) ? given.join(' ') : String(given ?? '');
       const lang = ex.direction === 'en2sq' ? 'sq' : 'en';
-      return { correct: !!text.trim() && normalize(text, { lang }) === normalize(ex.answer, { lang }), given: text, answer };
+      const got = normalize(text, { lang });
+      // "alts" lists other word orders that are just as correct as "answer".
+      const ok = !!text.trim() && [ex.answer, ...(Array.isArray(ex.alts) ? ex.alts : [])].some((a) => normalize(a, { lang }) === got);
+      return { correct: ok, given: text, answer };
     }
     case 'type':
       return checkText(given, ex.answers, { lang: ex.direction === 'en2sq' ? 'sq' : 'en' });
@@ -323,4 +326,46 @@ export function audioText(text) {
 }
 export function audioKey(text) {
   return hashString(audioText(text)).toString(36);
+}
+
+// ---------- tap-a-word hints ----------
+let glossary = new Map();
+const glossKey = (w) => normalize(w, { lang: 'sq' }).replace(/\s+/g, ' ');
+
+/** Albanian word -> English meaning, from every vocab list and match pair of the course. */
+export function buildGlossary(units) {
+  const map = new Map();
+  const put = (sq, en) => {
+    if (typeof sq !== 'string' || typeof en !== 'string') return;
+    for (const form of sq.split(/[,/]/)) {
+      const k = glossKey(form.replace(/\([^)]*\)/g, ''));
+      if (k && !k.includes(' ') && !map.has(k)) map.set(k, en);
+    }
+  };
+  for (const u of units || []) {
+    for (const l of u.lessons || []) {
+      for (const v of l.vocab || []) put(v.sq, v.en);
+      for (const e of l.exercises || []) if (e.type === 'match') for (const p of e.pairs || []) put(p.sq, p.en);
+    }
+  }
+  return map;
+}
+export function setGlossary(map) { glossary = map instanceof Map ? map : new Map(); }
+
+// Endings a noun, adjective or verb may carry on top of its dictionary form.
+const ENDINGS = ['ave', 'eve', 'jnë', 'jmë', 'ët', 'ën', 'in', 'un', 'it', 'ut', 'së', 'në', 'të', 'ja', 'et', 'ni', 've', 'a', 'i', 'u', 'e', 't', 's', 'n', 'j', 'ë'];
+
+/** Meaning of one Albanian word as used in a sentence: { base, en, exact } or null. */
+export function glossOf(word) {
+  const k = glossKey(word);
+  if (!k) return null;
+  if (glossary.has(k)) return { base: k, en: glossary.get(k), exact: true };
+  for (const end of ENDINGS) {
+    if (k.length - end.length < 2 || !k.endsWith(end)) continue;
+    const stem = k.slice(0, -end.length);
+    for (const cand of [stem, stem + 'ë', stem + 'e', stem + 'j', stem + 'oj']) {
+      if (glossary.has(cand)) return { base: cand, en: glossary.get(cand), exact: false };
+    }
+  }
+  return null;
 }

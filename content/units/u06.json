@@ -155,25 +155,25 @@
         {
           "sq": "punoj",
           "en": "to work (I work)",
-          "pron": "poo-NOY",
+          "pron": "poo-NOHY",
           "emoji": "💼"
         },
         {
           "sq": "jetoj",
           "en": "to live (I live)",
-          "pron": "yeh-TOY",
+          "pron": "yeh-TOHY",
           "emoji": "🏠"
         },
         {
           "sq": "mësoj",
           "en": "to learn (I learn)",
-          "pron": "muh-SOY",
+          "pron": "muh-SOHY",
           "emoji": "📖"
         },
         {
           "sq": "shkoj",
           "en": "to go (I go)",
-          "pron": "SHKOY",
+          "pron": "SHKOHY",
           "emoji": "🚶"
         },
         {
@@ -204,7 +204,7 @@
         {
           "sq": "në",
           "en": "in, to",
-          "pron": "nuh",
+          "pron": "NUH",
           "emoji": "➡️"
         }
       ],
@@ -510,7 +510,7 @@
           "sq": "çaj",
           "en": "tea",
           "gender": "m",
-          "pron": "CHAI",
+          "pron": "CHAHY",
           "emoji": "🍵"
         },
         {
@@ -539,7 +539,7 @@
           "sq": "byrek",
           "en": "byrek (savoury pie)",
           "gender": "m",
-          "pron": "bew-REK",
+          "pron": "bü-REHK",
           "emoji": "🥧",
           "note": "Thin layers of pastry filled with cheese, meat or spinach."
         }
@@ -682,6 +682,7 @@
           "direction": "sq2en",
           "prompt": "Ne hamë bukë dhe djathë.",
           "answer": "We eat bread and cheese",
+          "alts": ["We eat cheese and bread"],
           "distractors": [
             "drink",
             "They",
@@ -704,6 +705,7 @@
           "direction": "en2sq",
           "prompt": "I eat byrek and drink tea.",
           "answer": "Unë ha byrek dhe pi çaj",
+          "alts": ["Unë pi çaj dhe ha byrek"],
           "distractors": [
             "hamë",
             "pimë",
@@ -842,7 +844,7 @@
           "sq": "peshk",
           "en": "fish",
           "gender": "m",
-          "pron": "PESHK",
+          "pron": "PEHSHK",
           "emoji": "🐟"
         },
         {
@@ -1240,7 +1242,7 @@
           "sq": "llogari",
           "en": "bill",
           "gender": "f",
-          "pron": "llo-gah-REE",
+          "pron": "lloh-gah-REE",
           "emoji": "🧾",
           "note": "Object form: llogarinë."
         },
@@ -1413,6 +1415,7 @@
           "direction": "en2sq",
           "prompt": "We eat the soup and the fish.",
           "answer": "Ne hamë supën dhe peshkun",
+          "alts": ["Ne hamë peshkun dhe supën"],
           "distractors": [
             "supa",
             "peshku",

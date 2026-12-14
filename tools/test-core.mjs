@@ -419,5 +419,22 @@ test('a damaged save or backup cannot break the app', () => {
   });
 });
 
+test('bank: alternative word orders in "alts" are accepted', async () => {
+  const { checkExercise } = await import('../js/check.js');
+  const ex = { type: 'bank', direction: 'en2sq', prompt: 'x', answer: 'Nesër do të shkoj', alts: ['Do të shkoj nesër'], distractors: ['dje', 'ti'] };
+  assert.equal(checkExercise(ex, ['Do', 'të', 'shkoj', 'nesër']).correct, true);
+  assert.equal(checkExercise(ex, ['Nesër', 'do', 'të', 'shkoj']).correct, true);
+  assert.equal(checkExercise(ex, ['të', 'Do', 'shkoj', 'nesër']).correct, false);
+});
+
+test('word hints: exact and inflected forms find their meaning', async () => {
+  const { buildGlossary, setGlossary, glossOf } = await import('../js/check.js');
+  setGlossary(buildGlossary([{ lessons: [{ vocab: [{ sq: 'libër', en: 'book' }, { sq: 'vajzë', en: 'girl' }, { sq: 'mik, mike', en: 'friend' }], exercises: [] }] }]));
+  assert.equal(glossOf('Libër.').en, 'book');
+  assert.equal(glossOf('vajza').en, 'girl');
+  assert.equal(glossOf('mike').en, 'friend');
+  assert.equal(glossOf('xyz'), null);
+});
+
 await Promise.all(pending);
 console.log(process.exitCode ? '\nSOME TESTS FAILED' : `\nall ${passed} tests passed`);

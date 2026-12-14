@@ -173,61 +173,61 @@
         {
           "sq": "dje",
           "en": "yesterday",
-          "pron": "dyeh",
+          "pron": "DYEH",
           "emoji": "⬅️"
         },
         {
           "sq": "pardje",
           "en": "the day before yesterday",
-          "pron": "par-DYEH",
+          "pron": "pahr-DYEH",
           "emoji": "⏪"
         },
         {
           "sq": "punova",
           "en": "I worked",
-          "pron": "poo-NO-vah",
+          "pron": "poo-NOH-vah",
           "emoji": "💼",
           "note": "past of punoj"
         },
         {
           "sq": "shkova",
           "en": "I went",
-          "pron": "SHKO-vah",
+          "pron": "SHKOH-vah",
           "emoji": "🚶",
           "note": "past of shkoj"
         },
         {
           "sq": "mësova",
           "en": "I learned",
-          "pron": "muh-SO-vah",
+          "pron": "muh-SOH-vah",
           "emoji": "🎓",
           "note": "past of mësoj"
         },
         {
           "sq": "jetova",
           "en": "I lived",
-          "pron": "yeh-TO-vah",
+          "pron": "yeh-TOH-vah",
           "emoji": "🏠",
           "note": "past of jetoj"
         },
         {
           "sq": "udhëtova",
           "en": "I travelled",
-          "pron": "oo-thuh-TO-vah",
+          "pron": "oo-dhuh-TOH-vah",
           "emoji": "🧳",
           "note": "past of udhëtoj; dh sounds like th in “this”"
         },
         {
           "sq": "shikova",
           "en": "I watched, I looked",
-          "pron": "shee-KO-vah",
+          "pron": "shee-KOH-vah",
           "emoji": "👀",
           "note": "past of shikoj"
         },
         {
           "sq": "lexova",
           "en": "I read (past)",
-          "pron": "leh-DZO-vah",
+          "pron": "leh-DZOH-vah",
           "emoji": "📖",
           "note": "past of lexoj"
         }
@@ -562,7 +562,7 @@
           "sq": "mot",
           "en": "weather",
           "gender": "m",
-          "pron": "moht",
+          "pron": "MOHT",
           "emoji": "🌤️",
           "note": "moti = the weather"
         },
@@ -570,21 +570,21 @@
           "sq": "shi",
           "en": "rain",
           "gender": "m",
-          "pron": "shee",
+          "pron": "SHEE",
           "emoji": "🌧️"
         },
         {
           "sq": "diell",
           "en": "sun",
           "gender": "m",
-          "pron": "DEE-ell",
+          "pron": "DEE-ehll",
           "emoji": "☀️"
         },
         {
           "sq": "borë",
           "en": "snow",
           "gender": "f",
-          "pron": "BO-ruh",
+          "pron": "BOH-ruh",
           "emoji": "❄️"
         },
         {
@@ -604,13 +604,13 @@
         {
           "sq": "javën e kaluar",
           "en": "last week",
-          "pron": "YAH-vuhn eh kah-LOO-ar",
+          "pron": "YAH-vuhn eh kah-LOO-ahr",
           "emoji": "📅"
         },
         {
           "sq": "vitin e kaluar",
           "en": "last year",
-          "pron": "VEE-teen eh kah-LOO-ar",
+          "pron": "VEE-teen eh kah-LOO-ahr",
           "emoji": "🗓️"
         }
       ],
@@ -948,7 +948,7 @@
         {
           "sq": "erdha",
           "en": "I came",
-          "pron": "ER-thah",
+          "pron": "EHR-dhah",
           "note": "past of vij; dh sounds like th in “this”"
         },
         {
@@ -962,7 +962,7 @@
           "sq": "mal",
           "en": "mountain",
           "gender": "m",
-          "pron": "mahl",
+          "pron": "MAHL",
           "emoji": "⛰️"
         },
         {
@@ -976,14 +976,14 @@
           "sq": "liqen",
           "en": "lake",
           "gender": "m",
-          "pron": "lee-CHEN",
+          "pron": "lee-CHEHN",
           "emoji": "💧"
         },
         {
           "sq": "pyll",
           "en": "forest",
           "gender": "m",
-          "pron": "pewl",
+          "pron": "PÜLL",
           "emoji": "🌲",
           "note": "y is like the French u"
         },
@@ -991,14 +991,14 @@
           "sq": "fshat",
           "en": "village",
           "gender": "m",
-          "pron": "fshaht",
+          "pron": "FSHAHT",
           "emoji": "🏡"
         },
         {
           "sq": "shteg",
           "en": "path, trail",
           "gender": "m",
-          "pron": "shtehg",
+          "pron": "SHTEHG",
           "emoji": "🥾"
         }
       ],
@@ -1347,14 +1347,14 @@
         {
           "sq": "mora",
           "en": "I took",
-          "pron": "MO-rah",
+          "pron": "MOH-rah",
           "emoji": "✋",
           "note": "past of marr"
         },
         {
           "sq": "sot në mëngjes",
           "en": "this morning",
-          "pron": "soht nuh muhn-JES",
+          "pron": "SOHT nuh muhn-JEHS",
           "emoji": "🌅"
         },
         {
@@ -1379,7 +1379,7 @@
         {
           "sq": "pastaj",
           "en": "then, after that",
-          "pron": "pahs-TIE",
+          "pron": "pahs-TAHY",
           "emoji": "➡️"
         }
       ],
