@@ -352,6 +352,10 @@ export function buildGlossary(units) {
 }
 export function setGlossary(map) { glossary = map instanceof Map ? map : new Map(); }
 
+// Exact word forms with a hand-written meaning (content/glossary.json): { "natën": "the night, as object (natë)" }
+let forms = {};
+export function setWordForms(obj) { forms = obj && typeof obj === 'object' ? obj : {}; }
+
 // Endings a noun, adjective or verb may carry on top of its dictionary form.
 const ENDINGS = ['ave', 'eve', 'jnë', 'jmë', 'ët', 'ën', 'in', 'un', 'it', 'ut', 'së', 'në', 'të', 'ja', 'et', 'ni', 've', 'a', 'i', 'u', 'e', 't', 's', 'n', 'j', 'ë'];
 
@@ -359,6 +363,7 @@ const ENDINGS = ['ave', 'eve', 'jnë', 'jmë', 'ët', 'ën', 'in', 'un', 'it', '
 export function glossOf(word) {
   const k = glossKey(word);
   if (!k) return null;
+  if (typeof forms[k] === 'string' && forms[k]) return { base: k, en: forms[k], exact: true };
   if (glossary.has(k)) return { base: k, en: glossary.get(k), exact: true };
   for (const end of ENDINGS) {
     if (k.length - end.length < 2 || !k.endsWith(end)) continue;

@@ -95,7 +95,7 @@ function hintText(text) {
     if (!g) return part;
     return h('button', {
       type: 'button', class: 'hint-word', 'aria-label': `${part}: meaning`,
-      onclick: (ev) => { ev.stopPropagation(); toast(g.exact ? `${g.base} = ${g.en}` : `from “${g.base}” = ${g.en}`, { ms: 2600 }); },
+      onclick: (ev) => { ev.stopPropagation(); toast(g.exact ? `${g.base} = ${g.en}` : `from “${g.base}” = ${g.en}`, { ms: 3200 }); },
     }, part);
   });
 }
@@ -117,7 +117,7 @@ const TYPES = {
     const [before, after = ''] = String(ex.sentence || '').split('___');
     const gap = h('span', { class: 'gap', 'aria-label': 'gap' }, ' ');
     body.append(h('div', { class: 'fill-card' },
-      h('p', { class: 'fill-sentence', lang: 'sq' }, before, gap, after),
+      h('p', { class: 'fill-sentence', lang: 'sq' }, hintText(before), gap, hintText(after)),
       ex.en ? h('p', { class: 'fill-en' }, ex.en) : null));
     const list = optionList(ex.options || [], {
       cls: 'chip',
