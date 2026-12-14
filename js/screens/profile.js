@@ -1,7 +1,7 @@
 // Me: level, streak calendar, stats, achievements, postcards, settings, voice, backup, install.
 import * as store from '../store.js';
 import { units } from '../content.js';
-import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn } from '../ui.js';
+import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn, versionFooter } from '../ui.js';
 import { canSpeak, speak, sfx, hasRecordedVoice, allClipUrls } from '../audio.js';
 import { navigate } from '../main.js';
 import { postcard } from './unit.js';
@@ -366,7 +366,8 @@ export default {
       h('h2', { class: 'section-title' }, 'Settings'),
       settingsCard(), voiceCard(), installCard(), backupCard(),
       h('button', { type: 'button', class: 'btn btn-wide me-reset', onclick: reset }, 'Reset all progress'),
-      h('p', { class: 'me-foot' }, 'Shqipe · no ads, no hearts, no account. Rrugë të mbarë!'));
+      h('p', { class: 'me-foot' }, 'Shqipe · no ads, no hearts, no account. Rrugë të mbarë!'),
+      versionFooter());
   },
   destroy() { onInstallChange = null; },
 };

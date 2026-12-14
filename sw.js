@@ -1,8 +1,9 @@
 // Shqipe service worker: the app works offline after the first visit.
 // App shell: cache first (refreshed in the background). content/*.json: network first, cache as fallback
 // (also when the network is up but too slow to answer).
-// Bump VERSION when shipping a new build so old caches are dropped.
-const VERSION = 'v5';
+// The version comes from version.js: bump it there when shipping a new build so old caches are dropped.
+importScripts('version.js');
+const VERSION = self.SHQIPE_VERSION || 'dev';
 const CACHE = `shqipe-${VERSION}`;
 const AUDIO_CACHE = 'shqipe-audio-1'; // recorded voice clips: kept across app versions
 const SCOPE = self.registration.scope;
@@ -11,6 +12,7 @@ const SHELL = [
   './',
   'index.html',
   'manifest.webmanifest',
+  'version.js',
   'css/app.css',
   'css/extras.css',
   'js/main.js',

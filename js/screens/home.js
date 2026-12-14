@@ -1,7 +1,7 @@
 // Home: the road map across Albania and Kosovo.
 import * as store from '../store.js';
 import { units, getLesson, getUnit } from '../content.js';
-import { h, mascot, ring, toast, safeColor, inkOn } from '../ui.js';
+import { h, mascot, ring, toast, safeColor, inkOn, versionFooter } from '../ui.js';
 import { navigate } from '../main.js';
 
 const ROW = 132;      // vertical distance between stops (px)
@@ -200,6 +200,7 @@ export default {
       h('div', { class: 'map-head' },
         h('h1', { class: 'map-title' }, 'The journey'),
         h('span', { class: 'map-count' }, `${passed} / ${list.length} postcards`)),
-      roadMap(list, target.unitId));
+      roadMap(list, target.unitId),
+      versionFooter());
   },
 };

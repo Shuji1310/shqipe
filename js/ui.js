@@ -430,3 +430,9 @@ export function ruleCard(rule, { heading = true } = {}) {
 
 /** Tap feedback shared by screens. */
 export function tap() { sfx.tap(); }
+
+/** Small footer with the running app version (see version.js). */
+export function versionFooter() {
+  const v = (typeof self !== 'undefined' && self.SHQIPE_VERSION) || 'dev';
+  return h('p', { class: 'app-version' }, `Shqipe v${v}`);
+}
