@@ -471,5 +471,39 @@ test("today's plan: lesson then review on day one, review first the day after", 
   assert.equal(kinds(), 'review+ next+');
 });
 
+test('push: practised today means nothing to say; background check rests while pushes work', async () => {
+  await import('../reminder-core.js');
+  const { decide, decidePush } = globalThis.ShqipeReminder;
+  const now = new Date(2026, 11, 22, 19, 5);
+  const base = { on: true, streak: 5, last: '2026-12-21' };
+  assert.match(decidePush(base, now).title, /5-day/);
+  assert.match(decidePush({ ...base, notified: '2026-12-22' }, now).title, /5-day/);
+  assert.equal(decidePush({ ...base, last: '2026-12-22' }, now), null);
+  assert.equal(decidePush({ ...base, on: false }, now), null);
+  assert.equal(decidePush({}, now), null);
+  assert.equal(decide({ ...base, pushed: now.getTime() - 86400000 }, now), null);
+  assert.ok(decide({ ...base, pushed: now.getTime() - 5 * 86400000 }, now));
+});
+
+test('push sender: encryption matches the RFC 8291 example', async () => {
+  const { encrypt } = await import('./send-reminder.mjs');
+  const out = encrypt('When I grow up, I want to be a watermelon', {
+    p256dh: 'BCVxsr7N_eNgVRqvHtD0zTZsEc6-VV-JvLexhqUzORcxaOzi6-AYWXvTBHm4bjyPjs7Vd8pZGH6SRpkNtoIAiw4',
+    auth: 'BTBZMqHH6r4Tts7J_aSIgg',
+  }, { priv: Buffer.from('yfWPiYE-n46HLnH0KqZOF1fJJU3MYrct3AELtAQ-oRw', 'base64url'), salt: Buffer.from('DGv6ra1nlYgDCS1FRnbzlw', 'base64url') });
+  assert.equal(out.toString('base64url'), 'DGv6ra1nlYgDCS1FRnbzlwAAEABBBP4z9KsN6nGRTbVYI_c7VJSPQTBtkgcy27mlmlMoZIIgDll6e3vCYLocInmYWAmS6TlzAC8wEqKK6PBru3jl7A_yl95bQpu6cVPTpK4Mqgkf1CXztLVBSt2Ks3oZwbuwXPXLWyouBWLVWGNWQexSgSxsj_Qulcy4a-fN');
+});
+
+test('push sender: right hour in the right time zone, summer and winter; bad codes refused', async () => {
+  const { schedule, parseCode } = await import('./send-reminder.mjs');
+  const c = { hour: 19, tz: 'Europe/Brussels' };
+  assert.deepEqual(schedule(c, new Date('2026-12-22T18:04:00Z')), { due: true, day: '2026-12-22' });
+  assert.equal(schedule(c, new Date('2026-12-22T17:34:00Z')).due, false);
+  assert.equal(schedule(c, new Date('2026-07-01T17:04:00Z')).due, true);
+  assert.equal(schedule(c, new Date('2026-12-22T21:04:00Z')).due, false);
+  assert.throws(() => parseCode('hello'));
+  assert.throws(() => parseCode('shqipe1.' + Buffer.from('{"h":19}').toString('base64url')));
+});
+
 await Promise.all(pending);
 console.log(process.exitCode ? '\nSOME TESTS FAILED' : `\nall ${passed} tests passed`);

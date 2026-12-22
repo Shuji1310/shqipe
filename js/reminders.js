@@ -1,67 +1,101 @@
-// Daily streak reminder. Two ways, because a web app without a server cannot wake every phone:
-//  1. Android (installed app): the browser runs a background check about once a day, and the
-//     service worker notifies only when nothing was learned yet that day.
-//  2. Any phone: a daily event in the phone's own calendar, at the exact time.
+// Daily streak reminder, three layers:
+//  1. A push at the chosen time, sent by GitHub (.github/workflows/reminder.yml). GitHub only knows
+//     where and when to knock (the code copied from here); the service worker decides on the phone
+//     whether there is anything to say, so progress never leaves the device.
+//  2. Until that is connected, Android's own background check (periodic sync), about once a day.
+//  3. Any phone: a daily event in the phone's calendar.
 import * as store from './store.js';
+import { hashString } from './check.js';
 import { h, clear, sheet, toast } from './ui.js';
 
+const PUSH_KEY = 'BI353WZQCCgZ-ebCmMoECUWLMcPXd8gbmWTcYDJYKnNW0mCpSNmMno9I4s9s8OFOP6ld9-7vaBKPT_Yd8_eADas'; // public half; the private half is a GitHub secret
 const core = () => self.ShqipeReminder;
 const HOURS = Array.from({ length: 16 }, (_, i) => i + 7); // 7:00 … 22:00, one .ics file each in reminders/
 const time = (hour) => `${String(hour).padStart(2, '0')}:00`;
 const isIOS = () => /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
 
-/** Can this browser check in the background at all? */
-const canCheck = () => 'serviceWorker' in navigator && 'Notification' in window
-  && 'ServiceWorkerRegistration' in window && 'periodicSync' in ServiceWorkerRegistration.prototype;
+const canPush = () => 'serviceWorker' in navigator && 'Notification' in window && 'PushManager' in window;
 
 function registration() {
   if (!('serviceWorker' in navigator)) return Promise.resolve(null);
-  return Promise.race([navigator.serviceWorker.ready, new Promise((r) => { setTimeout(r, 3000, null); })]);
+  return Promise.race([navigator.serviceWorker.ready, new Promise((r) => { setTimeout(r, 4000, null); })]);
+}
+
+const stateUrl = () => new URL(core().KEY, document.baseURI).href;
+async function readState() {
+  try { const hit = await (await caches.open(core().CACHE)).match(stateUrl()); return hit ? await hit.json() : {}; } catch { return {}; }
 }
 
 /** Hand the service worker what it needs to know; it cannot read localStorage. */
 async function writeState() {
   if (!('caches' in window) || !core()) return;
-  const cache = await caches.open(core().CACHE);
-  const url = new URL(core().KEY, document.baseURI).href;
-  const old = await cache.match(url).then((r) => (r ? r.json() : {})).catch(() => ({}));
+  const old = await readState();
   const s = store.getState().streak;
-  const next = { on: !!store.settings().reminder, streak: s.current, last: s.last, notified: old.notified || null };
-  await cache.put(url, new Response(JSON.stringify(next), { headers: { 'Content-Type': 'application/json' } }));
+  const next = { on: !!store.settings().reminder, streak: s.current, last: s.last, notified: old.notified || null, pushed: old.pushed || null };
+  await (await caches.open(core().CACHE)).put(stateUrl(), new Response(JSON.stringify(next), { headers: { 'Content-Type': 'application/json' } }));
 }
 
-/** -> 'on' | 'blocked' | 'ask' | 'install' | 'unsupported' */
-async function backgroundStatus() {
-  if (!canCheck()) return 'unsupported';
-  if (Notification.permission === 'denied') return 'blocked';
-  if (Notification.permission !== 'granted') return 'ask';
-  try {
-    const p = await navigator.permissions.query({ name: 'periodic-background-sync' });
-    if (p.state !== 'granted') return 'install';
-    const reg = await registration();
-    if (!reg) return 'install';
-    await reg.periodicSync.register(core().TAG, { minInterval: 12 * 3600 * 1000 });
-    return 'on';
-  } catch { return 'install'; }
+const bytes = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/')), (c) => c.charCodeAt(0));
+const b64 = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+
+/** This phone's push address (made on first use), or null. */
+async function subscription() {
+  const reg = await registration();
+  if (!reg || !reg.pushManager) return null;
+  const have = await reg.pushManager.getSubscription();
+  if (have) return have;
+  const made = reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: bytes(PUSH_KEY) });
+  made.catch(() => {});
+  return Promise.race([made, new Promise((r) => { setTimeout(r, 30000, null); })]); // some browsers never answer
 }
 
-/** Keep the service worker up to date. Called at start-up and after every change of progress. */
-export async function syncReminder() {
-  try {
-    await writeState();
-    if (store.settings().reminder) await backgroundStatus();
-    else if (canCheck()) {
-      const reg = await navigator.serviceWorker.getRegistration();
-      if (reg) await reg.periodicSync.unregister(core().TAG);
-    }
-  } catch { /* reminders are a bonus: never disturb the app */ }
+/** The text GitHub needs: where to send, at which hour, in which time zone. */
+function makeCode(sub) {
+  const data = { h: store.settings().reminderHour, z: Intl.DateTimeFormat().resolvedOptions().timeZone, e: sub.endpoint, k: b64(sub.getKey('p256dh')), a: b64(sub.getKey('auth')) };
+  return `shqipe1.${b64(new TextEncoder().encode(JSON.stringify(data)))}`;
+}
+const isCopied = (code) => store.getFlag('pushCode') === hashString(code);
+
+/** -> { status:'unsupported'|'blocked'|'ask'|'off'|'error'|'copy'|'waiting'|'connected', code? } */
+async function phoneStatus() {
+  if (!canPush()) return { status: 'unsupported' };
+  if (Notification.permission === 'denied') return { status: 'blocked' };
+  if (Notification.permission !== 'granted') return { status: 'ask' };
+  if (!store.settings().reminder) return { status: 'off' };
+  let sub = null;
+  try { sub = await subscription(); } catch { /* offline, or no push service */ }
+  if (!sub) return { status: 'error' };
+  const code = makeCode(sub);
+  const copied = isCopied(code);
+  store.setFlag('pushTodo', !copied);
+  if (!copied) return { status: 'copy', code };
+  const { pushed } = await readState();
+  return { status: pushed && Date.now() - pushed < 3 * 86400000 ? 'connected' : 'waiting', code };
+}
+
+/** Android's background check, the fallback while no push has arrived. */
+async function periodicCheck(on) {
+  if (!('ServiceWorkerRegistration' in window) || !('periodicSync' in ServiceWorkerRegistration.prototype)) return;
+  const reg = await navigator.serviceWorker.getRegistration();
+  if (!reg) return;
+  if (on) await reg.periodicSync.register(core().TAG, { minInterval: 12 * 3600 * 1000 });
+  else await reg.periodicSync.unregister(core().TAG);
 }
 
 let timer = null;
 export function startReminders() {
-  syncReminder();
-  store.onChange(() => { clearTimeout(timer); timer = setTimeout(syncReminder, 400); });
+  const sync = () => { clearTimeout(timer); timer = null; writeState().catch(() => {}); };
+  sync();
+  store.onChange(() => { clearTimeout(timer); timer = setTimeout(sync, 300); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden && timer) sync(); });
+  if (store.settings().reminder) {
+    phoneStatus().catch(() => {}); // notices when the phone has changed its address
+    periodicCheck(true).catch(() => {}); // refused unless installed: fine
+  }
 }
+
+/** Something is left to do before reminders arrive. */
+export const reminderTodo = () => !!store.settings().reminder && !!store.getFlag('pushTodo');
 
 async function testNotification() {
   const reg = await registration();
@@ -84,49 +118,85 @@ function calendarLink(hour) {
   return `https://calendar.google.com/calendar/render?${q}`;
 }
 
-const PHONE_TEXT = {
-  on: 'On. Your phone checks about once a day and only reminds you if you have not practised. It picks the moment itself and can skip a day.',
-  ask: 'Reminds you only on days you have not practised yet.',
-  blocked: 'Blocked in your phone settings. Allow notifications for Shqipe there, then come back.',
-  install: 'Not active yet. This works once Shqipe is installed on your home screen and you have used it for a few days.',
-  unsupported: 'This phone does not let the app send reminders by itself. Use the calendar below.',
-};
+function phoneText(status) {
+  const at = time(store.settings().reminderHour);
+  return {
+    unsupported: isIOS()
+      ? 'First install Shqipe: in Safari tap Share, then “Add to Home Screen”. Open it from there and come back here.'
+      : 'This browser cannot receive reminders. Use the calendar below.',
+    blocked: 'Blocked in your phone settings. Allow notifications for Shqipe there, then come back.',
+    ask: `Around ${at}, only on days you have not practised yet.`,
+    off: `Around ${at}, only on days you have not practised yet.`,
+    error: 'Could not reach the notification service. Check your internet and try again.',
+    copy: 'One step left: copy your code and paste it to Claude. You need a new code only when you change the time.',
+    waiting: `Code copied. Paste it to Claude if you have not done so. This changes to “Connected” after the first reminder.`,
+    connected: `✓ Connected. Comes around ${at}, only on days you have not practised yet.`,
+  }[status];
+}
 
-function step(icon, title, text, action) {
+function step(icon, title, text, ...actions) {
   return h('div', { class: 'rem-step' },
     h('span', { class: 'rem-icon', 'aria-hidden': 'true' }, icon),
-    h('div', { class: 'rem-text' }, h('strong', null, title), h('span', null, text), action));
+    h('div', { class: 'rem-text' }, h('strong', null, title), h('span', null, text), h('div', { class: 'rem-row' }, actions)));
+}
+
+async function copyCode(code) {
+  try { await navigator.clipboard.writeText(code); } catch {
+    window.prompt('Copy this code:', code);
+  }
+  store.setFlag('pushCode', hashString(code));
+  store.setFlag('pushTodo', false);
+  toast('Code copied. Now paste it to Claude.', { ms: 4000 });
 }
 
 async function draw(box) {
-  const s = store.settings();
-  const status = await backgroundStatus();
-  const phoneBtn = status === 'ask'
-    ? h('button', { type: 'button', class: 'btn btn-primary me-small-btn', onclick: async () => { await Notification.requestPermission(); store.setSetting('reminder', true); await draw(box); } }, 'Allow notifications')
-    : status === 'on' || status === 'install'
-      ? h('button', { type: 'button', class: 'btn me-small-btn', onclick: testNotification }, 'Send a test')
-      : null;
-  const link = h('a', { class: `btn me-small-btn${status === 'unsupported' ? ' btn-primary' : ''}`, target: '_blank', rel: 'noopener', href: calendarLink(s.reminderHour) }, 'Add to calendar');
+  const buttons = [...box.querySelectorAll('button, select')];
+  for (const b of buttons) b.disabled = true;
+  const busy = setTimeout(() => {
+    const line = box.querySelector('.rem-step .rem-text > span');
+    if (line) line.textContent = 'Connecting… the first time can take half a minute.';
+  }, 300);
+  const { status, code } = await phoneStatus();
+  clearTimeout(busy);
+  const btn = (label, onclick, main = false) => h('button', { type: 'button', class: `btn me-small-btn${main ? ' btn-primary' : ''}`, onclick }, label);
+  const turnOn = async () => {
+    if (Notification.permission === 'default') await Notification.requestPermission();
+    if (Notification.permission === 'granted') { store.setSetting('reminder', true); periodicCheck(true).catch(() => {}); }
+    await draw(box);
+  };
+  const actions = {
+    ask: () => [btn('Turn on', turnOn, true)],
+    off: () => [btn('Turn on', turnOn, true)],
+    error: () => [btn('Try again', () => draw(box), true)],
+    copy: () => [btn('Copy code', async () => { await copyCode(code); await draw(box); }, true), btn('Send a test', testNotification)],
+    waiting: () => [btn('Copy code again', () => copyCode(code)), btn('Send a test', testNotification)],
+    connected: () => [btn('Copy code again', () => copyCode(code)), btn('Send a test', testNotification)],
+  }[status];
+
   const pick = h('select', { class: 'rem-time', 'aria-label': 'Reminder time' }, HOURS.map((x) => h('option', { value: String(x) }, time(x))));
-  pick.value = String(s.reminderHour);
-  pick.addEventListener('change', () => { store.setSetting('reminderHour', Number(pick.value)); link.href = calendarLink(Number(pick.value)); });
+  pick.value = String(store.settings().reminderHour);
+  pick.addEventListener('change', () => { store.setSetting('reminderHour', Number(pick.value)); draw(box); });
 
   clear(box).append(
-    step('🔔', 'Phone notification', PHONE_TEXT[status], phoneBtn),
-    step('📅', 'Calendar alarm', 'A daily event at the time you choose. Pick the time, add it and save. Check there that its alert is switched on.',
-      h('div', { class: 'rem-row' }, pick, link)));
-  if (s.reminder) {
+    h('label', { class: 'rem-when' }, h('strong', null, 'Remind me at'), pick),
+    step('🔔', 'Phone notification', phoneText(status), ...(actions ? actions() : [])),
+    step('📅', 'Or a calendar alarm', 'Rings every day, even if you have practised. After saving, check that its alert is on.',
+      h('a', { class: 'btn me-small-btn', target: '_blank', rel: 'noopener', href: calendarLink(store.settings().reminderHour) }, 'Add to calendar')));
+  if (store.settings().reminder) {
     box.append(h('button', {
       type: 'button', class: 'btn btn-ghost btn-wide', onclick: async () => {
         store.setSetting('reminder', false);
+        store.setFlag('pushTodo', false);
+        try {
+          const reg = await registration();
+          const sub = reg && await reg.pushManager.getSubscription();
+          if (sub) await sub.unsubscribe();
+          await periodicCheck(false);
+        } catch { /* already gone */ }
         await draw(box);
-        toast('Phone reminders are off. Remove the calendar alarm in your calendar app.', { ms: 4500 });
+        toast('Phone reminders are off. A calendar alarm is removed in your calendar app.', { ms: 4500 });
       },
     }, 'Turn off phone reminders'));
-  } else if (status === 'on' || status === 'install') {
-    box.append(h('button', {
-      type: 'button', class: 'btn btn-primary btn-wide', onclick: async () => { store.setSetting('reminder', true); await draw(box); },
-    }, 'Turn on phone reminders'));
   }
 }
 
@@ -144,6 +214,6 @@ export function reminderCard() {
     h('span', { class: 'action-icon', 'aria-hidden': 'true' }, '🔔'),
     h('span', { class: 'action-text' },
       h('span', { class: 'action-title' }, 'Daily reminder'),
-      h('span', { class: 'action-sub' }, on ? 'Phone reminders on · tap to change' : 'Never lose your streak · set it up')),
+      h('span', { class: 'action-sub' }, reminderTodo() ? 'One step left · copy your code' : on ? `On · around ${time(store.settings().reminderHour)}` : 'Never lose your streak · set it up')),
     h('span', { class: 'gr-go', 'aria-hidden': 'true' }, '›'));
 }

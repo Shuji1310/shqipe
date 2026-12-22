@@ -186,24 +186,32 @@ self.addEventListener('fetch', (event) => {
 });
 
 // ---------- streak reminder (see reminder-core.js and js/reminders.js) ----------
-async function remind() {
+async function remind(pushed) {
   const R = self.ShqipeReminder;
   const cache = await caches.open(R.CACHE);
   const key = abs(R.KEY);
   const saved = await cache.match(key);
-  if (!saved) return;
-  const state = await saved.json();
+  const state = saved ? await saved.json().catch(() => ({})) : {};
   const now = new Date();
-  const msg = R.decide(state, now);
-  if (!msg) return;
-  await self.registration.showNotification(msg.title, { body: msg.body, icon: abs('icons/icon-192.png'), tag: R.TAG });
-  state.notified = R.dayKey(now);
+  const msg = pushed ? R.decidePush(state, now) : R.decide(state, now);
+  const icon = abs('icons/icon-192.png');
+  if (msg) {
+    await self.registration.showNotification(msg.title, { body: msg.body, icon, tag: R.TAG });
+    state.notified = R.dayKey(now);
+  } else if (pushed) {
+    // Browsers insist that every push shows something: show it silently and take it away again.
+    await self.registration.showNotification('✓ Streak safe', { body: 'You have already practised today.', icon, tag: R.TAG, silent: true });
+    for (const n of await self.registration.getNotifications({ tag: R.TAG })) n.close();
+  } else return;
+  if (pushed) state.pushed = now.getTime();
   await cache.put(key, new Response(JSON.stringify(state), { headers: { 'Content-Type': 'application/json' } }));
 }
 
 self.addEventListener('periodicsync', (event) => {
-  if (event.tag === self.ShqipeReminder.TAG) event.waitUntil(remind());
+  if (event.tag === self.ShqipeReminder.TAG) event.waitUntil(remind(false));
 });
+
+self.addEventListener('push', (event) => { event.waitUntil(remind(true)); });
 
 self.addEventListener('notificationclick', (event) => {
   event.notification.close();

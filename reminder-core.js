@@ -16,14 +16,24 @@
     return { title: '🦅 Time for a little Albanian', body: 'Five minutes today starts a new streak.' };
   }
 
+  /**
+   * A push arrived at the time the learner chose. -> the reminder, or null when today is done
+   * (or reminders are off here): the service worker then only clears the push away.
+   */
+  function decidePush(state, now) {
+    if (!state || !state.on || state.last === dayKey(now)) return null;
+    return message(state, now);
+  }
+
   /** state = { on, streak, last:'YYYY-MM-DD', notified:'YYYY-MM-DD' } -> { title, body } or null */
   function decide(state, now) {
     if (!state || !state.on) return null;
+    if (state.pushed && now.getTime() - state.pushed < 3 * 86400000) return null; // pushes work: leave it to them
     const today = dayKey(now);
     if (state.last === today || state.notified === today) return null;
     if (now.getHours() < FROM || now.getHours() >= TO) return null;
     return message(state, now);
   }
 
-  root.ShqipeReminder = { decide, message, dayKey, TAG: 'streak-reminder', CACHE: 'shqipe-reminder', KEY: 'reminder-state.json' };
+  root.ShqipeReminder = { decide, decidePush, message, dayKey, TAG: 'streak-reminder', CACHE: 'shqipe-reminder', KEY: 'reminder-state.json' };
 }(typeof self !== 'undefined' ? self : globalThis));

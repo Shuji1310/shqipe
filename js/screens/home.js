@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { units, getLesson, getUnit } from '../content.js';
 import { h, mascot, ring, toast, safeColor, inkOn, versionFooter } from '../ui.js';
 import { navigate } from '../main.js';
-import { openReminders } from '../reminders.js';
+import { openReminders, reminderTodo } from '../reminders.js';
 
 const ROW = 132;      // vertical distance between stops (px)
 const TOP = 96;       // room above the first stop (Shqipe perches there)
@@ -139,8 +139,8 @@ function hero(target) {
 function shortcuts() {
   const link = (hash, icon, label, cls = '') => h('a', { class: `pill ${cls}`.trim(), href: hash }, h('span', { 'aria-hidden': 'true' }, icon), label);
   return h('div', { class: 'pill-row' },
-    store.settings().reminder || store.getFlag('reminderSeen') ? null
-      : h('button', { type: 'button', class: 'pill pill-due', onclick: openReminders }, h('span', { 'aria-hidden': 'true' }, '🔔'), 'Remind me daily'),
+    !reminderTodo() && (store.settings().reminder || store.getFlag('reminderSeen')) ? null
+      : h('button', { type: 'button', class: 'pill pill-due', onclick: openReminders }, h('span', { 'aria-hidden': 'true' }, '🔔'), reminderTodo() ? 'Finish your reminder' : 'Remind me daily'),
     link('#/alphabet', '🔤', 'Alphabet'),
     link('#/phrasebook', '🧳', 'Phrasebook'),
     link('#/game', '⚡', 'Speed match'));
