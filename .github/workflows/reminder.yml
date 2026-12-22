@@ -5,6 +5,11 @@ on:
   schedule:
     - cron: '4,34 4-22 * * *' # UTC
   workflow_dispatch: # "Run workflow" sends a test at once
+    inputs:
+      like_timer:
+        description: Behave like the timer (right hour only, once a day)
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: streak-reminder
@@ -14,6 +19,7 @@ jobs:
     timeout-minutes: 5
     env:
       REMINDER_CODE: ${{ secrets.REMINDER_CODE }}
+      TIMER: ${{ github.event_name == 'schedule' || inputs.like_timer }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -22,18 +28,18 @@ jobs:
       - id: check
         run: node tools/send-reminder.mjs check
       - id: sent
-        if: github.event_name == 'schedule' && steps.check.outputs.due == 'true'
+        if: env.TIMER == 'true' && steps.check.outputs.due == 'true'
         uses: actions/cache/restore@v6
         with:
           path: sent.txt
           key: sent-${{ steps.check.outputs.day }}
           lookup-only: true
       - id: send
-        if: github.event_name == 'workflow_dispatch' || (steps.check.outputs.due == 'true' && steps.sent.outputs.cache-hit != 'true')
+        if: env.TIMER != 'true' || (steps.check.outputs.due == 'true' && steps.sent.outputs.cache-hit != 'true')
         env:
           VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
         run: node tools/send-reminder.mjs send && date > sent.txt
-      - if: github.event_name == 'schedule' && steps.send.outcome == 'success'
+      - if: env.TIMER == 'true' && steps.send.outcome == 'success'
         uses: actions/cache/save@v6
         with:
           path: sent.txt
