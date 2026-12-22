@@ -78,6 +78,8 @@ export function buildLexicon(units) {
 }
 
 /** content.js hands over the course vocabulary (see buildLexicon). Pass nothing to clear it. */
+/** More real words (verb forms) a typo must not turn into. */
+export function addToLexicon(texts) { for (const t of texts) for (const w of typoForm(t).split(' ')) if (w) lexicon.add(w); }
 export function setLexicon(words) { lexicon = words instanceof Set ? words : new Set(words || []); }
 
 // A typo is forgiven only inside a word longer than 5 letters, never at the first letter and
@@ -147,7 +149,8 @@ export function answerText(ex) {
     case 'fill': return String(ex.sentence ?? '').replace('___', ex.options?.[ex.answer] ?? '___');
     case 'bank': return String(ex.answer ?? '');
     case 'type': return String(ex.answers?.[0] ?? '');
-    case 'listen': return String(ex.sq ?? '');
+    case 'listen':
+    case 'speak': return String(ex.sq ?? '');
     case 'truefalse': return ex.answer ? 'True' : 'False';
     case 'match': return (ex.pairs || []).map((p) => `${p.sq} = ${p.en}`).join(' · ');
     default: return '';
@@ -175,7 +178,8 @@ export function albanianText(ex) {
     case 'fill': return answerText(ex);
     case 'bank': return ex.direction === 'sq2en' ? ex.prompt : ex.answer;
     case 'type': return ex.direction === 'sq2en' ? ex.prompt : (ex.answers?.[0] ?? '');
-    case 'listen': return ex.sq || '';
+    case 'listen':
+    case 'speak': return ex.sq || '';
     default: return '';
   }
 }
@@ -213,6 +217,8 @@ export function checkExercise(ex, given) {
       return checkText(given, ex.answers, { lang: ex.direction === 'en2sq' ? 'sq' : 'en' });
     case 'listen':
       return checkText(given, [ex.sq], { lang: 'sq' });
+    case 'speak': // judged while listening (speech-match.js)
+      return { correct: !!given?.ok, given: String(given?.heard ?? ''), answer };
     case 'match': {
       const wrong = Number(given?.wrong ?? 0);
       return { correct: wrong <= 1, given: wrong ? `${wrong} wrong ${wrong === 1 ? 'try' : 'tries'}` : '', answer };

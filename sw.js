@@ -21,6 +21,10 @@ const SHELL = [
   'js/content.js',
   'js/audio.js',
   'js/reminders.js',
+  'js/speech.js',
+  'js/speech-match.js',
+  'js/speaking.js',
+  'js/verbs.js',
   'js/ui.js',
   'js/check.js',
   'js/exercises.js',
@@ -36,6 +40,8 @@ const SHELL = [
   'js/screens/story.js',
   'js/screens/game.js',
   'js/screens/profile.js',
+  'js/screens/speak.js',
+  'js/screens/verbs.js',
   'icons/icon.svg',
   'icons/icon-maskable.svg',
   'icons/icon-192.png',
@@ -49,6 +55,7 @@ const CONTENT = [
   'content/alphabet.json',
   'content/phrasebook.json',
   'content/glossary.json',
+  'content/verbs.json',
   ...Array.from({ length: 12 }, (_, i) => `content/units/u${String(i + 1).padStart(2, '0')}.json`),
 ];
 

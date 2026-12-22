@@ -7,6 +7,8 @@ import { sfx, canSpeak, voiceNotice, stopSpeaking, speak } from '../audio.js';
 import { promptText } from '../check.js';
 import { navigate, leaveTo } from '../main.js';
 import { reminderCard } from '../reminders.js';
+import { canRecognise } from '../speech.js';
+import { withSpeaking } from '../speaking.js';
 import { postcard } from './unit.js';
 
 const GENDER = { m: 'masculine', f: 'feminine', n: 'neuter' };
@@ -65,7 +67,8 @@ function introPage(unit, lesson, index) {
     h('ul', { class: 'plan' },
       h('li', null, h('span', { 'aria-hidden': 'true' }, '📖'), ' The rule'),
       h('li', null, h('span', { 'aria-hidden': 'true' }, '🗂️'), ` ${(lesson.vocab || []).length} new words`),
-      h('li', null, h('span', { 'aria-hidden': 'true' }, '✍️'), ` ${(lesson.exercises || []).length} exercises`)));
+      h('li', null, h('span', { 'aria-hidden': 'true' }, '✍️'), ` ${(lesson.exercises || []).length} exercises`),
+      store.settings().speaking && canRecognise() ? h('li', null, h('span', { 'aria-hidden': 'true' }, '🎤'), ' 2 to say out loud') : null));
 }
 
 function rulePages(rule) {
@@ -220,7 +223,8 @@ export const lessonScreen = {
         type: 'button', class: 'rule-btn', 'aria-label': 'Open the rule',
         onclick: () => sheet({ title: 'The rule', content: ruleCard(lesson.rule), className: 'sheet-tall' }),
       }, h('span', { 'aria-hidden': 'true' }, '📖'), ' Rule') : null;
-      active = runSession(container, lesson.exercises || [], {
+      const speaking = store.settings().speaking && canRecognise();
+      active = runSession(container, speaking ? withSpeaking(lesson.exercises || [], lesson) : lesson.exercises || [], {
         title: lesson.title,
         headerExtra: ruleBtn,
         onQuit: toUnit,

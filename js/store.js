@@ -14,7 +14,7 @@ function storage() {
   try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; }
 }
 
-const DEFAULT_SETTINGS = { theme: 'auto', sound: true, audioSpeed: 1, dailyTarget: 20, reminder: false, reminderHour: 19 };
+const DEFAULT_SETTINGS = { theme: 'auto', sound: true, audioSpeed: 1, dailyTarget: 20, reminder: false, reminderHour: 19, speaking: true };
 
 function freshState() {
   return {
@@ -40,7 +40,7 @@ const count = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 /** A valid value for a setting, or undefined when it cannot be used. */
 function cleanSetting(key, value) {
   if (key === 'theme') return ['light', 'dark', 'auto'].includes(value) ? value : undefined;
-  if (key === 'sound' || key === 'reminder') return !!value;
+  if (key === 'sound' || key === 'reminder' || key === 'speaking') return !!value;
   if (key === 'reminderHour') return Math.min(22, Math.max(7, Math.round(Number(value) || DEFAULT_SETTINGS.reminderHour)));
   if (key === 'audioSpeed') return Math.min(1.5, Math.max(0.5, Number(value) || 1));
   if (key === 'dailyTarget') return Math.min(500, Math.max(5, Math.round(Number(value) || DEFAULT_SETTINGS.dailyTarget)));

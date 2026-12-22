@@ -141,6 +141,8 @@ function shortcuts() {
   return h('div', { class: 'pill-row' },
     !reminderTodo() && (store.settings().reminder || store.getFlag('reminderSeen')) ? null
       : h('button', { type: 'button', class: 'pill pill-due', onclick: openReminders }, h('span', { 'aria-hidden': 'true' }, '🔔'), reminderTodo() ? 'Finish your reminder' : 'Remind me daily'),
+    link('#/speak', '🎤', 'Speaking'),
+    link('#/verbs', '🔧', 'Verbs'),
     link('#/alphabet', '🔤', 'Alphabet'),
     link('#/phrasebook', '🧳', 'Phrasebook'),
     link('#/game', '⚡', 'Speed match'));

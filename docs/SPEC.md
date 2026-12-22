@@ -144,3 +144,7 @@ Rules:
 - The home screen is a winding road map going down the page; each stop is a place with its emoji, name and stars. Shqipe the eagle (inline SVG, friendly, simple shapes) sits at the current stop and reacts (happy / thinking / cheering) in lessons.
 - Motion: small bounces on tap, progress bar fills, confetti on lesson finish, shake on wrong. Respect `prefers-reduced-motion`.
 - Sound effects generated with WebAudio (no audio files). Speech via `speechSynthesis` with an `sq` voice.
+
+## Added later (v1.9)
+- Exercise type `speak` `{type:'speak', sq, en}` is made at run time (`js/speaking.js`), never written in content files. It is passed or skipped, never marked wrong. Matching rules: `js/speech-match.js`.
+- `content/verbs.json`: verb trainer. Six forms per row (unë, ti, ai/ajo, ne, ju, ata/ato); `subj` is the form after *të*.

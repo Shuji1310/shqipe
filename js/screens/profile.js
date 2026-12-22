@@ -5,6 +5,7 @@ import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn, versio
 import { canSpeak, speak, sfx, hasRecordedVoice, allClipUrls } from '../audio.js';
 import { navigate } from '../main.js';
 import { reminderCard } from '../reminders.js';
+import { canRecognise } from '../speech.js';
 import { postcard } from './unit.js';
 import { bestScore } from './game.js';
 
@@ -162,6 +163,7 @@ function settingsCard() {
     row('Theme', 'Auto follows your phone', seg('Theme', [['auto', 'Auto'], ['light', 'Light'], ['dark', 'Dark']], s.theme, (v) => store.setSetting('theme', v))),
     row('Sound effects', 'Dings, taps and fanfares', seg('Sound effects', [[true, 'On'], [false, 'Off']], !!s.sound, (v) => { store.setSetting('sound', v); if (v) sfx.correct(); })),
     row('Speech speed', 'How fast Albanian is read out', seg('Speech speed', speeds, speedNow, (v) => { store.setSetting('audioSpeed', v); speak('Mirëdita!'); })),
+    canRecognise() ? row('Speaking in lessons', 'Two sentences to say out loud', seg('Speaking in lessons', [[true, 'On'], [false, 'Off']], !!s.speaking, (v) => store.setSetting('speaking', v))) : null,
     row('Daily goal', goalNow ? 'XP per day' : `XP per day (now ${s.dailyTarget})`, seg('Daily goal', goals, goalNow, (v) => { store.setSetting('dailyTarget', v); toast(`Daily goal: ${v} XP. ${v >= 30 ? 'Ambitious!' : 'Steady wins.'}`); })));
 }
 
@@ -202,7 +204,7 @@ function voiceCard() {
           h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.') }, '▶ Anila'),
           h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i' }) }, '▶ Ilir')),
         offline ? h('div', { class: 'me-voice-offline' },
-          h('span', null, 'Audio you have heard works offline. Save all of it (about 25 MB) to learn anywhere.'),
+          h('span', null, 'Audio you have heard works offline. Save all of it (about 30 MB) to learn anywhere.'),
           saveBtn) : null));
   }
   if (canSpeak()) {

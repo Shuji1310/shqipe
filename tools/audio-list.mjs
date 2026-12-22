@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { audioKey, audioText, albanianText } from '../js/check.js';
+import { phrase } from '../js/verbs.js';
+import { lessonSentences } from '../js/speaking.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(readFileSync(join(root, 'content', p), 'utf8'));
@@ -32,6 +34,7 @@ for (const id of read('index.json').units) {
     for (const s of l.rule.sections) (s.examples || []).forEach((x) => add(x.sq));
     l.vocab.forEach((v) => add(v.sq));
     l.exercises.forEach(addExercise);
+    lessonSentences(l).forEach((x) => add(x.sq));
   }
   u.checkpoint.exercises.forEach(addExercise);
   for (const line of u.story.lines) {
@@ -40,6 +43,7 @@ for (const id of read('index.json').units) {
   }
   (u.story.questions || []).forEach(addExercise);
 }
+for (const v of read('verbs.json').verbs) for (const t of ['present', 'past', 'future']) for (let p = 0; p < 6; p++) add(phrase(v, t, p));
 for (const l of read('alphabet.json').letters) add(l.word);
 for (const c of read('phrasebook.json').categories) c.phrases.forEach((p) => add(p.sq));
 ['Mirëdita!', 'Mirëdita! Unë jam Shqipe.'].forEach((t) => add(t));

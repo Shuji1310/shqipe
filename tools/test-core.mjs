@@ -405,7 +405,7 @@ test('a damaged save or backup cannot break the app', () => {
   assert.deepEqual(store.srsItems().map((i) => [i.id, i.box, i.due]), [['e', 1, 0], ['f', 5, 5]]);
   assert.equal(store.srsDue().length, 2);
   assert.deepEqual(store.streak(), { current: 0, best: 0, doneToday: false });
-  assert.deepEqual(store.settings(), { theme: 'auto', sound: false, audioSpeed: 1.5, dailyTarget: 20, reminder: false, reminderHour: 19 });
+  assert.deepEqual(store.settings(), { theme: 'auto', sound: false, audioSpeed: 1.5, dailyTarget: 20, reminder: false, reminderHour: 19, speaking: true });
   assert.equal(store.dailyGoal().target, 20);
   assert.ok(Array.isArray(store.achievements()));
   store.addXp(1, 'test'); // achievements run over the cleaned state without throwing
@@ -503,6 +503,47 @@ test('push sender: right hour in the right time zone, summer and winter; bad cod
   assert.equal(schedule(c, new Date('2026-12-22T21:04:00Z')).due, false);
   assert.throws(() => parseCode('hello'));
   assert.throws(() => parseCode('shqipe1.' + Buffer.from('{"h":19}').toString('base64url')));
+});
+
+test('speaking: real recogniser output is judged fairly', async () => {
+  const { judge, speakable, numberWords } = await import('../js/speech-match.js');
+  assert.equal(judge('Genti është nga Belgjika.', ['genti është nga belgjika']).ok, true);
+  assert.equal(judge('Jam njëzet e pesë vjeç.', ['jam 25 vjeç']).ok, true);
+  const half = judge('Dua një kafe me sheqer.', ['dua një kafe']);
+  assert.equal(half.ok, false);
+  assert.deepEqual(half.hits, [true, true, true, false, false]);
+  assert.equal(judge('Makina është e kuqe.', ['lulja është e kuqe']).ok, false);
+  assert.equal(judge('Dua një kafe.', []).ok, false);
+  assert.equal(numberWords(21), 'njëzet e një');
+  assert.equal(numberWords(14), 'katërmbëdhjetë');
+  assert.equal(speakable('Dua një kafe, ju lutem.'), true);
+  assert.equal(speakable('Kafe? Po, kafe tani.'), false);
+  assert.equal(speakable('Si je?'), false);
+});
+
+test('verbs: every drill question is solvable, unambiguous and recorded', async () => {
+  const v = await import('../js/verbs.js');
+  const { verbs } = JSON.parse(readFileSync(new URL('../content/verbs.json', import.meta.url), 'utf8'));
+  const clips = new Set(JSON.parse(readFileSync(new URL('../audio/index.json', import.meta.url), 'utf8')).a);
+  check.addToLexicon(verbs.flatMap((x) => [...x.present, ...x.past, ...x.subj]));
+  for (const known of [0, 1]) {
+    const stats = new Proxy({}, { get: () => known });
+    for (const verb of verbs) {
+      assert.ok([verb.present, verb.past, verb.subj].every((r) => r.length === 6));
+      const list = v.drill([verb], stats, ['present', 'past', 'future'], 99);
+      assert.equal(list.length, 18);
+      for (const q of list) {
+        assert.ok(clips.has(check.audioKey(check.albanianText(q))), 'no clip: ' + check.albanianText(q));
+        if (q.type === 'fill') { assert.equal(new Set(q.options).size, 4); assert.equal(check.checkExercise(q, q.answer).correct, true); } else for (const a of q.answers) assert.equal(check.checkExercise(q, a).correct, true);
+      }
+    }
+  }
+  const punoj = verbs.find((x) => x.sq === 'punoj');
+  const we = v.drill([punoj], { 'punoj:past:3': 1 }, ['past'], 6, () => 0).find((q) => q.type === 'type');
+  assert.equal(check.checkExercise(we, 'punuat').correct, false); // a real other form is not a typo
+  assert.equal(check.checkExercise(we, 'ne punuam').correct, true);
+  assert.equal(v.english(verbs[0], 'past', 3), 'we were');
+  assert.equal(v.activeVerbs(verbs, {}, 'present').length, 4);
 });
 
 await Promise.all(pending);

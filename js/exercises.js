@@ -1,6 +1,9 @@
-// The 7 exercise types, the feedback sheet and the session runner.
+// The 8 exercise types, the feedback sheet and the session runner.
 import { h, clear, append, mascot, speakerButton, confirmDialog, mdEl, sheetOpen, toast } from './ui.js';
 import { canSpeak, speak, stopSpeaking, sfx } from './audio.js';
+import { listenOnce, SPEECH_ERRORS } from './speech.js';
+import { judge, sentenceWords } from './speech-match.js';
+import { getFlag, setFlag } from './store.js';
 import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle, glossOf } from './check.js';
 
 const PRAISE = [['Saktë!', 'Correct'], ['Bravo!', 'Well done'], ['Shumë mirë!', 'Very good'], ['Të lumtë!', 'Good for you']];
@@ -12,6 +15,7 @@ const KICKER = {
   truefalse: 'True or false?',
   match: 'Match the pairs',
   listen: 'Type what you hear',
+  speak: 'Say this out loud',
 };
 
 function kickerFor(ex) {
@@ -101,7 +105,7 @@ function hintText(text) {
   });
 }
 
-// ---------- the 7 types: each returns { get(), lock(result), auto?:true, focus?() } ----------
+// ---------- the 8 types: each returns { get(), lock(result), auto?:true, focus?(), destroy?() } ----------
 const TYPES = {
   mcq(ex, body, api) {
     body.append(h('h2', { class: 'ex-prompt' }, ex.prompt));
@@ -154,6 +158,63 @@ const TYPES = {
         else if (val === given) b.classList.add('is-wrong');
       }),
     };
+  },
+
+  // Say the sentence. Only ever passed or skipped: the recogniser is not good enough to mark
+  // somebody wrong, so a sentence that will not work costs nothing.
+  speak(ex, body, api) {
+    let stop = null;
+    let tries = 0;
+    let result = { ok: false, heard: '' };
+    const shown = String(ex.sq).split(/(\s+)/);
+    const isWord = (p) => sentenceWords(p).length > 0;
+    const spans = shown.map((p) => (isWord(p) ? h('span', { class: 'say-word' }, p) : p));
+    const words = spans.filter((s) => typeof s !== 'string');
+    const status = h('p', { class: 'say-status', role: 'status', 'aria-live': 'polite' }, 'Tap the microphone and read the sentence.');
+    const heard = h('p', { class: 'say-heard', lang: 'sq' });
+    const mic = h('button', { type: 'button', class: 'mic', 'aria-label': 'Speak', onclick: () => (stop ? cancel() : start()) }, h('span', { 'aria-hidden': 'true' }, '🎤'));
+    const skip = h('button', { type: 'button', class: 'btn btn-ghost btn-wide say-skip', onclick: () => { cancel(); api.skip(ex.skipOne ? 'one' : 'all'); } }, ex.skipOne ? 'Skip this one' : 'I can’t speak now');
+    const move = h('button', { type: 'button', class: 'btn btn-ghost btn-wide say-skip', hidden: true, onclick: () => { cancel(); api.skip('one'); } }, 'Move on, no points lost');
+
+    function idle(text) { stop = null; mic.classList.remove('is-on'); mic.setAttribute('aria-label', 'Speak'); status.textContent = text; }
+    function cancel() { if (stop) stop(); if (stop) idle('Tap the microphone and read the sentence.'); }
+    function failed(text) {
+      idle(text);
+      tries += 1;
+      if (tries >= 3) { move.hidden = false; if (ex.skipOne) skip.hidden = true; }
+    }
+    function start() {
+      stopSpeaking(); // the phone must not hear itself
+      words.forEach((w) => w.classList.remove('is-hit', 'is-miss'));
+      heard.textContent = '';
+      mic.classList.add('is-on');
+      mic.setAttribute('aria-label', 'Stop listening');
+      status.textContent = 'Getting ready…';
+      stop = listenOnce({
+        onStart: () => { status.textContent = 'Listening… speak now'; },
+        onError: (kind) => failed(SPEECH_ERRORS[kind] || SPEECH_ERRORS.other),
+        onResult: (guesses) => {
+          const j = judge(ex.sq, guesses);
+          words.forEach((w, i) => w.classList.add(j.hits[i] ? 'is-hit' : 'is-miss'));
+          heard.textContent = j.heard ? `I heard: “${j.heard}”` : '';
+          if (j.ok) { result = { ok: true, heard: j.heard }; idle('Got it!'); api.submit(); return; }
+          sfx.wrong();
+          failed('Not quite. Listen once more, then say the red words clearly.');
+        },
+      });
+    }
+
+    body.append(
+      h('div', { class: 'say-card' }, h('p', { class: 'say-text', lang: 'sq' }, spans), h('p', { class: 'fill-en' }, ex.en)),
+      h('div', { class: 'say-help' },
+        h('span', { class: 'say-help-label' }, 'Need help? Hear it first'),
+        speakerButton(() => { cancel(); return ex.sq; }, { size: 'md', label: 'Hear the sentence' }),
+        speakerButton(() => { cancel(); return ex.sq; }, { slow: true, size: 'md' })),
+      h('div', { class: 'say-mic' }, mic, status, heard),
+      move, skip,
+      getFlag('speechNote') ? null : h('p', { class: 'say-note' }, 'To check your speech, your browser sends the recording to its speech service (Google, in Chrome). Shqipe does not keep it.'));
+    setFlag('speechNote', true);
+    return { auto: true, get: () => result, lock: () => { mic.disabled = true; skip.hidden = true; move.hidden = true; }, destroy: cancel };
   },
 
   bank(ex, body, api) {
@@ -286,6 +347,7 @@ function feedbackSheet(ex, original, result, onContinue) {
       : `All matched, but with ${result.given}. These pairs will come back once more.`));
   }
   if (original.type === 'listen' && original.en) lines.push(h('p', { class: 'fb-gloss' }, `“${original.sq}” means “${original.en}”`));
+  if (ex.type === 'speak') lines.push(h('p', { class: 'fb-gloss' }, `“${ex.sq}” means “${ex.en}”`));
   if (ex.explain) lines.push(mdEl(ex.explain, 'fb-explain'));
 
   const btn = h('button', { type: 'button', class: 'btn btn-wide fb-continue', onclick: () => onContinue() }, 'Continue');
@@ -316,7 +378,7 @@ function feedbackSheet(ex, original, result, onContinue) {
  * pool (English words used as distractors when a listen exercise has to become a word bank).
  * Returns { el, destroy() }.
  */
-export function renderExercise(container, exercise, { onAnswer, onCheck, salt = '', retry = false, pool = [] } = {}) {
+export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip, salt = '', retry = false, pool = [] } = {}) {
   const ex = exercise && exercise.type === 'listen' && !canSpeak() ? listenFallback(exercise, pool) : exercise;
   const make = ex && TYPES[ex.type];
   clear(container);
@@ -340,6 +402,7 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, salt = 
     salt: String(salt),
     setReady: (ok) => { if (!checked) checkBtn.disabled = !ok; },
     submit: () => submit(),
+    skip: (scope) => { if (!checked && !destroyed && onSkip) onSkip(scope); },
     autoSpeak: (text, always = false) => {
       clearTimeout(speakTimer);
       speakTimer = setTimeout(() => speak(text, { auto: !always }), 350);
@@ -399,6 +462,7 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, salt = 
       document.removeEventListener('keydown', onKey);
       destroyed = true;
       finished = true;
+      if (ctl.destroy) ctl.destroy();
       root.remove();
     },
   };
@@ -421,6 +485,7 @@ export function runSession(container, exercises, { title = 'Lesson', onFinish, o
   const queue = list.map((exercise, index) => ({ exercise, index, retry: false }));
   const mistakes = [];
   const pool = englishPool(list);
+  let total = list.length; // skipped speaking exercises do not count
   let pos = 0, correct = 0, combo = 0, current = null, dead = false, over = false, asking = null;
 
   const nothingToLose = () => dead || over || !confirmQuit || pos === 0;
@@ -465,7 +530,7 @@ export function runSession(container, exercises, { title = 'Lesson', onFinish, o
     if (pos >= queue.length) {
       current = null;
       over = true;
-      if (onFinish) onFinish({ correct, total: list.length, mistakes });
+      if (onFinish) onFinish({ correct, total, mistakes });
       return;
     }
     const item = queue[pos];
@@ -494,6 +559,15 @@ export function runSession(container, exercises, { title = 'Lesson', onFinish, o
         if (onProgress) onProgress({ done: pos + 1, total: queue.length, correct, last: res });
       },
       onAnswer: () => { pos++; stopSpeaking(); next(); },
+      // 'one': only this exercise; 'all': no more speaking in this round
+      onSkip: (scope) => {
+        const before = queue.length;
+        for (let i = queue.length - 1; i >= pos; i--) if (i === pos || (scope === 'all' && queue[i].exercise.type === 'speak')) queue.splice(i, 1);
+        total -= before - queue.length;
+        stopSpeaking();
+        current.destroy();
+        next();
+      },
     });
   }
 

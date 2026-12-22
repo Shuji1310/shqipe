@@ -1,0 +1,58 @@
+// Listening to the learner: a thin layer over the browser's speech recognition (Chrome / Android).
+import { getFlag, setFlag } from './store.js';
+
+const Recognition = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
+const isIOS = typeof navigator !== 'undefined' && (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
+
+/** Can this device check spoken Albanian? (iPhones have a recogniser, but not for Albanian.) */
+export function canRecognise() { return !!Recognition && !isIOS && !getFlag('noAlbanianSpeech'); }
+
+export const SPEECH_ERRORS = {
+  blocked: 'The microphone is blocked. Allow it for Shqipe in your phone settings, then try again.',
+  offline: 'Speaking needs internet. Check your connection or skip this one.',
+  silence: 'I did not hear anything. Tap the microphone and speak up.',
+  unsupported: 'This phone cannot check spoken Albanian.',
+  other: 'That did not work. Tap the microphone to try again.',
+};
+const KIND = {
+  'not-allowed': 'blocked', 'service-not-allowed': 'blocked', 'audio-capture': 'blocked', network: 'offline',
+  'no-speech': 'silence', 'language-not-supported': 'unsupported',
+};
+
+/**
+ * Listen once. onResult(transcripts) fires at most once with every guess the recogniser has;
+ * otherwise onError(kind) — a key of SPEECH_ERRORS. -> stop(), which cancels silently.
+ */
+export function listenOnce({ onStart, onResult, onError }) {
+  if (!Recognition) { onError('unsupported'); return () => {}; }
+  let done = false;
+  let rec = null;
+  let guard = null;
+  const end = (fn, arg) => { if (done) return; done = true; clearTimeout(guard); if (fn) fn(arg); };
+  try {
+    rec = new Recognition();
+    rec.lang = 'sq-AL';
+    rec.maxAlternatives = 5;
+    rec.interimResults = false;
+    rec.continuous = false;
+    rec.onstart = () => { if (!done && onStart) onStart(); };
+    rec.onresult = (e) => {
+      const guesses = [];
+      let joined = '';
+      for (const r of e.results) {
+        joined += ` ${r[0].transcript}`;
+        for (const a of r) guesses.push(a.transcript);
+      }
+      end(onResult, [joined.trim(), ...guesses].filter(Boolean));
+    };
+    rec.onerror = (e) => {
+      const kind = KIND[e.error] || 'other';
+      if (kind === 'unsupported') setFlag('noAlbanianSpeech', true);
+      end(onError, kind);
+    };
+    rec.onend = () => end(onError, 'silence');
+    rec.start();
+    guard = setTimeout(() => { end(onError, 'silence'); try { rec.abort(); } catch { /* gone */ } }, 15000);
+  } catch { end(onError, 'other'); }
+  return () => { end(null); try { rec && rec.abort(); } catch { /* gone */ } };
+}

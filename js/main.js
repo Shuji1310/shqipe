@@ -11,7 +11,7 @@ import { lessonScreen, checkpointScreen } from './screens/lesson.js';
 const screens = new Map();
 const IMMERSIVE = new Set(['lesson', 'checkpoint', 'story', 'game']);
 const TABS = [
-  { name: 'home', hash: '#/', label: 'Journey', icon: '🗺️', also: ['unit'] },
+  { name: 'home', hash: '#/', label: 'Journey', icon: '🗺️', also: ['unit', 'speak', 'verbs'] },
   { name: 'review', hash: '#/review', label: 'Review', icon: '🔁', also: [] },
   { name: 'grammar', hash: '#/grammar', label: 'Grammar', icon: '📖', also: [] },
   { name: 'words', hash: '#/words', label: 'Words', icon: '🔤', also: ['alphabet', 'phrasebook'] },
