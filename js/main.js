@@ -2,7 +2,8 @@
 import * as store from './store.js';
 import { loadCourse } from './content.js';
 import { voicesReady, stopSpeaking } from './audio.js';
-import { h, clear, mascot, closeSheets } from './ui.js';
+import { h, clear, mascot, closeSheets, toast } from './ui.js';
+import { startReminders } from './reminders.js';
 import home from './screens/home.js';
 import unit from './screens/unit.js';
 import { lessonScreen, checkpointScreen } from './screens/lesson.js';
@@ -235,6 +236,31 @@ export function applyTheme() {
   if (meta) meta.setAttribute('content', resolved === 'dark' ? '#17151a' : '#fbf6ee');
 }
 
+// ---------- updates ----------
+/** Tell the learner when a new version has been downloaded; one tap starts it. */
+function watchUpdates() {
+  const sw = navigator.serviceWorker;
+  let hadVersion = !!sw.controller; // the very first install is not an update
+  sw.addEventListener('controllerchange', () => {
+    if (!hadVersion) { hadVersion = true; return; }
+    if (document.querySelector('.update-bar')) return;
+    document.body.append(h('div', { class: 'update-bar', role: 'status' },
+      h('span', null, 'A new version is ready.'),
+      h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => location.reload() }, 'Update now')));
+  });
+  // updateViaCache: version.js must be compared with the server, not with the browser's cache
+  sw.register(new URL('../sw.js', import.meta.url), { updateViaCache: 'none' }).then((reg) => {
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) reg.update().catch(() => {}); });
+  }, () => {});
+}
+
+function announceVersion() {
+  const v = self.SHQIPE_VERSION;
+  if (!v || store.getFlag('version') === v) return;
+  if (store.getState().xp > 0) toast(`Updated to version ${v}`, { ms: 4000 });
+  store.setFlag('version', v);
+}
+
 // ---------- boot ----------
 async function boot() {
   view = document.getElementById('view');
@@ -262,8 +288,12 @@ async function boot() {
   render();
 
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register(new URL('../sw.js', import.meta.url)).catch(() => {});
+    watchUpdates();
   }
+  announceVersion();
+  startReminders();
+  // ask the browser not to clear the progress when storage runs low
+  if (store.getState().xp > 0 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});
 }
 
 if (typeof document !== 'undefined') {

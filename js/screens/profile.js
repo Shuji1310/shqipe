@@ -4,6 +4,7 @@ import { units } from '../content.js';
 import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn, versionFooter } from '../ui.js';
 import { canSpeak, speak, sfx, hasRecordedVoice, allClipUrls } from '../audio.js';
 import { navigate } from '../main.js';
+import { reminderCard } from '../reminders.js';
 import { postcard } from './unit.js';
 import { bestScore } from './game.js';
 
@@ -355,7 +356,7 @@ export default {
     container.append(
       h('header', { class: 'x-head' },
         h('div', { class: 'x-head-text' }, h('h1', { class: 'x-title' }, 'Me'))),
-      hero(), calendar(), stats(),
+      hero(), calendar(), reminderCard(), stats(),
       h('a', { class: 'action-card me-game', href: '#/game' },
         h('span', { class: 'action-icon', 'aria-hidden': 'true' }, '⚡'),
         h('span', { class: 'action-text' },

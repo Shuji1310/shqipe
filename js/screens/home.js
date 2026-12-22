@@ -3,6 +3,7 @@ import * as store from '../store.js';
 import { units, getLesson, getUnit } from '../content.js';
 import { h, mascot, ring, toast, safeColor, inkOn, versionFooter } from '../ui.js';
 import { navigate } from '../main.js';
+import { openReminders } from '../reminders.js';
 
 const ROW = 132;      // vertical distance between stops (px)
 const TOP = 96;       // room above the first stop (Shqipe perches there)
@@ -87,27 +88,59 @@ function header() {
       ring(goal.target ? goal.today / goal.target : 0, { size: 40, stroke: 5, center: goal.today >= goal.target ? '✓' : '🎯', label: '' })));
 }
 
+/** Today's steps as rows: what is done, what is now, what comes after. */
+function planRows(plan, target) {
+  return plan.map((s) => {
+    if (s.kind === 'review') {
+      const n = Math.min(s.due, 15);
+      return {
+        done: s.done, title: s.done ? 'Review done' : s.due ? `Review ${n} ${n === 1 ? 'card' : 'cards'}` : 'Review the new words',
+        sub: s.done ? 'Fresh in your memory' : 'Words and mistakes, before you forget them',
+        label: 'Start review', go: () => navigate('#/review'),
+      };
+    }
+    return s.done
+      ? { done: true, title: 'New lesson done', sub: 'Your streak is safe' }
+      : { done: false, title: s.step.type === 'checkpoint' ? 'Take the checkpoint' : 'Learn something new', sub: target.line, label: target.label, go: target.go };
+  });
+}
+
+function streakLine() {
+  const s = store.streak();
+  const days = `${s.current}-day streak`;
+  if (s.doneToday) return `🔥 ${days} · safe for today`;
+  return s.current ? `🔥 ${days} · practise today to keep it` : '🔥 Practise today to start a streak';
+}
+
 function hero(target) {
   const [sq, en] = greeting();
   const goal = store.dailyGoal();
   const pct = Math.min(100, Math.round((goal.today / (goal.target || 1)) * 100));
+  const rows = planRows(store.todayPlan(), target);
+  const now = rows.find((r) => !r.done);
+  const main = now ? { label: now.label, go: now.go } : { label: 'Keep going', go: target.go };
   return h('section', { class: 'hero' },
     h('div', { class: 'hero-greet' },
       h('span', { class: 'hero-sq', lang: 'sq' }, sq),
       h('span', { class: 'hero-en' }, en)),
-    h('p', { class: 'hero-kicker' }, target.kicker),
-    h('p', { class: 'hero-line' }, target.line),
-    h('button', { type: 'button', class: 'btn btn-hero btn-wide', onclick: target.go }, target.label, h('span', { 'aria-hidden': 'true' }, ' →')),
+    h('h2', { class: 'hero-kicker' }, now ? 'Your plan for today' : 'All done for today — të lumtë!'),
+    h('ol', { class: 'day-plan' }, rows.map((r, i) => h('li', { class: `today-row${r.done ? ' done' : ''}${r === now ? ' now' : ''}` },
+      h('span', { class: 'today-num', 'aria-hidden': 'true' }, r.done ? '✓' : String(i + 1)),
+      h('span', { class: 'today-text' },
+        h('span', { class: 'today-title' }, r.title, r.done ? h('span', { class: 'sr-only' }, ' (done)') : null),
+        r.sub ? h('span', { class: 'today-sub' }, r.sub) : null)))),
+    h('button', { type: 'button', class: 'btn btn-hero btn-wide', onclick: main.go }, main.label, h('span', { 'aria-hidden': 'true' }, ' →')),
+    h('p', { class: 'hero-streak' }, streakLine()),
     h('div', { class: 'hero-goal' },
       h('div', { class: 'hero-goal-bar', role: 'img', 'aria-label': `Daily goal: ${goal.today} of ${goal.target} XP` }, h('span', { style: { width: `${pct}%` } })),
-      h('span', { class: 'hero-goal-text' }, goal.today >= goal.target ? `Daily goal reached · ${goal.today} XP` : `Today ${goal.today} / ${goal.target} XP`)));
+      h('span', { class: 'hero-goal-text' }, goal.today >= goal.target ? `Goal reached · ${goal.today} XP` : `Today ${goal.today} / ${goal.target} XP`)));
 }
 
 function shortcuts() {
-  const due = store.srsDue().length;
   const link = (hash, icon, label, cls = '') => h('a', { class: `pill ${cls}`.trim(), href: hash }, h('span', { 'aria-hidden': 'true' }, icon), label);
   return h('div', { class: 'pill-row' },
-    due > 0 ? link('#/review', '🔁', `Review due: ${due}`, 'pill-due') : null,
+    store.settings().reminder || store.getFlag('reminderSeen') ? null
+      : h('button', { type: 'button', class: 'pill pill-due', onclick: openReminders }, h('span', { 'aria-hidden': 'true' }, '🔔'), 'Remind me daily'),
     link('#/alphabet', '🔤', 'Alphabet'),
     link('#/phrasebook', '🧳', 'Phrasebook'),
     link('#/game', '⚡', 'Speed match'));

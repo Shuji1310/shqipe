@@ -2,7 +2,7 @@
 // App shell: cache first (refreshed in the background). content/*.json: network first, cache as fallback
 // (also when the network is up but too slow to answer).
 // The version comes from version.js: bump it there when shipping a new build so old caches are dropped.
-importScripts('version.js');
+importScripts('version.js', 'reminder-core.js');
 const VERSION = self.SHQIPE_VERSION || 'dev';
 const CACHE = `shqipe-${VERSION}`;
 const AUDIO_CACHE = 'shqipe-audio-1'; // recorded voice clips: kept across app versions
@@ -13,12 +13,14 @@ const SHELL = [
   'index.html',
   'manifest.webmanifest',
   'version.js',
+  'reminder-core.js',
   'css/app.css',
   'css/extras.css',
   'js/main.js',
   'js/store.js',
   'js/content.js',
   'js/audio.js',
+  'js/reminders.js',
   'js/ui.js',
   'js/check.js',
   'js/exercises.js',
@@ -85,7 +87,7 @@ self.addEventListener('install', (event) => {
 self.addEventListener('activate', (event) => {
   event.waitUntil((async () => {
     const names = await caches.keys();
-    await Promise.all(names.filter((n) => n.startsWith('shqipe-') && n !== CACHE && n !== AUDIO_CACHE).map((n) => caches.delete(n)));
+    await Promise.all(names.filter((n) => n.startsWith('shqipe-') && n !== CACHE && n !== AUDIO_CACHE && n !== self.ShqipeReminder.CACHE).map((n) => caches.delete(n)));
     await self.clients.claim();
   })());
 });
@@ -172,6 +174,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return;
+  if (url.pathname.endsWith('.ics')) return; // calendar files open as files, not as the app
   url.hash = '';
   url.search = '';
   let key = url.href;
@@ -180,4 +183,33 @@ self.addEventListener('fetch', (event) => {
   if (key.startsWith(AUDIO_PREFIX) && key.endsWith('.mp3')) event.respondWith(audioClip(request, key));
   else if ((key.startsWith(CONTENT_PREFIX) || key.startsWith(AUDIO_PREFIX)) && key.endsWith('.json')) event.respondWith(networkFirst(event, request, key));
   else event.respondWith(cacheFirst(event, request, key));
+});
+
+// ---------- streak reminder (see reminder-core.js and js/reminders.js) ----------
+async function remind() {
+  const R = self.ShqipeReminder;
+  const cache = await caches.open(R.CACHE);
+  const key = abs(R.KEY);
+  const saved = await cache.match(key);
+  if (!saved) return;
+  const state = await saved.json();
+  const now = new Date();
+  const msg = R.decide(state, now);
+  if (!msg) return;
+  await self.registration.showNotification(msg.title, { body: msg.body, icon: abs('icons/icon-192.png'), tag: R.TAG });
+  state.notified = R.dayKey(now);
+  await cache.put(key, new Response(JSON.stringify(state), { headers: { 'Content-Type': 'application/json' } }));
+}
+
+self.addEventListener('periodicsync', (event) => {
+  if (event.tag === self.ShqipeReminder.TAG) event.waitUntil(remind());
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const open = await self.clients.matchAll({ type: 'window', includeUncontrolled: true });
+    const app = open.find((c) => c.url.startsWith(SCOPE));
+    if (app) await app.focus(); else await self.clients.openWindow(SCOPE);
+  })());
 });

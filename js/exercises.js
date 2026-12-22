@@ -88,7 +88,8 @@ export function setHints(on) { hintsOn = !!on; }
 
 /** Albanian text where every word the course has taught can be tapped for its meaning. */
 function hintText(text) {
-  if (!hintsOn) return [String(text)];
+  // A single word on its own IS the question: its meaning would give the answer away.
+  if (!hintsOn || !/\S\s+\S/.test(String(text).trim())) return [String(text)];
   return String(text).split(/(\s+)/).map((part) => {
     if (!part.trim()) return part;
     const g = glossOf(part);

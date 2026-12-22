@@ -26,6 +26,7 @@ const MIME = {
   '.md': 'text/markdown; charset=utf-8',
   '.woff2': 'font/woff2',
   '.mp3': 'audio/mpeg',
+  '.ics': 'text/calendar; charset=utf-8',
   '.wav': 'audio/wav',
 };
 

@@ -6,6 +6,7 @@ import { runSession, setHints } from '../exercises.js';
 import { sfx, canSpeak, voiceNotice, stopSpeaking, speak } from '../audio.js';
 import { promptText } from '../check.js';
 import { navigate, leaveTo } from '../main.js';
+import { reminderCard } from '../reminders.js';
 import { postcard } from './unit.js';
 
 const GENDER = { m: 'masculine', f: 'feminine', n: 'neuter' };
@@ -157,7 +158,18 @@ function achievementChips(list) {
     h('span', null, h('strong', null, a.title), h('span', { class: 'earned-desc' }, a.desc)))));
 }
 
+/** What the big button after a lesson does: the next open step of today, else the next lesson. */
+function afterLesson(unit) {
+  const review = store.todayPlan().find((s) => s.kind === 'review' && !s.done && s.due > 0);
+  if (review) return { label: 'Next: review', go: () => navigate('#/review', { replace: true }) };
+  const step = store.nextStep();
+  if (step.type === 'lesson') return { label: 'Next lesson', go: () => navigate(`#/lesson/${step.lessonId}`, { replace: true }) };
+  if (step.type === 'checkpoint') return { label: 'To the checkpoint', go: () => navigate(`#/checkpoint/${step.unitId}`, { replace: true }) };
+  return { label: 'Continue', go: () => leaveTo(`#/unit/${unit.id}`) };
+}
+
 function lessonResults(container, { unit, lesson, result, outcome }) {
+  const next = afterLesson(unit);
   const pct = result.total ? Math.round((result.correct / result.total) * 100) : 100;
   const s = store.streak();
   const headline = outcome.stars === 3 ? ['Shkëlqyeshëm!', 'Excellent'] : outcome.stars === 2 ? ['Urime!', 'Congratulations'] : ['Mbaruam!', 'Done'];
@@ -174,9 +186,11 @@ function lessonResults(container, { unit, lesson, result, outcome }) {
     achievementChips(outcome.newAchievements),
     mistakeList(result.mistakes),
     result.mistakes.length ? null : h('p', { class: 'results-note' }, 'Not a single mistake. Shqipe is impressed.'),
+    store.settings().reminder || store.getFlag('reminderSeen') ? null : reminderCard(),
+    lesson.rule ? h('button', { type: 'button', class: 'btn btn-ghost btn-wide', onclick: () => sheet({ title: 'The rule', content: ruleCard(lesson.rule), className: 'sheet-tall' }) }, '📖 Read the rule again') : null,
     h('div', { class: 'results-foot' },
-      lesson.rule ? h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => sheet({ title: 'The rule', content: ruleCard(lesson.rule), className: 'sheet-tall' }) }, '📖 Rule') : null,
-      h('button', { type: 'button', class: 'btn btn-primary btn-grow', onclick: () => leaveTo(`#/unit/${unit.id}`) }, 'Continue'))));
+      h('button', { type: 'button', class: 'btn btn-ghost', onclick: () => leaveTo('#/') }, 'Finish'),
+      h('button', { type: 'button', class: 'btn btn-primary btn-grow', onclick: next.go }, next.label))));
   window.scrollTo(0, 0);
   sfx.finish();
   confetti();

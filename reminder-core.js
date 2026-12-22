@@ -1,0 +1,29 @@
+// Decides whether a streak reminder is due and what it says. Classic script on purpose: the
+// service worker (importScripts), the page (<script>) and tools/test-core.mjs all share it.
+(function (root) {
+  const pad = (n) => String(n).padStart(2, '0');
+  const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+  const FROM = 10; // never wake anybody up:
+  const TO = 22;   // reminders only between 10:00 and 22:00
+
+  function message(state, now) {
+    const before = new Date(now);
+    before.setDate(before.getDate() - 1);
+    const n = Number(state.streak) || 0;
+    if (n > 0 && state.last === dayKey(before)) {
+      return { title: `🔥 Keep your ${n}-day streak`, body: 'You have not practised today. One short lesson is enough.' };
+    }
+    return { title: '🦅 Time for a little Albanian', body: 'Five minutes today starts a new streak.' };
+  }
+
+  /** state = { on, streak, last:'YYYY-MM-DD', notified:'YYYY-MM-DD' } -> { title, body } or null */
+  function decide(state, now) {
+    if (!state || !state.on) return null;
+    const today = dayKey(now);
+    if (state.last === today || state.notified === today) return null;
+    if (now.getHours() < FROM || now.getHours() >= TO) return null;
+    return message(state, now);
+  }
+
+  root.ShqipeReminder = { decide, message, dayKey, TAG: 'streak-reminder', CACHE: 'shqipe-reminder', KEY: 'reminder-state.json' };
+}(typeof self !== 'undefined' ? self : globalThis));

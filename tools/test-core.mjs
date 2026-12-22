@@ -405,7 +405,7 @@ test('a damaged save or backup cannot break the app', () => {
   assert.deepEqual(store.srsItems().map((i) => [i.id, i.box, i.due]), [['e', 1, 0], ['f', 5, 5]]);
   assert.equal(store.srsDue().length, 2);
   assert.deepEqual(store.streak(), { current: 0, best: 0, doneToday: false });
-  assert.deepEqual(store.settings(), { theme: 'auto', sound: false, audioSpeed: 1.5, dailyTarget: 20 });
+  assert.deepEqual(store.settings(), { theme: 'auto', sound: false, audioSpeed: 1.5, dailyTarget: 20, reminder: false, reminderHour: 19 });
   assert.equal(store.dailyGoal().target, 20);
   assert.ok(Array.isArray(store.achievements()));
   store.addXp(1, 'test'); // achievements run over the cleaned state without throwing
@@ -434,6 +434,41 @@ test('word hints: exact and inflected forms find their meaning', async () => {
   assert.equal(glossOf('vajza').en, 'girl');
   assert.equal(glossOf('mike').en, 'friend');
   assert.equal(glossOf('xyz'), null);
+});
+
+test('reminder: only on days without practice, once, at a decent hour', async () => {
+  await import('../reminder-core.js');
+  const { decide } = globalThis.ShqipeReminder;
+  const at = (hour) => new Date(2026, 11, 22, hour, 0);
+  const base = { on: true, streak: 5, last: '2026-12-21', notified: null };
+  assert.match(decide(base, at(18)).title, /5-day streak/);
+  assert.equal(decide({ ...base, on: false }, at(18)), null);
+  assert.equal(decide({ ...base, last: '2026-12-22' }, at(18)), null);
+  assert.equal(decide({ ...base, notified: '2026-12-22' }, at(18)), null);
+  assert.equal(decide(base, at(8)), null);
+  assert.equal(decide(base, at(22)), null);
+  assert.doesNotMatch(decide({ ...base, last: '2026-12-19' }, at(18)).title, /5-day/); // already lost
+});
+
+test("today's plan: lesson then review on day one, review first the day after", async () => {
+  mem.clear();
+  const s = await import('../js/store.js?plan');
+  let now = new Date(2026, 11, 22, 12).getTime();
+  s._setNow(() => now);
+  const vocab = Array.from({ length: 9 }, (_, i) => ({ sq: 'fjalë' + i, en: 'word' + i }));
+  s.attachContent({ units: [{ id: 'u01', lessons: [{ id: 'u01l1', vocab }, { id: 'u01l2', vocab: [] }] }] });
+  const kinds = () => s.todayPlan().map((x) => x.kind + (x.done ? '+' : '-')).join(' ');
+  assert.equal(kinds(), 'next- review-');
+  s.completeLesson('u01l1', { correct: 14, total: 14 });
+  assert.equal(kinds(), 'next+ review-');
+  s.srsDue().slice(0, 8).forEach((i) => s.srsAnswer(i.id, true));
+  assert.equal(kinds(), 'next+ review+');
+  now += 26 * 3600 * 1000;
+  assert.equal(kinds(), 'review- next-');
+  s.srsDue().forEach((i) => s.srsAnswer(i.id, true));
+  assert.equal(kinds(), 'review+ next-');
+  s.completeLesson('u01l2', { correct: 14, total: 14 });
+  assert.equal(kinds(), 'review+ next+');
 });
 
 await Promise.all(pending);

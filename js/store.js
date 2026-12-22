@@ -14,7 +14,7 @@ function storage() {
   try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; }
 }
 
-const DEFAULT_SETTINGS = { theme: 'auto', sound: true, audioSpeed: 1, dailyTarget: 20 };
+const DEFAULT_SETTINGS = { theme: 'auto', sound: true, audioSpeed: 1, dailyTarget: 20, reminder: false, reminderHour: 19 };
 
 function freshState() {
   return {
@@ -28,6 +28,7 @@ function freshState() {
     srs: {},          // id -> { kind, box, due, unitId, lessonId, sq?, ref }
     achievements: {}, // id -> timestamp
     counts: { reviews: 0, perfect: 0 },
+    plan: null,       // { day, lessons, reviews, reviewFirst } — what was done today
     flags: {},
     settings: { ...DEFAULT_SETTINGS },
   };
@@ -39,7 +40,8 @@ const count = (v) => (Number.isFinite(v) && v > 0 ? Math.floor(v) : 0);
 /** A valid value for a setting, or undefined when it cannot be used. */
 function cleanSetting(key, value) {
   if (key === 'theme') return ['light', 'dark', 'auto'].includes(value) ? value : undefined;
-  if (key === 'sound') return !!value;
+  if (key === 'sound' || key === 'reminder') return !!value;
+  if (key === 'reminderHour') return Math.min(22, Math.max(7, Math.round(Number(value) || DEFAULT_SETTINGS.reminderHour)));
   if (key === 'audioSpeed') return Math.min(1.5, Math.max(0.5, Number(value) || 1));
   if (key === 'dailyTarget') return Math.min(500, Math.max(5, Math.round(Number(value) || DEFAULT_SETTINGS.dailyTarget)));
   return undefined;
@@ -72,6 +74,8 @@ function hydrate(raw) {
   out.xp = Number.isFinite(out.xp) ? Math.max(0, Math.floor(out.xp)) : 0;
   const streak = isObj(raw.streak) ? raw.streak : {};
   out.streak = { current: count(streak.current), best: count(streak.best), last: typeof streak.last === 'string' ? streak.last : null };
+  out.plan = isObj(raw.plan) && typeof raw.plan.day === 'string'
+    ? { day: raw.plan.day, lessons: count(raw.plan.lessons), reviews: count(raw.plan.reviews), reviewFirst: !!raw.plan.reviewFirst } : null;
   const counts = isObj(raw.counts) ? raw.counts : {};
   out.counts = { reviews: count(counts.reviews), perfect: count(counts.perfect) };
   out.settings = { ...DEFAULT_SETTINGS };
@@ -240,9 +244,34 @@ export function nextStep() {
   return { type: 'done' };
 }
 
+// ---------- today's plan ----------
+export const REVIEW_STEP = 8; // review answers that tick the review step
+
+/** Call BEFORE changing progress: the order of the day is fixed by what was due when it began. */
+function countToday(kind) {
+  const day = dayKey();
+  if (!state.plan || state.plan.day !== day) state.plan = { day, lessons: 0, reviews: 0, reviewFirst: srsDue().length > 0 };
+  state.plan[kind] += 1;
+}
+
+/**
+ * The one or two things to do today, in order.
+ * -> [{ kind:'review', done, due } | { kind:'next', done, step }]   (step = nextStep())
+ */
+export function todayPlan() {
+  const p = state.plan && state.plan.day === dayKey() ? state.plan : { lessons: 0, reviews: 0, reviewFirst: null };
+  const due = srsDue().length;
+  const step = nextStep();
+  const hasNext = step.type === 'lesson' || step.type === 'checkpoint';
+  const next = hasNext || p.lessons > 0 ? { kind: 'next', done: p.lessons > 0, step } : null;
+  const review = { kind: 'review', due, done: p.reviews >= REVIEW_STEP || (due === 0 && (p.reviews > 0 || p.lessons > 0 || !hasNext)) };
+  return ((p.reviewFirst ?? due > 0) ? [review, next] : [next, review]).filter(Boolean);
+}
+
 // ---------- XP, streak, daily goal ----------
 export function addXp(n, reason = '') {
   const amount = Math.max(0, Math.round(Number(n) || 0));
+  if (reason === 'practice') countToday('reviews');
   if (amount > 0) {
     const today = dayKey();
     state.xp += amount;
@@ -285,6 +314,7 @@ function srsAdd(id, entry) {
  */
 export function completeLesson(lessonId, { correct = 0, total = 0, mistakes = [] } = {}) {
   const { unitId } = parseLessonId(lessonId);
+  countToday('lessons');
   const good = Math.max(0, Math.min(Number(correct) || 0, Number(total) || 0));
   const stars = starsFor(good, total);
   const accuracy = total > 0 ? good / total : 0;
@@ -325,6 +355,7 @@ export function completeLesson(lessonId, { correct = 0, total = 0, mistakes = []
 export function completeCheckpoint(unitId, { correct = 0, total = 0 } = {}) {
   const score = total > 0 ? Math.min(1, correct / total) : 0;
   const passed = score >= PASS_MARK;
+  countToday('lessons');
   const prev = state.checkpoints[unitId] || {};
   const firstPass = passed && !prev.passed;
   const lessonsDone = (findUnit(unitId)?.lessons || []).every((l) => isLessonDone(l.id));
@@ -372,6 +403,7 @@ export function srsDue() {
 export function srsAnswer(id, correct) {
   const e = state.srs[id];
   if (!e) return null;
+  countToday('reviews');
   e.box = correct ? Math.min(5, (e.box || 1) + 1) : 1;
   e.due = clock() + SRS_INTERVALS[e.box - 1] * DAY;
   state.counts.reviews = (state.counts.reviews || 0) + 1;
