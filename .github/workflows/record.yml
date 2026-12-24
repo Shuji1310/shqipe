@@ -10,6 +10,9 @@ on:
       max:
         description: At most this many requests (0 = as many as allowed)
         default: '0'
+      alone:
+        description: Texts at the same time, one per request (needs billing; 0 = batches for the free limit)
+        default: '0'
 permissions:
   contents: write
 concurrency: record-voices
@@ -39,6 +42,7 @@ jobs:
           LIST: list.json
           OUT: clips
           MAX: ${{ inputs.max }}
+          ALONE: ${{ inputs.alone }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: always()
         run: |

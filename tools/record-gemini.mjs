@@ -3,6 +3,7 @@
 //   LIST=list.json OUT=audio MAX=0 GEMINI_API_KEY=… node tools/record-gemini.mjs
 // Several texts go into one request with long pauses between them; the sound is cut at those pauses.
 // A batch is only accepted when the pauses are unmistakable and every piece has a believable length.
+// ALONE=6 (needs billing): every text in a request of its own, six at a time. Nothing to cut, nothing to mix up.
 import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
@@ -129,6 +130,37 @@ async function main() {
   const left = () => queue.i.length + queue.a.length;
   console.log(`${list.length - left()} recorded, ${left()} to go`);
   const max = Number(process.env.MAX) || Infinity; const until = Date.now() + 50 * 60000; let asked = 0;
+  const alone = Number(process.env.ALONE) || 0;
+  if (alone) {
+    const all = [...queue.i, ...queue.a]; const again = new Map(); let stop = null; let bad = 0;
+    const save = () => writeFileSync(file, JSON.stringify(log));
+    const worker = async () => {
+      while (all.length && !stop && asked < max && Date.now() < until) {
+        const x = all.shift(); asked += 1;
+        const text = spoken(x.text);
+        try {
+          const [p] = cut(await speak(VOICES[x.voice], [text]), 1);
+          const seconds = p.length / RATE;
+          if (!believable(text, seconds)) throw new Error(`odd length ${seconds.toFixed(1)} s`);
+          mkdirSync(`${out}/${x.voice}`, { recursive: true });
+          mp3(level(p), `${out}/${x.voice}/${x.key}.mp3`);
+          log.clips[`${x.voice}:${x.key}`] = Number(seconds.toFixed(2));
+          if (asked % 25 === 0) { save(); console.log(`${Object.keys(log.clips).length} recorded, ${all.length} waiting`); }
+        } catch (e) {
+          if (e instanceof Stop) { stop ??= e; break; }
+          const n = (again.get(x) || 0) + 1; again.set(x, n); bad += 1;
+          console.log(`try ${n} failed: "${text}" ${e.message}`);
+          if (n < 3) all.push(x);
+        }
+      }
+    };
+    await Promise.all(Array.from({ length: alone }, worker));
+    save();
+    if (stop) console.log(`stopped: ${stop.message}`);
+    const seconds = Object.values(log.clips).reduce((n, s) => n + s, 0);
+    console.log(`${asked} requests, ${bad} not good, ${Object.keys(log.clips).length} clips recorded (${Math.round(seconds)} s of sound), ${list.filter((x) => !log.clips[`${x.voice}:${x.key}`]).length} to go`);
+    return;
+  }
   try {
     while (left() && asked < max && Date.now() < until) {
       const q = queue.i.length ? queue.i : queue.a;
