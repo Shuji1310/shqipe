@@ -5,7 +5,7 @@ import { listenOnce, SPEECH_ERRORS } from './speech.js';
 import { judge, sentenceWords } from './speech-match.js';
 import { getFlag, setFlag } from './store.js';
 import { android } from './native.js';
-import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle, glossOf } from './check.js';
+import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle, glossOf, wordSound } from './check.js';
 
 const PRAISE = [['Saktë!', 'Correct'], ['Bravo!', 'Well done'], ['Shumë mirë!', 'Very good'], ['Të lumtë!', 'Good for you']];
 let praiseTurn = 0;
@@ -91,7 +91,7 @@ let hintsOn = true;
 /** Lessons and review show word hints; checkpoints switch them off. */
 export function setHints(on) { hintsOn = !!on; }
 
-/** Albanian text where every word the course has taught can be tapped for its meaning. */
+/** Albanian text where every word the course has taught can be tapped for its meaning and its sound. */
 function hintText(text) {
   // A single word on its own IS the question: its meaning would give the answer away.
   if (!hintsOn || !/\S\s+\S/.test(String(text).trim())) return [String(text)];
@@ -101,7 +101,7 @@ function hintText(text) {
     if (!g) return part;
     return h('button', {
       type: 'button', class: 'hint-word', 'aria-label': `${part}: meaning`,
-      onclick: (ev) => { ev.stopPropagation(); toast(g.exact ? `${g.base} = ${g.en}` : `from “${g.base}” = ${g.en}`, { ms: 3200 }); },
+      onclick: (ev) => { ev.stopPropagation(); speak(wordSound(part), { auto: true }); toast(g.exact ? `${g.base} = ${g.en}` : `from “${g.base}” = ${g.en}`, { ms: 3200 }); },
     }, part);
   });
 }
@@ -249,7 +249,7 @@ const TYPES = {
     for (const t of tokens) {
       const b = h('button', {
         type: 'button', class: 'token',
-        onclick: () => { if (locked || picked.includes(t)) return; picked.push(t); b.classList.add('used'); b.disabled = true; sfx.tap(); redraw(); },
+        onclick: () => { if (locked || picked.includes(t)) return; picked.push(t); b.classList.add('used'); b.disabled = true; if (!toSq || !speak(wordSound(t.text), { auto: true })) sfx.tap(); redraw(); },
       }, t.text);
       poolBtn.set(t.id, b);
       pool.append(b);

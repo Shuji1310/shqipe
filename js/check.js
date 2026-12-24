@@ -334,6 +334,12 @@ export function audioKey(text) {
   return hashString(audioText(text)).toString(36);
 }
 
+/** One word out of a sentence, as it is read out by itself: "Mirëdita!" -> "mirëdita", "S’ka," -> "s'ka". */
+export function wordSound(word) {
+  return String(word ?? '').normalize('NFC').toLowerCase().replace(SINGLE_QUOTES, "'")
+    .replace(DOUBLE_QUOTES, ' ').replace(/[.,!?;:()[\]{}¿¡…–—_/]/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
 // ---------- words with the same meaning ----------
 const hasNote = (en) => /\([^)]*\)/.test(en);
 /** "good day, hello (daytime)" -> { good day, hello } */
