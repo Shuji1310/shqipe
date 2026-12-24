@@ -66,7 +66,7 @@ async function main() {
     log.rushed ??= {};
     const rushed = list.filter((x) => { const n = spoken(x.text).replace(/[^\p{L}]/gu, '').length; const sec = log.clips[id(x)] - 0.2; return sec > 0 && n > 5 && n / sec > 16 && !log.rushed[id(x)]; });
     for (const x of rushed) { log.rushed[id(x)] = 1; console.log(`too fast: "${x.text}" ${log.clips[id(x)]} s`); }
-    const bad = [...new Set([...poor(), ...rushed])]; for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; }
+    const bad = [...new Set([...poor(), ...rushed])]; log.failed ??= {}; for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; log.failed[id(x)] = (log.failed[id(x)] || 0) + 1; }
     writeFileSync(logFile, JSON.stringify(log)); writeFileSync(file, JSON.stringify(heard));
     console.log(`${bad.length} will be recorded again`);
   }

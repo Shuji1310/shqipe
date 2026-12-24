@@ -12,13 +12,17 @@ on:
         default: '0'
       alone:
         description: Texts at the same time, one per request (needs billing; 0 = batches for the free limit)
-        default: '0'
+        default: '6'
       check:
         description: Afterwards, write down what is heard in every clip (needs billing)
         type: boolean
         default: false
       redo:
         description: First listen again and record what nobody understood once more (needs billing)
+        type: boolean
+        default: false
+      trial:
+        description: Only test the cutting, on clips that are already good
         type: boolean
         default: false
 permissions:
@@ -51,15 +55,24 @@ jobs:
           OUT: clips
           REDO: 'true'
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - run: |
+      - if: inputs.trial
+        run: node app/tools/cut-voices.mjs
+        env:
+          TRIAL: 'true'
+          LIST: list.json
+          OUT: clips
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: ${{ !inputs.trial }}
+        run: |
           node app/tools/record-gemini.mjs
+          node app/tools/cut-voices.mjs
         env:
           LIST: list.json
           OUT: clips
           MAX: ${{ inputs.max }}
-          ALONE: ${{ inputs.alone }}
+          ALONE: ${{ inputs.alone || '6' }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-      - if: inputs.check
+      - if: inputs.check || github.event_name == 'schedule'
         run: node app/tools/check-voices.mjs
         env:
           LIST: list.json
