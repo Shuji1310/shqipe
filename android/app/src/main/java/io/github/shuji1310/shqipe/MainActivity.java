@@ -1,7 +1,6 @@
 package io.github.shuji1310.shqipe;
 
 import android.Manifest;
-import android.app.Activity;
 import android.app.NotificationManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -27,6 +26,8 @@ import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.FrameLayout;
 
+import androidx.activity.ComponentActivity;
+import androidx.activity.OnBackPressedCallback;
 import androidx.core.view.WindowCompat;
 import androidx.webkit.WebViewAssetLoader;
 
@@ -43,7 +44,7 @@ import java.util.List;
  * Shows the packed web app and gives it what a web page inside an app cannot do itself:
  * speech recognition, a daily reminder and saving files. Counterpart in the web code: js/native.js
  */
-public class MainActivity extends Activity {
+public class MainActivity extends ComponentActivity {
     private static final String HOST = WebViewAssetLoader.DEFAULT_DOMAIN;
     private static final String START = "https://" + HOST + "/assets/www/index.html";
     private static final int ASK_MIC = 1, ASK_NOTIFY = 2, PICK_FILE = 3, SAVE_FILE = 4;
@@ -93,6 +94,9 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override public void handleOnBackPressed() { if (web.canGoBack()) web.goBack(); else moveTaskToBack(true); }
+        });
         web.addJavascriptInterface(new Bridge(), "ShqipeAndroid");
         if (saved == null || web.restoreState(saved) == null) web.loadUrl(START);
     }
@@ -101,10 +105,6 @@ public class MainActivity extends Activity {
     @Override protected void onPause() { super.onPause(); stopListening(); web.onPause(); }
     @Override protected void onResume() { super.onResume(); web.onResume(); send("resume", null); }
     @Override protected void onDestroy() { stopListening(); web.destroy(); super.onDestroy(); }
-
-    @SuppressWarnings("deprecation") @Override public void onBackPressed() {
-        if (web.canGoBack()) web.goBack(); else super.onBackPressed();
-    }
 
     @Override public void onConfigurationChanged(android.content.res.Configuration c) {
         super.onConfigurationChanged(c);
@@ -151,12 +151,14 @@ public class MainActivity extends Activity {
     }
 
     @Override public void onRequestPermissionsResult(int code, String[] names, int[] results) {
+        super.onRequestPermissionsResult(code, names, results);
         boolean ok = results.length > 0 && results[0] == PackageManager.PERMISSION_GRANTED;
         if (code == ASK_MIC) { if (ok) listen(); else send("speech-error", "not-allowed"); }
         if (code == ASK_NOTIFY) send("notify", notifyStatus());
     }
 
-    @Override protected void onActivityResult(int code, int result, Intent data) {
+    @SuppressWarnings("deprecation") @Override protected void onActivityResult(int code, int result, Intent data) {
+        super.onActivityResult(code, result, data);
         Uri uri = result == RESULT_OK && data != null ? data.getData() : null;
         if (code == PICK_FILE && filePicker != null) { filePicker.onReceiveValue(uri == null ? null : new Uri[] { uri }); filePicker = null; }
         if (code == SAVE_FILE) {
