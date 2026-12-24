@@ -16,42 +16,55 @@ export function alike(a, b) {
   return 1 - row[y.length] / Math.max(1, x.length, y.length);
 }
 
-async function main() {
-  let model = process.env.MODEL;
-  if (!model) {
-    const all = (await (await fetch(`${API}/models?pageSize=1000`, { headers })).json()).models || [];
-    const flash = all.filter((m) => /^models\/gemini-[\d.]+-flash$/.test(m.name) && m.supportedGenerationMethods?.includes('generateContent')).map((m) => m.name.slice(7));
-    model = flash.sort((a, b) => parseFloat(b.split('-')[1]) - parseFloat(a.split('-')[1]))[0];
-    console.log('models:', flash.join(' '), '-> using', model);
-  }
-  const { LIST, OUT } = process.env;
-  const list = JSON.parse(readFileSync(LIST, 'utf8')).filter((x) => existsSync(`${OUT}/${x.voice}/${x.key}.mp3`));
-  const file = `${OUT}/heard.json`; const heard = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
-  const queue = list.filter((x) => !(`${x.voice}:${x.key}` in heard)); const tokens = { in: 0, out: 0 }; let stop = '';
-  console.log(`${list.length} clips, ${queue.length} to listen to`);
+/** Few enough letters off to be the listener's slip, not the voice's: one in a short word, a fifth in a sentence. */
+export const heardRight = (text, heard) => { const n = Math.max(flat(text).length, flat(heard).length, 1); return Math.round((1 - alike(text, heard)) * n) <= Math.max(1, Math.floor(n * 0.2)); };
+const DIGITS = { 1: 'një', 2: 'dy', 3: 'tre', 4: 'katër', 5: 'pesë', 6: 'gjashtë', 7: 'shtatë', 8: 'tetë', 9: 'nëntë', 10: 'dhjetë', 12: 'dymbëdhjetë', 15: 'pesëmbëdhjetë', 20: 'njëzet', 30: 'tridhjetë', 40: 'dyzet', 50: 'pesëdhjetë', 100: 'njëqind', 200: 'dyqind', 500: 'pesëqind', 1000: 'njëmijë' };
+
+const PROMPT = 'Write down exactly what is said in this Albanian recording, in standard Albanian spelling. It can be a single short word. Write numbers as words. Only the words that are said, nothing else.';
+const tokens = { in: 0, out: 0 };
+/** What a model hears in these clips -> Map(clip -> text) */
+async function listen(model, clips) {
+  const queue = [...clips]; const out = new Map(); const turns = new Map(); let stop = '';
   const until = Date.now() + 25 * 60000;
   const worker = async () => {
     while (queue.length && !stop && Date.now() < until) {
-      const x = queue.shift(); x.turn = (x.turn || 0) + 1;
+      const x = queue.shift(); const turn = (turns.get(x) || 0) + 1; turns.set(x, turn);
       const res = await fetch(`${API}/models/${model}:generateContent`, { method: 'POST', headers, body: JSON.stringify({
-        contents: [{ role: 'user', parts: [
-          { inlineData: { mimeType: 'audio/mp3', data: readFileSync(`${OUT}/${x.voice}/${x.key}.mp3`).toString('base64') } },
-          { text: 'Write down exactly what is said in this Albanian recording, in standard Albanian spelling. It can be a single short word. Write numbers as words. Only the words that are said, nothing else.' }] }],
-        generationConfig: { temperature: 0, thinkingConfig: { thinkingLevel: 'low' } },
+        contents: [{ role: 'user', parts: [{ inlineData: { mimeType: 'audio/mp3', data: readFileSync(`${process.env.OUT}/${x.voice}/${x.key}.mp3`).toString('base64') } }, { text: PROMPT }] }],
+        generationConfig: { temperature: 0, ...(model.startsWith('gemini-2') ? {} : { thinkingConfig: { thinkingLevel: 'low' } }) },
       }) }).catch((e) => ({ ok: false, status: 599, json: async () => ({ error: { message: e.message } }) }));
       const a = await res.json().catch(() => ({}));
       if (res.ok) {
-        heard[`${x.voice}:${x.key}`] = (a.candidates?.[0]?.content?.parts || []).filter((p) => !p.thought).map((p) => p.text || '').join(' ').trim();
+        const text = (a.candidates?.[0]?.content?.parts || []).filter((q) => !q.thought).map((q) => q.text || '').join(' ').trim();
+        out.set(x, text.replace(/\d+/g, (n) => DIGITS[n] || n));
         tokens.in += a.usageMetadata?.promptTokenCount || 0; tokens.out += (a.usageMetadata?.candidatesTokenCount || 0) + (a.usageMetadata?.thoughtsTokenCount || 0);
-      } else if ((res.status === 429 || res.status >= 500) && x.turn < 6) { queue.push(x); await new Promise((r) => { setTimeout(r, 5000 * x.turn); }); } else stop = `${res.status} ${JSON.stringify(a.error || {}).slice(0, 400)}`;
+      } else if ((res.status === 429 || res.status >= 500) && turn < 6) { queue.push(x); await new Promise((r) => { setTimeout(r, 5000 * turn); }); } else stop = `${res.status} ${JSON.stringify(a.error || {}).slice(0, 400)}`;
     }
   };
   await Promise.all(Array.from({ length: 12 }, worker));
-  writeFileSync(file, JSON.stringify(heard));
-  if (stop) console.log('stopped:', stop);
-  const rows = list.filter((x) => `${x.voice}:${x.key}` in heard).map((x) => ({ ...x, heard: heard[`${x.voice}:${x.key}`], score: alike(x.text, heard[`${x.voice}:${x.key}`]) }));
-  const poor = rows.filter((r) => r.score < 0.8).sort((a, b) => a.score - b.score);
-  console.log(`${rows.length} heard, ${rows.filter((r) => r.score === 1).length} exactly the same, ${poor.length} to look at; tokens ${tokens.in} in, ${tokens.out} out`);
-  for (const r of poor) console.log(`${r.score.toFixed(2)} ${r.voice}:${r.key} "${r.text}" -> "${r.heard}"`);
+  if (stop) console.log(`${model} stopped: ${stop}`);
+  return out;
+}
+
+async function main() {
+  const models = (process.env.MODELS || 'gemini-3.8-flash gemini-3.7-flash gemini-2.5-flash').split(' ');
+  const { LIST, OUT } = process.env; const id = (x) => `${x.voice}:${x.key}`;
+  const list = JSON.parse(readFileSync(LIST, 'utf8')).filter((x) => existsSync(`${OUT}/${x.voice}/${x.key}.mp3`));
+  const file = `${OUT}/heard.json`; const heard = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
+  const poor = () => list.filter((x) => id(x) in heard && !heardRight(x.text, heard[id(x)]));
+  for (const [n, model] of models.entries()) {
+    const clips = n ? poor() : list.filter((x) => !(id(x) in heard));
+    for (const [x, text] of await listen(model, clips)) if (!(id(x) in heard) || alike(x.text, text) > alike(x.text, heard[id(x)])) heard[id(x)] = text;
+    console.log(`${model}: ${clips.length} listened to, ${poor().length} not heard right`);
+    writeFileSync(file, JSON.stringify(heard));
+  }
+  console.log(`${list.length} clips, tokens ${tokens.in} in, ${tokens.out} out`);
+  for (const x of poor()) console.log(`${alike(x.text, heard[id(x)]).toFixed(2)} ${id(x)} "${x.text}" -> "${heard[id(x)]}"`);
+  if (process.env.REDO === 'true') { // forget the bad ones: the recorder makes them again
+    const logFile = `${OUT}/recorded.json`; const log = JSON.parse(readFileSync(logFile, 'utf8'));
+    const bad = poor(); for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; }
+    writeFileSync(logFile, JSON.stringify(log)); writeFileSync(file, JSON.stringify(heard));
+    console.log(`${bad.length} will be recorded again`);
+  }
 }
 if (process.env.LIST) await main();

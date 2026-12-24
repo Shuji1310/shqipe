@@ -17,6 +17,10 @@ on:
         description: Afterwards, write down what is heard in every clip (needs billing)
         type: boolean
         default: false
+      redo:
+        description: First listen again and record what nobody understood once more (needs billing)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: record-voices
@@ -39,8 +43,15 @@ jobs:
             git -C clips remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           }
       - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: node app/tools/audio-list.mjs > list.json
+      - if: inputs.redo
+        run: node app/tools/check-voices.mjs
+        env:
+          LIST: list.json
+          OUT: clips
+          REDO: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - run: |
-          node app/tools/audio-list.mjs > list.json
           node app/tools/record-gemini.mjs
         env:
           LIST: list.json
