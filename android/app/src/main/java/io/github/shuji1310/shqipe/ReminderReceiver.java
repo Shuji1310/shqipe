@@ -9,6 +9,7 @@ import android.content.BroadcastReceiver;
 import android.content.Context;
 import android.content.Intent;
 import android.content.SharedPreferences;
+import android.util.Log;
 
 import org.json.JSONObject;
 
@@ -56,9 +57,11 @@ public class ReminderReceiver extends BroadcastReceiver {
     @Override public void onReceive(Context c, Intent intent) {
         if (REMIND.equals(intent.getAction())) {
             SharedPreferences p = prefs(c);
-            String last = p.getString("last", "");
             String today = LocalDate.now().toString();
-            if (p.getBoolean("on", false) && !last.equals(today) && !today.equals(p.getString("shown", ""))) {
+            String last = p.getString("last", "");
+            boolean due = p.getBoolean("on", false) && !last.equals(today) && !today.equals(p.getString("shown", ""));
+            Log.i("ShqipeReminder", (due ? "shown" : "quiet") + ", last practice " + last);
+            if (due) {
                 p.edit().putString("shown", today).apply();
                 show(c, last.equals(LocalDate.now().minusDays(1).toString()) ? p.getInt("streak", 0) : 0);
             }

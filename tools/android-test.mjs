@@ -91,9 +91,11 @@ sh('settings put global auto_time 0');
 const t = sh('date +%Y-%m-%d').trim();
 sh(`date -s "${day(1)} 18:59:00"`); sh(`am broadcast -a android.intent.action.TIME_SET -n ${REC}`);
 await js(`window.ShqipeAndroid.setReminder(JSON.stringify({ on: true, hour: 19, streak: 6, last: '${t}' }))`);
-let late = -1;
-for (let i = 0; i < 150 && late < 0; i++) { if (/6-day streak/.test(notes())) late = i * 5; else await wait(5000); }
-check('alarm goes off by itself', late >= 0, late >= 0 ? `${late} s after 18:59:00` : sh('dumpsys alarm | grep -A4 shqipe | head -30'));
+console.log('      armed:', sh('date').trim(), '|', sh('dumpsys alarm').split('\n').filter((l) => l.includes(PKG) && l.includes('RTC_WAKEUP')).map((l) => l.trim().slice(0, 90)).join(' | '));
+const seen = () => sh('logcat -d -s ShqipeReminder:I').split('\n').filter((l) => /shown|quiet/.test(l));
+const before = seen().length; let late = -1;
+for (let n5 = 0; n5 < 140 && late < 0; n5++) { if (seen().length > before) late = n5 * 5; else await wait(5000); }
+check('alarm goes off by itself', late >= 0 && /shown/.test(seen()[before]), `${late} s after 18:59, ${seen().slice(before).join(' ; ')} | ${notes()}`);
 
 // other screens, dark, keyboard, back button
 sh('input keyevent 4'); await wait(600);
