@@ -140,11 +140,11 @@ function render() {
   }
 }
 
-/** Back in front: the day may have changed, or another open copy has saved progress. */
+/** Another open copy has saved progress, or the app is back in front and the day may have changed. */
 function catchUp() {
-  if (!booted || document.hidden) return;
-  const changed = store.refresh();
-  if (!changed && shownDay === store.dayKey()) return;
+  if (!booted) return;
+  if (store.refresh()) shownDay = null; // what is on screen is out of date
+  if (document.hidden || shownDay === store.dayKey()) return;
   updateBadge();
   // a running lesson or an open sheet stays as it is; the next screen is drawn fresh anyway
   if (!document.body.classList.contains('no-tabbar') && !sheetOpen()) render();

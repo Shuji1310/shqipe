@@ -336,6 +336,7 @@ a.btn-primary { color: #fff; }
 .me-backup .me-row-sub { margin-top: 2px; }
 .me-btns { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
 .me-btns .btn { flex: 1 1 auto; }
+.me-backup .me-btns + .me-row-sub { margin-top: 14px; }
 .me-reset { margin-top: 22px; min-height: 50px; font-size: 16px; color: var(--bad-ink); background: var(--bad-soft); border-color: var(--bad); box-shadow: 0 4px 0 var(--bad); }
 .me-foot { margin: 20px 0 6px; text-align: center; font-size: 13px; color: var(--muted); }
 .me-offscreen { position: fixed; left: -9999px; top: 0; opacity: 0; }
