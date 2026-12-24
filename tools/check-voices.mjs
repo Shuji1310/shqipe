@@ -16,8 +16,8 @@ export function alike(a, b) {
   return 1 - row[y.length] / Math.max(1, x.length, y.length);
 }
 
-/** Few enough letters off to be the listener's slip, not the voice's: one in a short word, a fifth in a sentence. */
-export const heardRight = (text, heard) => { const n = Math.max(flat(text).length, flat(heard).length, 1); return Math.round((1 - alike(text, heard)) * n) <= Math.max(1, Math.floor(n * 0.2)); };
+/** Few enough letters off to be the listener's slip, not the voice's: none in a tiny word, one in a word, a fifth in a sentence. */
+export const heardRight = (text, heard) => { const n = Math.max(flat(text).length, flat(heard).length, 1); return Math.round((1 - alike(text, heard)) * n) <= Math.max(n < 4 ? 0 : 1, Math.floor(n * 0.2)); };
 const DIGITS = { 1: 'një', 2: 'dy', 3: 'tre', 4: 'katër', 5: 'pesë', 6: 'gjashtë', 7: 'shtatë', 8: 'tetë', 9: 'nëntë', 10: 'dhjetë', 12: 'dymbëdhjetë', 15: 'pesëmbëdhjetë', 20: 'njëzet', 30: 'tridhjetë', 40: 'dyzet', 50: 'pesëdhjetë', 100: 'njëqind', 200: 'dyqind', 500: 'pesëqind', 1000: 'njëmijë' };
 
 const PROMPT = 'Write down exactly what is said in this Albanian recording, in standard Albanian spelling. It can be a single short word. Write numbers as words. Only the words that are said, nothing else.';
