@@ -2,7 +2,7 @@
 import * as store from './store.js';
 import { loadCourse } from './content.js';
 import { voicesReady, stopSpeaking } from './audio.js';
-import { h, clear, mascot, closeSheets, toast } from './ui.js';
+import { h, clear, mascot, closeSheets, sheetOpen, toast } from './ui.js';
 import { startReminders } from './reminders.js';
 import { android } from './native.js';
 import home from './screens/home.js';
@@ -27,6 +27,7 @@ let tabbar = null;
 // History bookkeeping. Every history entry is stamped (history.state) with the hash of the
 // entry before it, so "leave this lesson" can go back instead of stacking a second copy of
 // the unit page — two entries with the same hash make a Back press that does nothing.
+let shownDay = null;    // the day the screen was drawn: "safe for today" is only true until midnight
 let shownHash = null;   // hash of the route on screen
 let cameFrom = null;    // hash of the history entry before it (null: unknown / first page)
 let inherit;            // set by a replacing navigation: the new entry keeps the old entry's predecessor
@@ -103,6 +104,7 @@ function placeholderScreen(name) {
 function render() {
   if (!booted) return;
   passNext = false;
+  shownDay = store.dayKey();
   const route = parseHash(location.hash);
   const hash = hashNow();
   if (hash !== shownHash) {
@@ -136,6 +138,16 @@ function render() {
   } catch (e) {
     showError(container, e);
   }
+}
+
+/** Back in front: the day may have changed, or another open copy has saved progress. */
+function catchUp() {
+  if (!booted || document.hidden) return;
+  const changed = store.refresh();
+  if (!changed && shownDay === store.dayKey()) return;
+  updateBadge();
+  // a running lesson or an open sheet stays as it is; the next screen is drawn fresh anyway
+  if (!document.body.classList.contains('no-tabbar') && !sheetOpen()) render();
 }
 
 function showError(container, error) {
@@ -286,12 +298,16 @@ async function boot() {
 
   booted = true;
   window.addEventListener('hashchange', onHashChange);
+  document.addEventListener('visibilitychange', catchUp);
+  for (const type of ['focus', 'pageshow', 'storage']) window.addEventListener(type, catchUp);
+  if (android) window.addEventListener('shqipe-android', (e) => { if (e.detail && e.detail.type === 'resume') catchUp(); });
   render();
 
   if (!android && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     watchUpdates();
   }
   announceVersion();
+  if (store.loadFailed()) toast('Your saved progress could not be read. A copy is kept: see Backup on the Me screen.', { ms: 9000 });
   startReminders();
   // ask the browser not to clear the progress when storage runs low
   if (store.getState().xp > 0 && navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {});

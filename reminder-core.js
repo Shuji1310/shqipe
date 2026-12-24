@@ -5,6 +5,14 @@
   const dayKey = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
   const FROM = 10; // never wake anybody up:
   const TO = 22;   // reminders only between 10:00 and 22:00
+  const EARLIEST = 7; // the first hour that can be chosen for a push
+
+  /** Practised today? "Tomorrow" counts too: after a flight west the date can go back a day. */
+  function practised(state, now) {
+    const next = new Date(now);
+    next.setDate(next.getDate() + 1);
+    return !!state.last && (state.last === dayKey(now) || state.last === dayKey(next));
+  }
 
   function message(state, now) {
     const before = new Date(now);
@@ -19,9 +27,10 @@
   /**
    * A push arrived at the time the learner chose. -> the reminder, or null when today is done
    * (or reminders are off here): the service worker then only clears the push away.
+   * A phone that was offline gets the push late: after midnight it is no longer about today.
    */
   function decidePush(state, now) {
-    if (!state || !state.on || state.last === dayKey(now)) return null;
+    if (!state || !state.on || practised(state, now) || now.getHours() < EARLIEST) return null;
     return message(state, now);
   }
 
@@ -30,7 +39,7 @@
     if (!state || !state.on) return null;
     if (state.pushed && now.getTime() - state.pushed < 3 * 86400000) return null; // pushes work: leave it to them
     const today = dayKey(now);
-    if (state.last === today || state.notified === today) return null;
+    if (practised(state, now) || state.notified === today) return null;
     if (now.getHours() < FROM || now.getHours() >= TO) return null;
     return message(state, now);
   }

@@ -5,27 +5,38 @@ import { android, listenAndroid } from './native.js';
 const Recognition = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 const isIOS = typeof navigator !== 'undefined' && (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
+const hasRecogniser = () => (android ? android.canListen() : !!Recognition && !isIOS);
+
+// "Albanian is not supported" can change with an update of the phone: believe it for a week only.
+const REFUSED_FOR = 7 * 86400000;
+const refused = () => {
+  const at = getFlag('noAlbanianSpeech'); // older versions saved true, without a date: ask the phone again
+  return typeof at === 'number' && Date.now() - at < REFUSED_FOR;
+};
+
 /** Can this device check spoken Albanian? (iPhones have a recogniser, but not for Albanian.) */
-export function canRecognise() {
-  if (android) return android.canListen() && !getFlag('noAlbanianSpeech');
-  return !!Recognition && !isIOS && !getFlag('noAlbanianSpeech');
-}
+export function canRecognise() { return hasRecogniser() && !refused(); }
+
+/** The phone has refused Albanian before: retrySpeech() gives it another chance. */
+export function speechRefused() { return hasRecogniser() && refused(); }
+export function retrySpeech() { setFlag('noAlbanianSpeech', 0); }
 
 export const SPEECH_ERRORS = {
   blocked: 'The microphone is blocked. Allow it for Shqipe in your phone settings, then try again.',
   offline: 'Speaking needs internet. Check your connection or skip this one.',
   silence: 'I did not hear anything. Tap the microphone and speak up.',
   unsupported: 'This phone cannot check spoken Albanian.',
+  notReady: 'Your phone has not downloaded Albanian speech yet. Try again later or skip this one.',
   other: 'That did not work. Tap the microphone to try again.',
 };
 const KIND = {
   'not-allowed': 'blocked', 'service-not-allowed': 'blocked', 'audio-capture': 'blocked', network: 'offline',
-  'no-speech': 'silence', 'language-not-supported': 'unsupported',
+  'no-speech': 'silence', 'language-not-supported': 'unsupported', 'language-unavailable': 'notReady',
 };
 
 const kindOf = (name) => {
   const kind = KIND[name] || 'other';
-  if (kind === 'unsupported') setFlag('noAlbanianSpeech', true);
+  if (kind === 'unsupported') setFlag('noAlbanianSpeech', Date.now());
   return kind;
 };
 

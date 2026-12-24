@@ -1,7 +1,7 @@
 // Me: level, streak calendar, stats, achievements, postcards, settings, voice, backup, install.
 import * as store from '../store.js';
 import { units } from '../content.js';
-import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn, versionFooter } from '../ui.js';
+import { h, clear, mascot, toast, confirmDialog, sheet, safeColor, inkOn, versionFooter, noSound } from '../ui.js';
 import { canSpeak, speak, sfx, hasRecordedVoice, allClipUrls } from '../audio.js';
 import { navigate } from '../main.js';
 import { reminderCard } from '../reminders.js';
@@ -168,9 +168,19 @@ function settingsCard() {
     row('Daily goal', goalNow ? 'XP per day' : `XP per day (now ${s.dailyTarget})`, seg('Daily goal', goals, goalNow, (v) => { store.setSetting('dailyTarget', v); toast(`Daily goal: ${v} XP. ${v >= 30 ? 'Ambitious!' : 'Steady wins.'}`); })));
 }
 
+/** How many of the clips are really on this device. */
+async function savedClips() {
+  try {
+    const have = new Set((await (await caches.open(self.SHQIPE_AUDIO_CACHE)).keys()).map((r) => r.url));
+    return allClipUrls().filter((u) => have.has(u)).length;
+  } catch { return 0; }
+}
+
 /** Fetch every clip once so the service worker keeps it for offline use. */
 async function saveAllAudio(btn) {
+  if (!navigator.serviceWorker.controller) { toast('Close Shqipe, open it again and tap Save once more.', { ms: 4000 }); return; }
   const urls = allClipUrls();
+  const total = urls.length;
   let done = 0;
   let failed = 0;
   btn.disabled = true;
@@ -185,7 +195,8 @@ async function saveAllAudio(btn) {
   await Promise.all(Array.from({ length: 6 }, next));
   btn.disabled = false;
   if (failed) { btn.textContent = 'Try again'; toast(`${failed} clips could not be saved. Check your connection and try again.`); return; }
-  store.setFlag('audioSaved', done);
+  const missing = total - await savedClips(); // a full phone downloads a clip but cannot keep it
+  if (missing > 0) { btn.textContent = 'Try again'; toast(`${missing} clips did not fit. Make some space on your phone and try again.`, { ms: 5000 }); return; }
   btn.textContent = '✓ Saved';
   toast('All audio is saved on this device.');
 }
@@ -193,8 +204,8 @@ async function saveAllAudio(btn) {
 function voiceCard() {
   if (hasRecordedVoice()) {
     const offline = !android && 'serviceWorker' in navigator && window.isSecureContext;
-    const saved = store.getFlag('audioSaved') >= allClipUrls().length;
-    const saveBtn = h('button', { type: 'button', class: 'btn me-small-btn' }, saved ? '✓ Saved' : '⬇ Save');
+    const saveBtn = h('button', { type: 'button', class: 'btn me-small-btn' }, '⬇ Save');
+    if (offline) savedClips().then((n) => { if (n >= allClipUrls().length && !saveBtn.disabled) saveBtn.textContent = '✓ Saved'; });
     saveBtn.addEventListener('click', () => saveAllAudio(saveBtn));
     return h('section', { class: 'me-card me-voice ok me-voice-rec' },
       h('span', { class: 'me-voice-icon', 'aria-hidden': 'true' }, '🔊'),
@@ -202,8 +213,8 @@ function voiceCard() {
         h('strong', null, 'Natural Albanian voices'),
         h('span', null, 'Anila reads the lessons; Ilir plays the men in the stories.'),
         h('div', { class: 'me-voice-btns' },
-          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.') }, '▶ Anila'),
-          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i' }) }, '▶ Ilir')),
+          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { onFail: noSound }) }, '▶ Anila'),
+          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i', onFail: noSound }) }, '▶ Ilir')),
         offline ? h('div', { class: 'me-voice-offline' },
           h('span', null, 'Audio you have heard works offline. Save all of it (about 30 MB) to learn anywhere.'),
           saveBtn) : null));
@@ -331,6 +342,7 @@ function openImport() {
 }
 
 function backupCard() {
+  const damaged = store.damagedCopy();
   return h('section', { class: 'me-card me-backup' },
     h('p', { class: 'me-row-title' }, 'Backup'),
     h('p', { class: 'me-row-sub' }, 'Your progress lives only on this device. Save a copy before you switch phones or clear your browser.'),
@@ -342,7 +354,10 @@ function backupCard() {
         toast('Backup file saved to your downloads.');
       } }, '⬇ Save file'),
       h('button', { type: 'button', class: 'btn me-small-btn', onclick: async () => toast((await copyText(store.exportData())) ? 'Backup copied. Paste it somewhere safe.' : 'Copying is not possible here — use “Save file”.') }, '⧉ Copy'),
-      h('button', { type: 'button', class: 'btn me-small-btn', onclick: openImport }, '⬆ Restore')));
+      h('button', { type: 'button', class: 'btn me-small-btn', onclick: openImport }, '⬆ Restore')),
+    damaged ? h('p', { class: 'me-row-sub' }, 'An older save could not be read when the app started. It is still here.') : null,
+    damaged ? h('div', { class: 'me-btns' }, h('button', { type: 'button', class: 'btn me-small-btn', onclick: async () => { if (await restore(damaged)) { store.dropDamaged(); navigate('#/profile'); } } }, 'Try the older save'),
+      h('button', { type: 'button', class: 'btn me-small-btn', onclick: async () => toast((await copyText(damaged)) ? 'Copied. Paste it somewhere safe.' : 'Copying is not possible here.') }, '⧉ Copy it')) : null);
 }
 
 async function reset() {

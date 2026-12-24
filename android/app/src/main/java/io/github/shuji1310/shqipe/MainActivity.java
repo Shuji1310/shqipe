@@ -15,6 +15,7 @@ import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
 import android.util.AtomicFile;
+import android.util.Log;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -37,6 +38,7 @@ import org.json.JSONException;
 import org.json.JSONObject;
 
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
@@ -192,7 +194,8 @@ public class MainActivity extends ComponentActivity {
                     case SpeechRecognizer.ERROR_INSUFFICIENT_PERMISSIONS -> "not-allowed";
                     case SpeechRecognizer.ERROR_NETWORK, SpeechRecognizer.ERROR_NETWORK_TIMEOUT, SpeechRecognizer.ERROR_SERVER -> "network";
                     case SpeechRecognizer.ERROR_NO_MATCH, SpeechRecognizer.ERROR_SPEECH_TIMEOUT -> "no-speech";
-                    case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED, SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "language-not-supported";
+                    case SpeechRecognizer.ERROR_LANGUAGE_NOT_SUPPORTED -> "language-not-supported";
+                    case SpeechRecognizer.ERROR_LANGUAGE_UNAVAILABLE -> "language-unavailable"; // supported, not downloaded yet
                     default -> "error-" + e;
                 });
                 stopListening();
@@ -216,8 +219,23 @@ public class MainActivity extends ComponentActivity {
         // Progress goes straight to a file: the web view keeps its own storage in memory for some seconds,
         // and closing the app right after a lesson would lose it.
         private final AtomicFile progress = new AtomicFile(new File(getFilesDir(), "progress.json"));
+        private final File damaged = new File(getFilesDir(), "progress-damaged.json");
+        /** "" = nothing saved yet; "unreadable" (no JSON) = there is a file, but it cannot be read. */
         @JavascriptInterface public synchronized String load() {
-            try { return new String(progress.readFully(), StandardCharsets.UTF_8); } catch (IOException e) { return ""; }
+            for (int i = 0; i < 3; i++) {
+                try { return new String(progress.readFully(), StandardCharsets.UTF_8); }
+                catch (FileNotFoundException e) { if (!progress.getBaseFile().exists()) return ""; }
+                catch (IOException e) { /* try again */ }
+            }
+            return "unreadable";
+        }
+        /** Move a save that cannot be read out of the way before a new one is written. The fuller copy is kept. */
+        @JavascriptInterface public synchronized void keepDamaged() {
+            File now = progress.getBaseFile();
+            if (now.length() >= damaged.length() && !now.renameTo(damaged)) Log.w("Shqipe", "damaged progress not kept");
+        }
+        @JavascriptInterface public synchronized String loadDamaged() {
+            try { return damaged.exists() ? new String(new AtomicFile(damaged).readFully(), StandardCharsets.UTF_8) : ""; } catch (IOException e) { return ""; }
         }
         @JavascriptInterface public synchronized boolean store(String json) {
             FileOutputStream out = null;
@@ -228,6 +246,7 @@ public class MainActivity extends ComponentActivity {
                 return true;
             } catch (IOException e) { if (out != null) progress.failWrite(out); return false; }
         }
+        @JavascriptInterface public synchronized void dropDamaged() { new AtomicFile(damaged).delete(); }
 
         @JavascriptInterface public boolean canListen() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
         @JavascriptInterface public void startListening() {

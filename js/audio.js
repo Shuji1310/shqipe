@@ -79,8 +79,9 @@ export function allClipUrls() {
 /**
  * Say Albanian text. {slow:true} for a slower take; {auto:true} marks speech the learner did
  * not tap for — that one stays silent when sound is switched off. {who:'i'} asks for the male voice.
+ * {onFail} is called when the clip cannot be loaded (offline and not saved yet) and no device voice can step in.
  */
-export function speak(text, { slow = false, auto = false, who = 'a' } = {}) {
+export function speak(text, { slow = false, auto = false, who = 'a', onFail = null } = {}) {
   if (!text) return false;
   const s = settings();
   if (auto && !s.sound) return false;
@@ -94,10 +95,20 @@ export function speak(text, { slow = false, auto = false, who = 'a' } = {}) {
       player.preservesPitch = true;
       player.playbackRate = Math.max(0.5, Math.min(1.5, speed * (slow ? 0.7 : 1)));
       const p = player.play();
-      if (p && p.catch) p.catch(() => {});
+      if (p && p.catch) {
+        p.catch((e) => {
+          // NotSupportedError: nothing to play. Anything else: paused, replaced or autoplay refused.
+          if (!e || e.name !== 'NotSupportedError' || player.src !== url) return;
+          if (!sayWithDevice(text, speed, slow) && onFail) onFail();
+        });
+      }
       return true;
     } catch { /* fall through to the device voice */ }
   }
+  return sayWithDevice(text, speed, slow);
+}
+
+function sayWithDevice(text, speed, slow) {
   if (!synth || !voice) return false;
   try {
     stopSpeaking();
@@ -117,7 +128,7 @@ export function stopSpeaking() {
 
 /** True while a clip or the device voice is still talking. */
 export function isSpeaking() {
-  if (player && !player.paused && !player.ended) return true;
+  if (player && !player.paused && !player.ended && !player.error) return true;
   return !!(synth && (synth.speaking || synth.pending));
 }
 

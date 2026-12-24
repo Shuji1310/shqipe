@@ -279,8 +279,8 @@ const TYPES = {
 
   listen(ex, body, api) {
     body.append(h('div', { class: 'listen-row' },
-      speakerButton(ex.sq, { size: 'lg', label: 'Play the sentence' }),
-      speakerButton(ex.sq, { slow: true, size: 'md' })));
+      speakerButton(ex.sq, { size: 'lg', label: 'Play the sentence', onFail: api.cannotHear }),
+      speakerButton(ex.sq, { slow: true, size: 'md', onFail: api.cannotHear })));
     api.autoSpeak(ex.sq, true);
     const box = textAnswer({ lang: 'sq', placeholder: 'Type what you hear', withKeys: true, setReady: api.setReady, submit: api.submit });
     body.append(box.el);
@@ -382,10 +382,9 @@ function feedbackSheet(ex, original, result, onContinue) {
  * Returns { el, destroy() }.
  */
 export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip, salt = '', retry = false, pool = [] } = {}) {
-  const ex = exercise && exercise.type === 'listen' && !canSpeak() ? listenFallback(exercise, pool) : exercise;
-  const make = ex && TYPES[ex.type];
+  let ex = exercise && exercise.type === 'listen' && !canSpeak() ? listenFallback(exercise, pool) : exercise;
   clear(container);
-  if (!make) {
+  if (!ex || !TYPES[ex.type]) {
     // Unknown exercise: never block a session on bad data.
     queueMicrotask(() => onAnswer && onAnswer({ correct: true, given: '', answer: '', exercise, skipped: true }));
     return { el: null, destroy() {} };
@@ -396,10 +395,9 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip,
   let fb = null;
   let speakTimer = null;
   const checkBtn = h('button', { type: 'button', class: 'btn btn-primary btn-wide', disabled: true, onclick: () => submit() }, 'Check');
-  const body = h('div', { class: 'ex-body' },
-    h('p', { class: 'ex-kicker' }, kickerFor(ex), retry ? h('span', { class: 'retry-badge' }, 'once more') : null));
+  const body = h('div', { class: 'ex-body' });
   const foot = h('div', { class: 'ex-foot' }, checkBtn);
-  const root = h('div', { class: `ex ex-${ex.type}` }, body, foot);
+  const root = h('div', null, body, foot);
 
   const api = {
     salt: String(salt),
@@ -408,11 +406,25 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip,
     skip: (scope) => { if (!checked && !destroyed && onSkip) onSkip(scope); },
     autoSpeak: (text, always = false) => {
       clearTimeout(speakTimer);
-      speakTimer = setTimeout(() => speak(text, { auto: !always }), 350);
+      speakTimer = setTimeout(() => speak(text, { auto: !always, onFail: always ? api.cannotHear : null }), 350);
+    },
+    // Offline and this clip was never saved: a listening task becomes a reading task.
+    cannotHear: () => {
+      if (checked || destroyed || ex.type !== 'listen') return;
+      ex = listenFallback(exercise, pool);
+      build();
+      toast('This sound is not on your phone yet, so read it instead.', { ms: 4000 });
     },
   };
-  const ctl = make(ex, body, api);
-  if (ctl.auto) foot.classList.add('is-hidden');
+  let ctl = null;
+  function build() {
+    root.className = `ex ex-${ex.type}`;
+    checkBtn.disabled = true;
+    append(clear(body), h('p', { class: 'ex-kicker' }, kickerFor(ex), retry ? h('span', { class: 'retry-badge' }, 'once more') : null));
+    ctl = TYPES[ex.type](ex, body, api);
+    foot.classList.toggle('is-hidden', !!ctl.auto);
+  }
+  build();
   container.append(root);
 
   // Enter continues after an answer — but not when it belongs to something else: a sheet

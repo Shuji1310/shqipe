@@ -3,7 +3,7 @@ import * as store from '../store.js';
 import { h, clear, mascot, toast, confetti, mdEl } from '../ui.js';
 import { runSession } from '../exercises.js';
 import { canSpeak, sfx, voiceNotice } from '../audio.js';
-import { normalize, promptText } from '../check.js';
+import { normalize, promptText, confusable, alsoRight } from '../check.js';
 
 const MAX = 15;
 const BOXES = [
@@ -38,7 +38,7 @@ function distractors(word, pool, field, n = 3) {
   const scored = [];
   for (const w of shuffle(pool)) {
     if (!w || !w.sq || !w.en) continue;
-    if (norm(w.sq) === norm(word.sq) || norm(w.en) === norm(word.en)) continue;
+    if (norm(w.sq) === norm(word.sq) || confusable(word, w)) continue; // never a second right answer
     const key = norm(w[field]);
     if (!key || seen.has(key)) continue;
     seen.add(key);
@@ -77,7 +77,7 @@ export function wordExercise(word, pool, turn = 0) {
   if (mode === 'listen') return { type: 'listen', sq: word.sq, en: word.en, explain };
 
   // Other known words with the same English meaning are right answers too.
-  const same = pool.filter((w) => w && w.sq && norm(w.en) === norm(word.en) && norm(w.sq) !== norm(word.sq)).map((w) => w.sq);
+  const same = pool.filter((w) => w && w.sq && w.en && norm(w.sq) !== norm(word.sq) && alsoRight(word, w)).map((w) => w.sq);
   return { type: 'type', direction: 'en2sq', prompt: word.en, answers: [...alternatives(word.sq), ...same], explain };
 }
 
@@ -138,7 +138,7 @@ function start(items, title, mode) {
   if (note) toast(note, { ms: 6000 });
   const answered = new Set();
   let xp = 0, up = 0;
-  const now = Date.now();
+  const due = new Set(store.srsDue().map((i) => i.id));
   sessionMode(true);
   active = runSession(root, exercises, {
     title,
@@ -149,7 +149,7 @@ function start(items, title, mode) {
       answered.add(item);
       xp += 1;
       // Cards that are not due yet only move when they go wrong: no shortcut to box 5.
-      if (item.id && (item.due <= now || !last.correct)) {
+      if (item.id && (due.has(item.id) || !last.correct)) {
         const res = store.srsAnswer(item.id, !!last.correct);
         if (res && last.correct) up += 1;
       } else {
@@ -226,7 +226,8 @@ function overview() {
   }
 
   const now = Date.now();
-  const next = items.filter((i) => i.due > now).sort((a, b) => a.due - b.due)[0];
+  const dueIds = new Set(due.map((i) => i.id));
+  const next = items.filter((i) => !dueIds.has(i.id)).sort((a, b) => a.due - b.due)[0];
   const dueWords = due.filter((i) => i.kind === 'word').length;
   root.append(h('section', { class: `rv-hero${due.length ? '' : ' rv-hero-clear'}` },
     h('div', { class: 'rv-hero-main' },
@@ -234,7 +235,7 @@ function overview() {
       h('span', { class: 'rv-hero-label' }, due.length === 1 ? 'card due now' : 'cards due now'),
       h('span', { class: 'rv-hero-sub' }, due.length
         ? `${dueWords} ${dueWords === 1 ? 'word' : 'words'} · ${due.length - dueWords} from your mistakes`
-        : next ? `All caught up. Next card in ${untilText(next.due - now)}.` : 'All caught up.')),
+        : next ? `All caught up. Next card in ${untilText(store.startOfDay(next.due) - now)}.` : 'All caught up.')),
     h('span', { class: 'rv-hero-eagle' }, mascot(due.length ? 'thinking' : 'happy', 92)),
     h('button', {
       type: 'button', class: 'btn btn-hero btn-wide', disabled: !due.length,

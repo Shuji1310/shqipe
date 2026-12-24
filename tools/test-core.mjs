@@ -562,5 +562,156 @@ test('recording: batches are cut at the long pauses, doubtful ones refused', asy
   assert.ok(Math.max(...level(parts[0])) <= 29000);
 });
 
+// ---------- fixes of v2.2 ----------
+const realUnits = readdirSync(new URL('../content/units/', import.meta.url)).filter((n) => n.endsWith('.json')).sort()
+  .map((n) => JSON.parse(readFileSync(new URL(`../content/units/${n}`, import.meta.url), 'utf8')));
+/** A store of its own, as if the app had just been opened with this saved text. */
+async function opened(name, saved) {
+  mem.clear();
+  if (saved !== undefined) mem.set('shqipe.v1', saved);
+  const s = await import(`../js/store.js?${name}`);
+  s.attachContent({ units: realUnits });
+  return s;
+}
+await Promise.all(pending); // these share one storage: one after the other from here
+
+const later = async (name, fn) => { test(name, fn); await Promise.all(pending); };
+
+await later('failed checkpoint: the day is not done, a passed one is', async () => {
+  const s = await opened('cp');
+  s.completeCheckpoint('u01', { correct: 5, total: 16 });
+  assert.equal(s.streak().doneToday, false);
+  assert.equal(s.todayPlan().find((x) => x.kind === 'next').done, false);
+  s.completeCheckpoint('u01', { correct: 16, total: 16 });
+  assert.equal(s.todayPlan().find((x) => x.kind === 'next').done, true);
+});
+
+await later('cards come due by day; the streak survives a date that goes back', async () => {
+  const s = await opened('days');
+  let now = new Date(2026, 5, 10, 19, 20).getTime();
+  s._setNow(() => now);
+  s.completeLesson('u01l1', { correct: 14, total: 14 });
+  const n = s.srsDue().length;
+  s.srsDue().forEach((i) => s.srsAnswer(i.id, true));
+  assert.equal(s.srsDue().length, 0);
+  now = new Date(2026, 5, 10, 23, 59).getTime();
+  assert.equal(s.srsDue().length, 0, 'not on the same day');
+  now = new Date(2026, 5, 11, 7, 0).getTime();
+  assert.equal(s.srsDue().length, n, 'the whole next day');
+  s.addXp(5);
+  assert.equal(s.streak().current, 2);
+  now = new Date(2026, 5, 10, 22, 0).getTime(); // flew west
+  assert.deepEqual(s.streak(), { current: 2, best: 2, doneToday: true });
+  s.addXp(5);
+  assert.equal(s.streak().current, 2);
+  now = new Date(2026, 5, 12, 12, 0).getTime();
+  s.addXp(5);
+  assert.equal(s.streak().current, 3);
+  now = new Date(2026, 5, 1, 12, 0).getTime(); // a wrong date in the future does not count for ever
+  assert.equal(s.streak().doneToday, false);
+});
+
+await later('saved mistakes follow corrections of the course', async () => {
+  const s = await opened('mistakes');
+  const lesson = realUnits.flatMap((u) => u.lessons).find((l) => l.exercises.some((e) => e.alts));
+  const live = lesson.exercises.find((e) => e.alts);
+  const old = { ...live, explain: 'old text' };
+  delete old.alts;
+  s.completeLesson(lesson.id, { correct: 12, total: 14, mistakes: [old, { type: 'mcq', prompt: 'gone', options: ['a', 'b', 'c'], answer: 0 }, lesson.exercises.find((e) => e !== live)] });
+  const cards = () => s.srsItems().filter((i) => i.kind === 'exercise');
+  assert.equal(cards().length, 3);
+  s.attachContent({ units: realUnits });
+  assert.equal(cards().length, 2, 'the question that is gone went');
+  assert.ok(cards().some((i) => check.checkExercise(i.ref, live.alts[0]).correct));
+  s.attachContent({ units: realUnits.map((u) => ({ id: u.id, missing: true })) });
+  assert.equal(cards().length, 2, 'a unit that did not load costs nothing');
+});
+
+await later('a backup leaves the facts about the other device behind', async () => {
+  const s = await opened('import');
+  s.setFlag('noAlbanianSpeech', 5); s.setFlag('pushTodo', true); s.setFlag('gameBest', 70); s.setSetting('reminder', true);
+  const backup = s.exportData();
+  s.resetAll();
+  s.setFlag('pushCode', 9);
+  s.importData(backup);
+  assert.deepEqual([s.getFlag('noAlbanianSpeech'), s.getFlag('pushTodo'), s.getFlag('pushCode'), s.getFlag('gameBest'), s.settings().reminder], [undefined, undefined, 9, 70, false]);
+});
+
+await later('a save that cannot be read is kept, not overwritten', async () => {
+  const s = await opened('damaged', '{"xp":99,"les');
+  assert.equal(s.loadFailed(), true);
+  s.addXp(1);
+  assert.equal(JSON.parse(mem.get('shqipe.v1')).xp, 1);
+  assert.equal(s.damagedCopy(), '{"xp":99,"les');
+  s.resetAll();
+  assert.equal(s.damagedCopy(), null, 'reset deletes everything');
+  assert.equal((await opened('new')).loadFailed(), false);
+});
+
+await later('two open copies: the one that comes back takes over the newer progress', async () => {
+  const tab = await opened('tab');
+  tab.addXp(5);
+  const app = await import('../js/store.js?app');
+  app.attachContent({ units: realUnits });
+  app.completeLesson('u01l1', { correct: 14, total: 14 });
+  assert.equal(tab.refresh(), true);
+  assert.equal(tab.refresh(), false);
+  tab.addXp(1);
+  const saved = JSON.parse(mem.get('shqipe.v1'));
+  assert.equal(saved.xp, 5 + 24 + 1);
+  assert.ok(saved.lessons.u01l1);
+});
+
+await later('review: never two right answers, and every right one is accepted', async () => {
+  const s = await opened('review');
+  for (const l of realUnits.flatMap((u) => u.lessons)) s.completeLesson(l.id, { correct: 14, total: 14 });
+  const pool = s.knownWords();
+  const word = (sq) => pool.find((w) => w.sq === sq);
+  const { wordExercise } = await import('../js/screens/review.js');
+  const right = (a, b) => check.alsoRight(word(a), word(b));
+  assert.ok(right('përshëndetje', 'tungjatjeta') && right('përshëndetje', 'mirëdita') && right('te', 'tek') && right('ju lutem', 'të lutem'));
+  assert.ok(!right('im', 'ime') && !right('ai', 'ka') && !right('në', 'për') && !right('të lutem', 'ju lutem') && !right('ti', 'ju'));
+  for (const w of pool) {
+    for (const turn of [0, 1]) for (let i = 0; i < 5; i++) {
+      const e = wordExercise(w, pool, turn);
+      if (e.type !== 'mcq') continue;
+      const wrong = e.options.filter((_, k) => k !== e.answer).map((o) => pool.filter((x) => x[turn ? 'sq' : 'en'] === o));
+      assert.ok(wrong.every((list) => list.some((x) => !check.confusable(w, x))), `${w.sq}: ${e.options.join(' | ')}`);
+    }
+  }
+});
+
+await later('push: quiet at night and after a flight west', async () => {
+  const { decide, decidePush } = globalThis.ShqipeReminder;
+  const s = { on: true, streak: 6, last: '2026-12-24' };
+  assert.equal(decidePush(s, new Date(2026, 11, 25, 0, 40)), null);
+  assert.ok(decidePush(s, new Date(2026, 11, 25, 7, 5)));
+  assert.equal(decidePush(s, new Date(2026, 11, 23, 19, 5)), null);
+  assert.equal(decide(s, new Date(2026, 11, 23, 19, 5)), null);
+});
+
+await later('recording: a small batch that fails does not block the others', async () => {
+  const { nextBatch, giveBack } = await import('./record-gemini.mjs');
+  const q = Array.from({ length: 20 }, (_, i) => ({ key: `k${i}`, text: 'fjalë' }));
+  const log = { size: 4 };
+  const done = [];
+  let asked = 0;
+  while (q.length && asked < 50) {
+    asked += 1;
+    const b = nextBatch(q, log);
+    if (b.length > 1 && b.some((x) => x.key === 'k1')) giveBack(b, q, log); else done.push(...b.map((x) => x.key));
+  }
+  assert.equal(new Set(done).size, 20);
+  assert.equal(asked, 1 + 4 + 4);
+  assert.deepEqual(done.slice(-4), ['k0', 'k1', 'k2', 'k3'], 'the difficult ones come last, one by one');
+});
+
+await later('service worker: every app file is in its list and exists', async () => {
+  const sw = readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  const shell = [...sw.slice(sw.indexOf('const SHELL'), sw.indexOf('const CONTENT')).matchAll(/'([^']+)'/g)].map((m) => m[1]);
+  for (const f of shell) if (f !== './') readFileSync(new URL(`../${f}`, import.meta.url)); // one missing file would stop every update
+  for (const d of ['js', 'js/screens', 'css']) for (const f of readdirSync(new URL(`../${d}/`, import.meta.url))) if (/\.(js|css)$/.test(f)) assert.ok(shell.includes(`${d}/${f}`), `${d}/${f} is not in SHELL`);
+});
+
 await Promise.all(pending);
 console.log(process.exitCode ? '\nSOME TESTS FAILED' : `\nall ${passed} tests passed`);

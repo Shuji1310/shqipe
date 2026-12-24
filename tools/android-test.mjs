@@ -70,6 +70,14 @@ ws.close(); sh(`am force-stop ${PKG}`); await start();
 check('progress survives a restart', (await js(`const s = await import('./js/store.js'); return s.getState().xp`)) > 0);
 shot('home-after-lesson');
 
+// a save that cannot be read is put aside, not overwritten
+const dir = `/data/data/${PKG}/files`;
+ws.close(); sh(`am force-stop ${PKG}`); sh(`cp ${dir}/progress.json ${dir}/good.json; printf '{"xp":99,"les' > ${dir}/progress.json`); await start();
+check('unreadable save: starts, copy kept', (await js(`const s = await import('./js/store.js'); return s.loadFailed() + ' ' + s.damagedCopy()`)) === 'true {"xp":99,"les', sh(`ls -l ${dir}`));
+shot('unreadable-save');
+ws.close(); sh(`am force-stop ${PKG}`); sh(`cat ${dir}/good.json > ${dir}/progress.json; rm ${dir}/good.json`); await start();
+check('and the good save works again', (await js(`const s = await import('./js/store.js'); return !s.loadFailed() && s.getState().xp`)) > 0);
+
 // reminder: the real permission dialog, then the alarm
 await js(`location.hash = '#/profile'; await new Promise(r => setTimeout(r, 900)); document.querySelector('.rem-card').click(); await new Promise(r => setTimeout(r, 700));`);
 shot('reminder-off');

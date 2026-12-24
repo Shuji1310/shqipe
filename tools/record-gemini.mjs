@@ -65,6 +65,26 @@ export function believable(text, seconds) {
   return seconds > 0.2 + letters * 0.025 && seconds < 1.5 + letters * 0.19;
 }
 
+/**
+ * The next texts for one request, taken off the queue. log.alone holds the keys of texts from a small
+ * batch that could not be cut: each of them is asked by itself, after all the others.
+ */
+export function nextBatch(q, log) {
+  const alone = log.alone || {};
+  q.sort((x, y) => (alone[x.key] ? 1 : 0) - (alone[y.key] ? 1 : 0));
+  if (q.length && alone[q[0].key]) return [q.shift()];
+  const batch = [];
+  while (q.length && !alone[q[0].key] && batch.length < log.size && batch.reduce((n, x) => n + x.text.length, 0) < 1100) batch.push(q.shift());
+  return batch;
+}
+/** A batch that could not be cut goes back: a big one in halves, a small one text by text at the end. */
+export function giveBack(batch, q, log) {
+  if (batch.length < 2) return; // a single text that fails waits for the next round
+  if (batch.length <= 4) { log.alone ??= {}; for (const x of batch) log.alone[x.key] = 1; }
+  log.size = Math.max(4, Math.floor(batch.length / 2));
+  q.unshift(...batch);
+}
+
 class Stop extends Error {}
 async function speak(voice, texts) {
   for (let turn = 0; turn < 6; turn++) {
@@ -112,8 +132,7 @@ async function main() {
   try {
     while (left() && asked < max && Date.now() < until) {
       const q = queue.i.length ? queue.i : queue.a;
-      const batch = [];
-      while (q.length && batch.length < log.size && batch.reduce((n, x) => n + x.text.length, 0) < 1100) batch.push(q.shift());
+      const batch = nextBatch(q, log);
       const texts = batch.map((x) => spoken(x.text));
       asked += 1;
       const sound = await speak(VOICES[batch[0].voice], texts);
@@ -122,8 +141,8 @@ async function main() {
         console.log(`${batch.length} texts not cut: ${e.message}`);
         mkdirSync('rejected', { recursive: true });
         mp3(sound, `rejected/${asked}.mp3`); writeFileSync(`rejected/${asked}.txt`, `${e.message}\n${texts.join('\n')}\n`);
-        log.size = Math.max(4, Math.floor(batch.length / 2));
-        if (batch.length > 1) q.unshift(...batch); // a single text that fails waits for the next round
+        giveBack(batch, q, log);
+        writeFileSync(file, JSON.stringify(log));
         continue;
       }
       let odd = 0;

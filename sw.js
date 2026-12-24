@@ -1,11 +1,12 @@
 // Shqipe service worker: the app works offline after the first visit.
-// App shell: cache first (refreshed in the background). content/*.json: network first, cache as fallback
-// (also when the network is up but too slow to answer).
-// The version comes from version.js: bump it there when shipping a new build so old caches are dropped.
+// App shell: only from the cache, so all files of a version belong together. content/*.json: network first,
+// cache as fallback (also when the network is up but too slow to answer).
+// The version comes from version.js: bump it there when shipping a new build. Without that, phones keep the old files.
 importScripts('version.js', 'reminder-core.js');
 const VERSION = self.SHQIPE_VERSION || 'dev';
 const CACHE = `shqipe-${VERSION}`;
-const AUDIO_CACHE = 'shqipe-audio-1'; // recorded voice clips: kept across app versions
+const AUDIO_CACHE = self.SHQIPE_AUDIO_CACHE; // recorded voice clips: kept across app versions
+const DEV = self.location.hostname === 'localhost'; // while developing, files change without a new version
 const SCOPE = self.registration.scope;
 
 const SHELL = [
@@ -61,7 +62,6 @@ const CONTENT = [
   ...Array.from({ length: 12 }, (_, i) => `content/units/u${String(i + 1).padStart(2, '0')}.json`),
 ];
 
-const PRECACHE = [...SHELL, ...CONTENT, 'audio/index.json'];
 const abs = (path) => new URL(path, SCOPE).href;
 const CONTENT_PREFIX = abs('content/');
 const AUDIO_PREFIX = abs('audio/');
@@ -77,18 +77,26 @@ async function plain(res) {
   return new Response(await res.blob(), { status: res.status, statusText: res.statusText, headers: res.headers });
 }
 
-/** Cache one file; a missing file (a unit that is not written yet) must not break the install. */
+/** Cache one file of the app itself. A failure stops the install: the old, complete version stays in use. */
 async function cacheOne(cache, path) {
-  try {
-    const res = await fetch(new Request(abs(path), { cache: 'reload' }));
-    if (res && res.ok) await cache.put(abs(path), await plain(res));
-  } catch { /* offline or missing: skip */ }
+  const res = await fetch(new Request(abs(path), { cache: 'reload' }));
+  if (!res.ok) throw new Error(`${path}: HTTP ${res.status}`);
+  await cache.put(abs(path), await plain(res));
+}
+
+/** Course files may be missing (a unit that is not written yet): keep the copy of the old version, if any. */
+async function cacheContent(cache, path) {
+  try { await cacheOne(cache, path); } catch {
+    const old = await caches.match(abs(path));
+    if (old) await cache.put(abs(path), old);
+  }
 }
 
 self.addEventListener('install', (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE);
-    await Promise.allSettled(PRECACHE.map((path) => cacheOne(cache, path)));
+    await Promise.all(SHELL.map((path) => cacheOne(cache, path)));
+    await Promise.allSettled([...CONTENT, 'audio/index.json'].map((path) => cacheContent(cache, path)));
     await self.skipWaiting();
   })());
 });
@@ -100,6 +108,9 @@ self.addEventListener('activate', (event) => {
     await self.clients.claim();
   })());
 });
+
+/** From this version's own cache: a newer version may already be filling the next one. */
+async function fromCache(key) { return (await caches.open(CACHE)).match(key); }
 
 async function put(request, response) {
   if (!response || !response.ok || response.type === 'opaque') return;
@@ -122,27 +133,18 @@ async function networkFirst(event, request, key) {
   clearTimeout(timer);
   if (first && first !== SLOW && first.ok) return first;
   // offline, an error page, or a connection that is up but dead: use the cached copy
-  const cached = await caches.match(key);
+  const cached = await fromCache(key);
   if (cached) return cached;
   return first && first !== SLOW ? first : network; // nothing cached: wait for (or fail with) the network
 }
 
+/** Never refreshed file by file: that would mix two versions. A new version replaces the whole cache. */
 async function cacheFirst(event, request, key) {
-  const cached = await caches.match(key);
-  const refresh = fetch(request).then((res) => { if (res && res.ok) put(key, res.clone()); return res; });
-  if (cached) {
-    event.waitUntil(refresh.catch(() => {})); // refresh quietly for the next visit
-    return cached;
-  }
-  try {
-    return await refresh;
-  } catch (err) {
-    if (request.mode === 'navigate') {
-      const shell = await caches.match(INDEX);
-      if (shell) return shell;
-    }
-    throw err;
-  }
+  const cached = await fromCache(key);
+  if (cached) return cached;
+  const res = await fetch(request);
+  if (res.ok) event.waitUntil(put(key, res.clone()));
+  return res;
 }
 
 /** Part of a cached clip for a Range request (media elements ask for byte ranges). */
@@ -187,11 +189,12 @@ self.addEventListener('fetch', (event) => {
   url.hash = '';
   url.search = '';
   let key = url.href;
-  if (key === SCOPE || request.mode === 'navigate') key = INDEX;
+  if (key === SCOPE) key = INDEX;
+  if (request.mode === 'navigate' && key !== INDEX) return; // some other file, opened by itself
 
   if (key.startsWith(AUDIO_PREFIX) && key.endsWith('.mp3')) event.respondWith(audioClip(request, key));
   else if ((key.startsWith(CONTENT_PREFIX) || key.startsWith(AUDIO_PREFIX)) && key.endsWith('.json')) event.respondWith(networkFirst(event, request, key));
-  else event.respondWith(cacheFirst(event, request, key));
+  else event.respondWith(DEV ? networkFirst(event, request, key) : cacheFirst(event, request, key));
 });
 
 // ---------- streak reminder (see reminder-core.js and js/reminders.js) ----------
@@ -209,7 +212,7 @@ async function remind(pushed) {
     state.notified = R.dayKey(now);
   } else if (pushed) {
     // Browsers insist that every push shows something: show it silently and take it away again.
-    await self.registration.showNotification('✓ Streak safe', { body: 'You have already practised today.', icon, tag: R.TAG, silent: true });
+    await self.registration.showNotification('Shqipe', { body: 'Nothing to do right now.', icon, tag: R.TAG, silent: true });
     for (const n of await self.registration.getNotifications({ tag: R.TAG })) n.close();
   } else return;
   if (pushed) state.pushed = now.getTime();

@@ -100,7 +100,7 @@ function planRows(plan, target) {
       };
     }
     return s.done
-      ? { done: true, title: 'New lesson done', sub: 'Your streak is safe' }
+      ? { done: true, title: 'New lesson done', sub: store.streak().doneToday ? 'Your streak is safe' : '' }
       : { done: false, title: s.step.type === 'checkpoint' ? 'Take the checkpoint' : 'Learn something new', sub: target.line, label: target.label, go: target.go };
   });
 }

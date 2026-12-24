@@ -334,6 +334,35 @@ export function audioKey(text) {
   return hashString(audioText(text)).toString(36);
 }
 
+// ---------- words with the same meaning ----------
+const hasNote = (en) => /\([^)]*\)/.test(en);
+/** "good day, hello (daytime)" -> { good day, hello } */
+function meanings(en) {
+  return new Set(String(en ?? '').replace(/\([^)]*\)/g, ' ').replace(/\b(s?he) \/ (s?he)\b/gi, '$1 or $2').split(/[,;/]/)
+    .map((m) => normalize(m, { lang: 'en' })).filter(Boolean));
+}
+/** The note of one word points at the other: "to, at (same as te)" */
+const sameAs = (a, b) => [[a, b], [b, a]].some(([x, y]) => {
+  const m = /\(same as ([^)]+)\)/i.exec(x.en);
+  return !!m && normalize(m[1]) === normalize(y.sq);
+});
+
+/** Could b also be meant by a's English? Two words that both carry a note, like "my (…masculine…)", are told apart by it. */
+export function confusable(a, b) {
+  if (sameAs(a, b)) return true;
+  if (hasNote(a.en) && hasNote(b.en)) return normalize(a.en) === normalize(b.en);
+  const other = meanings(b.en);
+  return [...meanings(a.en)].some((m) => other.has(m));
+}
+
+/** Is b a right answer when a's English is asked? "hello" -> also "good day, hello (daytime)" */
+export function alsoRight(a, b) {
+  if (sameAs(a, b) || normalize(a.en) === normalize(b.en)) return true;
+  if (hasNote(a.en)) return false; // the note asks for one particular word
+  const other = meanings(b.en);
+  return [...meanings(a.en)].every((m) => other.has(m));
+}
+
 // ---------- tap-a-word hints ----------
 let glossary = new Map();
 const glossKey = (w) => normalize(w, { lang: 'sq' }).replace(/\s+/g, ' ');

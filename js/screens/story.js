@@ -1,7 +1,7 @@
 // Story: a short dialogue as chat bubbles, then comprehension questions. #/story/uXX
 import * as store from '../store.js';
 import { getUnit } from '../content.js';
-import { h, clear, mascot, speakerButton, confetti, safeColor, inkOn, scrollBehavior } from '../ui.js';
+import { h, clear, mascot, speakerButton, noSound, confetti, safeColor, inkOn, scrollBehavior } from '../ui.js';
 import { runSession } from '../exercises.js';
 import { speak, stopSpeaking, canSpeak, isSpeaking, sfx } from '../audio.js';
 
@@ -136,7 +136,7 @@ export default {
         const row = rows[i];
         for (const r of rows) r.classList.toggle('is-speaking', r === row);
         row.scrollIntoView({ block: 'center', behavior: scrollBehavior() });
-        if (!speak(lines[i].sq, { who: whoOf(lines[i]) })) break;
+        if (!speak(lines[i].sq, { who: whoOf(lines[i]), onFail: () => { stopPlay(); noSound(); } })) break;
         await speechDone(mine);
         if (playing && mine === token) await new Promise((r) => setTimeout(r, 350));
       }

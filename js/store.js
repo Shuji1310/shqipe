@@ -3,7 +3,6 @@ import { hashString, starsFor, normalize } from './check.js';
 import { android } from './native.js';
 
 const KEY = 'shqipe.v1';
-const DAY = 86400000;
 export const SRS_INTERVALS = [0, 1, 3, 7, 21]; // days, for Leitner boxes 1..5
 export const PASS_MARK = 0.8;
 
@@ -15,6 +14,9 @@ export function _setNow(fn) { clock = fn || (() => Date.now()); }
 const appFile = android && {
   getItem: () => android.load() || null,
   setItem: (_, text) => { if (!android.store(text)) throw new Error('not saved'); },
+  keepDamaged: () => android.keepDamaged(),
+  getDamaged: () => android.loadDamaged() || null,
+  dropDamaged: () => android.dropDamaged(),
 };
 function storage() {
   if (appFile) return appFile;
@@ -94,10 +96,30 @@ function hydrate(raw) {
   return out;
 }
 
+const DAMAGED = `${KEY}.damaged`;
+let lastText = null;    // what the storage held when this page last read or wrote it
+let unreadable = false; // the saved progress could not be read at this start
+
+/** Put an unreadable save aside: the next save() writes a fresh state over the original. */
+function keepDamaged(ls, text) {
+  unreadable = true;
+  try {
+    if (ls.keepDamaged) ls.keepDamaged();
+    else if (text.length >= (ls.getItem(DAMAGED) || '').length) ls.setItem(DAMAGED, text);
+  } catch { /* storage full: nothing more to do */ }
+}
+
 function load() {
   const ls = storage();
   if (!ls) return freshState();
-  try { return hydrate(JSON.parse(ls.getItem(KEY) || 'null')); } catch { return freshState(); }
+  let text = null;
+  try { text = ls.getItem(KEY); } catch { return freshState(); }
+  if (!text) return freshState();
+  let raw = null;
+  try { raw = JSON.parse(text); } catch { /* handled below */ }
+  if (!isObj(raw)) { keepDamaged(ls, text); return freshState(); }
+  lastText = text;
+  return hydrate(raw);
 }
 
 let state = load();
@@ -114,7 +136,43 @@ export function getState() { return state; }
 export function save() {
   const ls = storage();
   if (!ls) return false;
-  try { ls.setItem(KEY, JSON.stringify(state)); return true; } catch { return false; }
+  try {
+    const text = JSON.stringify(state);
+    ls.setItem(KEY, text);
+    lastText = text;
+    return true;
+  } catch { return false; }
+}
+
+/**
+ * Take over what another open copy (a browser tab next to the installed app) has saved.
+ * Call it when this page comes to the front: otherwise its old state would overwrite the new one.
+ * -> true when something had changed
+ */
+export function refresh() {
+  const ls = storage();
+  if (!ls || ls === appFile) return false; // the Android app has one copy only
+  let text = null;
+  let raw = null;
+  try { text = ls.getItem(KEY); if (!text || text === lastText) return false; raw = JSON.parse(text); } catch { return false; }
+  if (!isObj(raw)) return false;
+  state = hydrate(raw);
+  lastText = text;
+  mergeCards();
+  emit();
+  return true;
+}
+
+/** Was the saved progress unreadable at this start? */
+export function loadFailed() { return unreadable; }
+/** The text of a save that could not be read, or null. */
+export function damagedCopy() {
+  const ls = storage();
+  try { return ls ? (ls.getDamaged ? ls.getDamaged() : ls.getItem(DAMAGED)) || null : null; } catch { return null; }
+}
+export function dropDamaged() {
+  const ls = storage();
+  try { if (ls) { if (ls.dropDamaged) ls.dropDamaged(); else ls.removeItem(DAMAGED); } } catch { /* nothing to drop */ }
 }
 
 /** Subscribe to any change. Returns an unsubscribe function. */
@@ -124,7 +182,7 @@ export function onChange(fn) { listeners.add(fn); return () => listeners.delete(
 export function attachContent(c) {
   course = c && Array.isArray(c.units) ? c : { units: [] };
   indexWords();
-  if (mergeWordCards()) save();
+  if (mergeCards()) save();
 }
 
 // ---------- one card per word ----------
@@ -182,15 +240,57 @@ function mergeWordCards() {
   return changed;
 }
 
+// What an exercise asks, without its answers: the same question after a correction in the course.
+const askOf = (ex) => JSON.stringify([ex.type, ex.direction, ex.prompt, ex.sentence, ex.statement, ex.sq, (ex.pairs || []).map((p) => p && p.sq)]);
+const mistakeId = (lessonId, ex) => `x:${lessonId}:${hashString(JSON.stringify(ex)).toString(36)}`;
+
+/**
+ * A mistake is saved as a copy of its exercise. Bring the copies up to date with the course, so a
+ * corrected answer also reaches Review; a question that is gone from its lesson goes here too.
+ * -> true when something changed
+ */
+function updateMistakeCards() {
+  let changed = false;
+  for (const [id, e] of Object.entries(state.srs)) {
+    const now = e.kind === 'exercise' && findLesson(e.lessonId)?.exercises;
+    if (!now || !now.length) continue;
+    const text = JSON.stringify(e.ref);
+    if (now.some((x) => JSON.stringify(x) === text)) continue;
+    const live = now.find((x) => x && askOf(x) === askOf(e.ref));
+    delete state.srs[id];
+    changed = true;
+    if (!live) continue;
+    const to = mistakeId(e.lessonId, live);
+    const kept = state.srs[to];
+    if (!kept || e.box < kept.box) state.srs[to] = { ...e, ref: live }; // the copy that needs more practice
+  }
+  return changed;
+}
+
+function mergeCards() {
+  const words = mergeWordCards();
+  return updateMistakeCards() || words;
+}
+
 export function dayKey(ts = clock()) {
   const d = new Date(ts);
   const p = (n) => String(n).padStart(2, '0');
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
 }
-function yesterdayKey() {
+/** The same time of day, n days from now. */
+function inDays(n) {
   const d = new Date(clock());
-  d.setDate(d.getDate() - 1);
-  return dayKey(d.getTime());
+  d.setDate(d.getDate() + n);
+  return d.getTime();
+}
+const yesterdayKey = () => dayKey(inDays(-1));
+/** Midnight at the start of a moment's day. */
+export function startOfDay(ts = clock()) { return new Date(ts).setHours(0, 0, 0, 0); }
+
+/** Practised today? "Tomorrow" counts too: after a flight west the date can go back a day. */
+function practisedToday() {
+  const { last } = state.streak;
+  return !!last && (last === dayKey() || last === dayKey(inDays(1)));
 }
 
 const unitNum = (unitId) => parseInt(String(unitId).slice(1), 10) || 0;
@@ -284,7 +384,7 @@ export function addXp(n, reason = '') {
     state.xp += amount;
     state.days[today] = (state.days[today] || 0) + amount;
     const s = state.streak;
-    if (s.last !== today) {
+    if (!practisedToday()) {
       s.current = s.last === yesterdayKey() ? (s.current || 0) + 1 : 1;
       s.last = today;
       s.best = Math.max(s.best || 0, s.current);
@@ -299,9 +399,9 @@ export function addXp(n, reason = '') {
 
 export function streak() {
   const s = state.streak;
-  const today = dayKey();
-  const alive = s.last === today || s.last === yesterdayKey();
-  return { current: alive ? s.current || 0 : 0, best: s.best || 0, doneToday: s.last === today };
+  const doneToday = practisedToday();
+  const alive = doneToday || s.last === yesterdayKey();
+  return { current: alive ? s.current || 0 : 0, best: s.best || 0, doneToday };
 }
 
 export function dailyGoal() {
@@ -346,7 +446,7 @@ export function completeLesson(lessonId, { correct = 0, total = 0, mistakes = []
   for (const m of mistakes || []) {
     const ex = m && m.exercise ? m.exercise : m;
     if (!ex || typeof ex !== 'object' || !ex.type) continue;
-    const id = `x:${lessonId}:${hashString(JSON.stringify(ex)).toString(36)}`;
+    const id = mistakeId(lessonId, ex);
     if (!srsAdd(id, { kind: 'exercise', unitId, lessonId, ref: ex })) {
       state.srs[id].box = 1;
       state.srs[id].due = ts;
@@ -362,7 +462,7 @@ export function completeLesson(lessonId, { correct = 0, total = 0, mistakes = []
 export function completeCheckpoint(unitId, { correct = 0, total = 0 } = {}) {
   const score = total > 0 ? Math.min(1, correct / total) : 0;
   const passed = score >= PASS_MARK;
-  countToday('lessons');
+  if (passed) countToday('lessons'); // a failed try gives no XP, so the day is not done yet
   const prev = state.checkpoints[unitId] || {};
   const firstPass = passed && !prev.passed;
   const lessonsDone = (findUnit(unitId)?.lessons || []).every((l) => isLessonDone(l.id));
@@ -401,9 +501,10 @@ function srsView(id) {
 
 export function srsItems() { return Object.keys(state.srs).map(srsView).filter(Boolean); }
 
+/** Cards come due by day, not by the minute: practising a little earlier than yesterday is fine. */
 export function srsDue() {
-  const t = clock();
-  return srsItems().filter((i) => i.due <= t).sort((a, b) => a.due - b.due || a.box - b.box);
+  const tomorrow = startOfDay(inDays(1));
+  return srsItems().filter((i) => i.due < tomorrow).sort((a, b) => a.due - b.due || a.box - b.box);
 }
 
 /** Right → one box up (max 5); wrong → back to box 1. Adds 1 XP per review answer. */
@@ -412,7 +513,7 @@ export function srsAnswer(id, correct) {
   if (!e) return null;
   countToday('reviews');
   e.box = correct ? Math.min(5, (e.box || 1) + 1) : 1;
-  e.due = clock() + SRS_INTERVALS[e.box - 1] * DAY;
+  e.due = inDays(SRS_INTERVALS[e.box - 1]);
   state.counts.reviews = (state.counts.reviews || 0) + 1;
   addXp(1, 'review');
   return { id, box: e.box, due: e.due };
@@ -510,6 +611,9 @@ export function exportData() {
   return JSON.stringify({ app: 'shqipe', v: 1, exported: new Date(clock()).toISOString(), state });
 }
 
+// Facts about a device, not about the learner: a backup from another phone must not bring them along.
+const DEVICE_FLAGS = ['noAlbanianSpeech', 'audioSaved', 'pushCode', 'pushTodo', 'reminderSeen', 'speechNote', 'voiceNotice', 'version'];
+
 /** Replaces all progress. Throws an Error with a readable message when the text is not a backup. */
 export function importData(text) {
   let data;
@@ -518,8 +622,11 @@ export function importData(text) {
   if (!raw || typeof raw !== 'object' || Array.isArray(raw) || typeof raw.xp !== 'number' || typeof raw.lessons !== 'object') {
     throw new Error('This is not a valid Shqipe backup.');
   }
+  const here = state;
   state = hydrate(raw);
-  mergeWordCards();
+  for (const f of DEVICE_FLAGS) { if (f in here.flags) state.flags[f] = here.flags[f]; else delete state.flags[f]; }
+  state.settings.reminder = here.settings.reminder; // needs this device's permission
+  mergeCards();
   save();
   emit();
   return true;
@@ -527,6 +634,7 @@ export function importData(text) {
 
 export function resetAll() {
   state = freshState();
+  dropDamaged();
   save();
   emit();
 }

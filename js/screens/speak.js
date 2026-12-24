@@ -4,7 +4,7 @@ import { units } from '../content.js';
 import { h, clear, mascot, confetti, toast } from '../ui.js';
 import { runSession } from '../exercises.js';
 import { sfx } from '../audio.js';
-import { canRecognise } from '../speech.js';
+import { canRecognise, speechRefused, retrySpeech } from '../speech.js';
 import { lessonSentences, shuffled, speakExercise } from '../speaking.js';
 
 const ROUND = 8;
@@ -64,7 +64,8 @@ function overview() {
   if (!canRecognise()) {
     root.append(h('div', { class: 'empty-state x-empty' }, mascot('thinking', 120),
       h('h2', null, 'Not on this device'),
-      h('p', null, 'Checking spoken Albanian works in Chrome on Android and on computers. Here you can still tap any speaker button and repeat.')));
+      h('p', null, 'Checking spoken Albanian works in Chrome on Android and on computers. Here you can still tap any speaker button and repeat.'),
+      speechRefused() ? h('button', { type: 'button', class: 'btn', onclick: () => { retrySpeech(); overview(); } }, 'Try again') : null));
     return;
   }
   const list = groups();

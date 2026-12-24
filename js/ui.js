@@ -96,18 +96,21 @@ export function mdEl(text, cls = '') {
 // ---------- small widgets ----------
 const SPEAKER_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 9.5v5a1 1 0 0 0 1 1h3l4.3 3.6a1 1 0 0 0 1.7-.8V5.7a1 1 0 0 0-1.7-.8L8 8.5H5a1 1 0 0 0-1 1Z"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M17 9a4.2 4.2 0 0 1 0 6M19.6 6.4a8 8 0 0 1 0 11.2"/></svg>';
 
+/** Tell why nothing is heard. */
+export function noSound() { toast('This sound is not on your phone yet. Connect to the internet to hear it.', { ms: 4000 }); }
+
 /**
  * Round speaker button that says Albanian text. Hidden by CSS when the device has no Albanian
- * voice (html.no-sq-voice). opts: {slow, size:'sm'|'md'|'lg', label}
+ * voice (html.no-sq-voice). opts: {slow, size:'sm'|'md'|'lg', label, onFail: when the clip cannot be loaded}
  */
-export function speakerButton(text, { slow = false, size = 'md', label, who = 'a' } = {}) {
+export function speakerButton(text, { slow = false, size = 'md', label, who = 'a', onFail = noSound } = {}) {
   const btn = h('button', {
     type: 'button',
     class: `speak-btn speak-${size}${slow ? ' speak-slow' : ''}`,
     'aria-label': label || (slow ? 'Listen slowly' : 'Listen'),
     onclick: (e) => {
       e.stopPropagation();
-      speak(typeof text === 'function' ? text() : text, { slow, who });
+      speak(typeof text === 'function' ? text() : text, { slow, who, onFail });
       btn.classList.remove('is-playing');
       void btn.offsetWidth;
       btn.classList.add('is-playing');

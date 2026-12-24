@@ -27,13 +27,17 @@ public class ReminderReceiver extends BroadcastReceiver {
 
     /** state = { on, hour, streak, last:'YYYY-MM-DD' | null } */
     static void save(Context c, JSONObject state) {
-        prefs(c).edit()
-            .putBoolean("on", state.optBoolean("on"))
-            .putInt("hour", Math.max(0, Math.min(23, state.optInt("hour", 19))))
+        SharedPreferences p = prefs(c);
+        boolean on = state.optBoolean("on");
+        int hour = Math.max(0, Math.min(23, state.optInt("hour", 19)));
+        boolean same = on == p.getBoolean("on", false) && hour == p.getInt("hour", 19);
+        p.edit()
+            .putBoolean("on", on)
+            .putInt("hour", hour)
             .putInt("streak", state.optInt("streak"))
             .putString("last", state.isNull("last") ? "" : state.optString("last"))
             .apply();
-        schedule(c);
+        schedule(c, same);
     }
 
     private static PendingIntent alarm(Context c, int id) {
@@ -41,12 +45,19 @@ public class ReminderReceiver extends BroadcastReceiver {
             PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
     }
 
-    static void schedule(Context c) {
+    /** keep = today's alarms may still be on their way (they come up to an hour late): leave them alone. */
+    static void schedule(Context c, boolean keep) {
         AlarmManager am = c.getSystemService(AlarmManager.class);
-        if (!prefs(c).getBoolean("on", false)) { am.cancel(alarm(c, 1)); am.cancel(alarm(c, 2)); return; }
+        SharedPreferences p = prefs(c);
+        if (!p.getBoolean("on", false)) { am.cancel(alarm(c, 1)); am.cancel(alarm(c, 2)); return; }
         ZonedDateTime now = ZonedDateTime.now();
-        ZonedDateTime at = LocalDate.now().atTime(LocalTime.of(prefs(c).getInt("hour", 19), 0)).atZone(ZoneId.systemDefault());
-        if (!at.isAfter(now)) at = at.plusDays(1);
+        ZonedDateTime at = LocalDate.now().atTime(LocalTime.of(p.getInt("hour", 19), 0)).atZone(ZoneId.systemDefault());
+        if (!at.isAfter(now)) {
+            String today = LocalDate.now().toString();
+            if (keep && today.equals(p.getString("armed", "")) && !today.equals(p.getString("shown", "")) && now.isBefore(at.plusMinutes(70))) return;
+            at = at.plusDays(1);
+        }
+        p.edit().putString("armed", at.toLocalDate().toString()).apply();
         // Exact alarms are reserved for clocks and calendars, so two ordinary ones: the first comes within
         // ten minutes but not on a sleeping phone, the second also then, up to an hour late. One reminder a day.
         long t = at.toInstant().toEpochMilli();
@@ -59,14 +70,16 @@ public class ReminderReceiver extends BroadcastReceiver {
             SharedPreferences p = prefs(c);
             String today = LocalDate.now().toString();
             String last = p.getString("last", "");
-            boolean due = p.getBoolean("on", false) && !last.equals(today) && !today.equals(p.getString("shown", ""));
+            // "tomorrow" counts as practised too: after a flight west the date can go back a day
+            boolean done = last.equals(today) || last.equals(LocalDate.now().plusDays(1).toString());
+            boolean due = p.getBoolean("on", false) && !done && !today.equals(p.getString("shown", ""));
             Log.i("ShqipeReminder", (due ? "shown" : "quiet") + ", last practice " + last);
             if (due) {
                 p.edit().putString("shown", today).apply();
                 show(c, last.equals(LocalDate.now().minusDays(1).toString()) ? p.getInt("streak", 0) : 0);
             }
         }
-        schedule(c); // the next day; also after a restart, an update or a changed clock
+        schedule(c, Intent.ACTION_TIME_CHANGED.equals(intent.getAction())); // the next day; also after a restart, an update or a changed clock
     }
 
     /** Same words as reminder-core.js */
