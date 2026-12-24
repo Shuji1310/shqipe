@@ -1,0 +1,20 @@
+# Test sentences with Google's Gemini voices. Needs the secret GEMINI_API_KEY. Start by hand.
+name: Voice samples
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  make:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - run: node tools/voice-samples.mjs
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - uses: actions/upload-artifact@v6
+        with:
+          name: voice-samples
+          path: samples/
