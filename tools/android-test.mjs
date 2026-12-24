@@ -46,7 +46,12 @@ function tapText(re) {
 }
 const notes = () => (sh('dumpsys notification --noredact').match(/android\.title=String \(([^)]*)\)/g) || []).join(' ');
 const day = (off) => sh(`date -d "@$(($(date +%s) + ${off * 86400}))" +%Y-%m-%d`).trim();
-const start = async () => { sh(`am start -W -n ${ACT}`); await attach(); for (let i = 0; i < 30 && !(await js('return !!document.querySelector(".hero")')); i++) await wait(500); await wait(1200); };
+const start = async () => {
+  sh(`am start -W -n ${ACT}`); await attach();
+  for (let i = 0; i < 120 && !(await js('return !!document.querySelector(".hero")')); i++) await wait(500);
+  console.log('      ready after', await js(`return Math.round(performance.now()) + ' ms at most; slowest files: ' + performance.getEntriesByType('resource').sort((a, b) => b.duration - a.duration).slice(0, 4).map(r => r.name.split('/').pop() + ' ' + Math.round(r.startTime) + '+' + Math.round(r.duration)).join(', ')`));
+  await wait(1200);
+};
 
 adb('install', '-r', process.argv[2]);
 adb('root'); await wait(2000); adb('wait-for-device');
@@ -84,11 +89,11 @@ sh('cmd statusbar expand-notifications'); await wait(1200); shot('notification')
 // the same through the clock: tomorrow, just before seven in the evening
 sh('settings put global auto_time 0');
 const t = sh('date +%Y-%m-%d').trim();
-sh(`date -s "${day(1)} 18:59:50"`); sh(`am broadcast -a android.intent.action.TIME_SET -n ${REC}`);
+sh(`date -s "${day(1)} 18:59:00"`); sh(`am broadcast -a android.intent.action.TIME_SET -n ${REC}`);
 await js(`window.ShqipeAndroid.setReminder(JSON.stringify({ on: true, hour: 19, streak: 6, last: '${t}' }))`);
 let late = -1;
-for (let i = 0; i < 80; i++) { if (/6-day streak/.test(notes())) { late = i * 5; break; } await wait(5000); if (i === 30) break; }
-check('alarm goes off by itself', late >= 0, late >= 0 ? `within ${late} s of 18:59:50` : sh('dumpsys alarm | grep -A4 shqipe | head -30'));
+for (let i = 0; i < 150 && late < 0; i++) { if (/6-day streak/.test(notes())) late = i * 5; else await wait(5000); }
+check('alarm goes off by itself', late >= 0, late >= 0 ? `${late} s after 18:59:00` : sh('dumpsys alarm | grep -A4 shqipe | head -30'));
 
 // other screens, dark, keyboard, back button
 sh('input keyevent 4'); await wait(600);

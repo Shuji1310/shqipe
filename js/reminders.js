@@ -165,7 +165,6 @@ async function drawAndroid(box) {
   const turnOn = async () => {
     const answer = perm === 'granted' ? perm : await askNotify();
     store.setSetting('reminder', answer === 'granted');
-    if (answer === 'granted') toast('Reminder is on.');
     await drawAndroid(box);
   };
   const btn = (label, onclick, main) => h('button', { type: 'button', class: `btn me-small-btn${main ? ' btn-primary' : ''}`, onclick }, label);

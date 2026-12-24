@@ -14,6 +14,7 @@ import android.provider.Settings;
 import android.speech.RecognitionListener;
 import android.speech.RecognizerIntent;
 import android.speech.SpeechRecognizer;
+import android.util.AtomicFile;
 import android.view.View;
 import android.view.WindowInsets;
 import android.webkit.JavascriptInterface;
@@ -35,6 +36,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.File;
+import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.nio.charset.StandardCharsets;
@@ -210,6 +213,22 @@ public class MainActivity extends ComponentActivity {
 
     /** Called from js/native.js, on a background thread. */
     private class Bridge {
+        // Progress goes straight to a file: the web view keeps its own storage in memory for some seconds,
+        // and closing the app right after a lesson would lose it.
+        private final AtomicFile progress = new AtomicFile(new File(getFilesDir(), "progress.json"));
+        @JavascriptInterface public synchronized String load() {
+            try { return new String(progress.readFully(), StandardCharsets.UTF_8); } catch (IOException e) { return ""; }
+        }
+        @JavascriptInterface public synchronized boolean store(String json) {
+            FileOutputStream out = null;
+            try {
+                out = progress.startWrite();
+                out.write(json.getBytes(StandardCharsets.UTF_8));
+                progress.finishWrite(out);
+                return true;
+            } catch (IOException e) { if (out != null) progress.failWrite(out); return false; }
+        }
+
         @JavascriptInterface public boolean canListen() { return SpeechRecognizer.isRecognitionAvailable(MainActivity.this); }
         @JavascriptInterface public void startListening() {
             runOnUiThread(() -> { if (has(Manifest.permission.RECORD_AUDIO)) listen(); else requestPermissions(new String[] { Manifest.permission.RECORD_AUDIO }, ASK_MIC); });

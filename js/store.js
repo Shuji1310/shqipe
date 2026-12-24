@@ -1,5 +1,6 @@
 // State, XP, streak, unlocking, spaced repetition. No DOM access — importable under node.
 import { hashString, starsFor, normalize } from './check.js';
+import { android } from './native.js';
 
 const KEY = 'shqipe.v1';
 const DAY = 86400000;
@@ -10,7 +11,13 @@ let clock = () => Date.now();
 /** Test hook: replace the clock. Pass nothing to restore the real one. */
 export function _setNow(fn) { clock = fn || (() => Date.now()); }
 
+/** Where progress lives: a file in the Android app, localStorage everywhere else. */
+const appFile = android && {
+  getItem: () => android.load() || null,
+  setItem: (_, text) => { if (!android.store(text)) throw new Error('not saved'); },
+};
 function storage() {
+  if (appFile) return appFile;
   try { return typeof localStorage !== 'undefined' ? localStorage : null; } catch { return null; }
 }
 
