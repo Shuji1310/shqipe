@@ -1,9 +1,9 @@
 // Lists every Albanian text the app can speak. Usage: node tools/audio-list.mjs > list.json
-// Output: [{ voice: 'a' | 'i', key, text }]  (a = Anila, female; i = Ilir, male — used for male story speakers)
+// Output: [{ voice: 'a' | 'i', key, text }]  (a = Aoede, female; i = Charon, male — used for male story speakers)
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { audioKey, audioText, albanianText } from '../js/check.js';
+import { audioKey, audioText, albanianText, bankTokens, buildGlossary, setGlossary, setWordForms, glossOf, wordSound } from '../js/check.js';
 import { phrase } from '../js/verbs.js';
 import { lessonSentences } from '../js/speaking.js';
 
@@ -28,8 +28,8 @@ function addExercise(e) {
   if (e.type === 'match') e.pairs.forEach((p) => add(p.sq));
 }
 
-for (const id of read('index.json').units) {
-  const u = read(`units/${id}.json`);
+const units = read('index.json').units.map((id) => read(`units/${id}.json`));
+for (const u of units) {
   for (const l of u.lessons) {
     for (const s of l.rule.sections) (s.examples || []).forEach((x) => add(x.sq));
     l.vocab.forEach((v) => add(v.sq));
@@ -48,5 +48,19 @@ for (const l of read('alphabet.json').letters) add(l.word);
 for (const c of read('phrasebook.json').categories) c.phrases.forEach((p) => add(p.sq));
 ['Mirëdita!', 'Mirëdita! Unë jam Shqipe.'].forEach((t) => add(t));
 add('Mirëdita! Unë jam Shqipe.', 'i');
+
+// Last, so the course comes first: the words that can be tapped inside a sentence, and the tiles of the word bank.
+setGlossary(buildGlossary(units));
+setWordForms(read('glossary.json'));
+const words = (text) => String(text ?? '').split(/\s+/).forEach((w) => { if (glossOf(w)) add(wordSound(w)); });
+function addWords(e) {
+  words(e.sq); words(albanianText(e));
+  if (e.type === 'bank' && e.direction === 'en2sq') bankTokens(e).forEach((t) => add(wordSound(t.text)));
+}
+for (const u of units) {
+  for (const l of u.lessons) { l.exercises.forEach(addWords); lessonSentences(l).forEach((x) => words(x.sq)); }
+  u.checkpoint.exercises.forEach(addWords);
+  (u.story.questions || []).forEach(addWords);
+}
 
 process.stdout.write(JSON.stringify([...out.values()]));

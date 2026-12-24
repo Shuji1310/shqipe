@@ -1,4 +1,4 @@
-# Records the Albanian audio with Gemini voices, a round at a time within Google's free limit.
+# Records the Albanian audio with Gemini voices, a round at a time within Google's daily limit (100 requests).
 # Clips collect on the branch "voices"; they reach the app only when that branch is merged.
 name: Record voices
 on:
@@ -10,13 +10,28 @@ on:
       max:
         description: At most this many requests (0 = as many as allowed)
         default: '0'
+      alone:
+        description: Texts at the same time, one per request (needs billing; 0 = batches for the free limit)
+        default: '6'
+      check:
+        description: Afterwards, write down what is heard in every clip (needs billing)
+        type: boolean
+        default: false
+      redo:
+        description: First listen again and record what nobody understood once more (needs billing)
+        type: boolean
+        default: false
+      trial:
+        description: Only test the cutting, on clips that are already good
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: record-voices
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v7
         with:
@@ -32,13 +47,36 @@ jobs:
             git -C clips remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
           }
       - run: sudo apt-get install -y -qq ffmpeg > /dev/null
-      - run: |
-          node app/tools/audio-list.mjs > list.json
+      - run: node app/tools/audio-list.mjs > list.json
+      - if: inputs.redo || github.event_name == 'schedule'
+        run: node app/tools/check-voices.mjs
+        env:
+          LIST: list.json
+          OUT: clips
+          REDO: 'true'
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: inputs.trial
+        run: node app/tools/cut-voices.mjs
+        env:
+          TRIAL: 'true'
+          LIST: list.json
+          OUT: clips
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: ${{ !inputs.trial }}
+        run: |
           node app/tools/record-gemini.mjs
+          node app/tools/cut-voices.mjs
         env:
           LIST: list.json
           OUT: clips
           MAX: ${{ inputs.max }}
+          ALONE: ${{ inputs.alone || '6' }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: inputs.check || github.event_name == 'schedule'
+        run: node app/tools/check-voices.mjs
+        env:
+          LIST: list.json
+          OUT: clips
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: always()
         run: |
