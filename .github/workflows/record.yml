@@ -13,6 +13,10 @@ on:
       alone:
         description: Texts at the same time, one per request (needs billing; 0 = batches for the free limit)
         default: '0'
+      check:
+        description: Afterwards, write down what is heard in every clip (needs billing)
+        type: boolean
+        default: false
 permissions:
   contents: write
 concurrency: record-voices
@@ -43,6 +47,12 @@ jobs:
           OUT: clips
           MAX: ${{ inputs.max }}
           ALONE: ${{ inputs.alone }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: inputs.check
+        run: node app/tools/check-voices.mjs
+        env:
+          LIST: list.json
+          OUT: clips
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
       - if: always()
         run: |
