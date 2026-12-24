@@ -53,6 +53,7 @@ const start = async () => {
   await wait(1200);
 };
 
+sh('settings put global hide_error_dialogs 1'); // the emulator's own apps like to freeze
 adb('install', '-r', process.argv[2]);
 adb('root'); await wait(2000); adb('wait-for-device');
 await start();
