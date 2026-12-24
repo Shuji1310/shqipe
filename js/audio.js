@@ -1,6 +1,6 @@
 // Speech and sound effects.
-// Albanian is played from recorded neural-voice clips (audio/a = Anila, audio/i = Ilir, see
-// tools/build-audio.py). Text without a clip falls back to the device's own Albanian voice, if any.
+// Albanian is played from recorded neural-voice clips (audio/a = Aoede, audio/i = Charon, see
+// tools/record-gemini.mjs). Text without a clip falls back to the device's own Albanian voice, if any.
 import { settings, getFlag, setFlag } from './store.js';
 import { audioKey } from './check.js';
 

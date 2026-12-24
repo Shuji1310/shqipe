@@ -1,5 +1,5 @@
 // Lists every Albanian text the app can speak. Usage: node tools/audio-list.mjs > list.json
-// Output: [{ voice: 'a' | 'i', key, text }]  (a = Anila, female; i = Ilir, male — used for male story speakers)
+// Output: [{ voice: 'a' | 'i', key, text }]  (a = Aoede, female; i = Charon, male — used for male story speakers)
 import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

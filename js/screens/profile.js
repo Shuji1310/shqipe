@@ -211,10 +211,10 @@ function voiceCard() {
       h('span', { class: 'me-voice-icon', 'aria-hidden': 'true' }, '🔊'),
       h('div', { class: 'me-voice-text' },
         h('strong', null, 'Natural Albanian voices'),
-        h('span', null, 'Anila reads the lessons; Ilir plays the men in the stories.'),
+        h('span', null, 'Aoede reads the lessons; Charon plays the men in the stories. Both are computer voices made with Google Gemini.'),
         h('div', { class: 'me-voice-btns' },
-          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { onFail: noSound }) }, '▶ Anila'),
-          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i', onFail: noSound }) }, '▶ Ilir')),
+          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { onFail: noSound }) }, '▶ Aoede'),
+          h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i', onFail: noSound }) }, '▶ Charon')),
         offline ? h('div', { class: 'me-voice-offline' },
           h('span', null, 'Audio you have heard works offline. Save all of it (about 30 MB) to learn anywhere.'),
           saveBtn) : null));
