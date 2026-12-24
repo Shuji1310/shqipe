@@ -7,6 +7,7 @@
 import * as store from './store.js';
 import { hashString } from './check.js';
 import { h, clear, sheet, toast } from './ui.js';
+import { android, askNotify, onAndroid } from './native.js';
 
 const PUSH_KEY = 'BI353WZQCCgZ-ebCmMoECUWLMcPXd8gbmWTcYDJYKnNW0mCpSNmMno9I4s9s8OFOP6ld9-7vaBKPT_Yd8_eADas'; // public half; the private half is a GitHub secret
 const core = () => self.ShqipeReminder;
@@ -28,6 +29,11 @@ async function readState() {
 
 /** Hand the service worker what it needs to know; it cannot read localStorage. */
 async function writeState() {
+  if (android) { // the app keeps its own alarm
+    const s = store.getState().streak;
+    android.setReminder(JSON.stringify({ on: !!store.settings().reminder, hour: store.settings().reminderHour, streak: s.current, last: s.last }));
+    return;
+  }
   if (!('caches' in window) || !core()) return;
   const old = await readState();
   const s = store.getState().streak;
@@ -88,7 +94,7 @@ export function startReminders() {
   sync();
   store.onChange(() => { clearTimeout(timer); timer = setTimeout(sync, 300); });
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer) sync(); });
-  if (store.settings().reminder) {
+  if (!android && store.settings().reminder) {
     phoneStatus().catch(() => {}); // notices when the phone has changed its address
     periodicCheck(true).catch(() => {}); // refused unless installed: fine
   }
@@ -149,7 +155,36 @@ async function copyCode(code) {
   toast('Code copied. Now paste it to Claude.', { ms: 4000 });
 }
 
+/** In the Android app: one switch and a time. */
+async function drawAndroid(box) {
+  const on = store.settings().reminder;
+  const perm = android.notifyStatus();
+  const pick = h('select', { class: 'rem-time', 'aria-label': 'Reminder time' }, HOURS.map((x) => h('option', { value: String(x) }, time(x))));
+  pick.value = String(store.settings().reminderHour);
+  pick.addEventListener('change', () => { store.setSetting('reminderHour', Number(pick.value)); drawAndroid(box); });
+  const turnOn = async () => {
+    const answer = perm === 'granted' ? perm : await askNotify();
+    store.setSetting('reminder', answer === 'granted');
+    if (answer === 'granted') toast('Reminder is on.');
+    await drawAndroid(box);
+  };
+  const btn = (label, onclick, main) => h('button', { type: 'button', class: `btn me-small-btn${main ? ' btn-primary' : ''}`, onclick }, label);
+  const working = on && perm === 'granted';
+  const text = perm === 'denied' ? 'Notifications are switched off for Shqipe. Allow them in the settings, then come back.'
+    : working ? `✓ On. Comes around ${time(store.settings().reminderHour)}, only on days you have not practised yet.`
+      : `Comes around ${time(store.settings().reminderHour)}, only on days you have not practised yet.`;
+  clear(box).append(
+    h('label', { class: 'rem-when' }, h('strong', null, 'Remind me at'), pick),
+    step('🔔', 'Daily reminder', text,
+      perm === 'denied' ? btn('Open settings', () => android.openNotifySettings(), true) : null,
+      perm !== 'denied' && !working ? btn('Turn on', turnOn, true) : null,
+      working ? btn('Show me one', () => android.testReminder(store.streak().current)) : null,
+      working ? btn('Turn off', () => { store.setSetting('reminder', false); drawAndroid(box); }) : null));
+  onAndroid('resume', () => { if (box.isConnected) drawAndroid(box); else onAndroid('resume', null); }); // back from the settings
+}
+
 async function draw(box) {
+  if (android) { await drawAndroid(box); return; }
   const buttons = [...box.querySelectorAll('button, select')];
   for (const b of buttons) b.disabled = true;
   const busy = setTimeout(() => {

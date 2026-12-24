@@ -1,11 +1,15 @@
 // Listening to the learner: a thin layer over the browser's speech recognition (Chrome / Android).
 import { getFlag, setFlag } from './store.js';
+import { android, listenAndroid } from './native.js';
 
 const Recognition = typeof window !== 'undefined' ? window.SpeechRecognition || window.webkitSpeechRecognition : null;
 const isIOS = typeof navigator !== 'undefined' && (/iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1));
 
 /** Can this device check spoken Albanian? (iPhones have a recogniser, but not for Albanian.) */
-export function canRecognise() { return !!Recognition && !isIOS && !getFlag('noAlbanianSpeech'); }
+export function canRecognise() {
+  if (android) return android.canListen() && !getFlag('noAlbanianSpeech');
+  return !!Recognition && !isIOS && !getFlag('noAlbanianSpeech');
+}
 
 export const SPEECH_ERRORS = {
   blocked: 'The microphone is blocked. Allow it for Shqipe in your phone settings, then try again.',
@@ -19,11 +23,18 @@ const KIND = {
   'no-speech': 'silence', 'language-not-supported': 'unsupported',
 };
 
+const kindOf = (name) => {
+  const kind = KIND[name] || 'other';
+  if (kind === 'unsupported') setFlag('noAlbanianSpeech', true);
+  return kind;
+};
+
 /**
  * Listen once. onResult(transcripts) fires at most once with every guess the recogniser has;
  * otherwise onError(kind) — a key of SPEECH_ERRORS. -> stop(), which cancels silently.
  */
 export function listenOnce({ onStart, onResult, onError }) {
+  if (android) return listenAndroid({ onStart, onResult, onError: (name) => onError(kindOf(name)) });
   if (!Recognition) { onError('unsupported'); return () => {}; }
   let done = false;
   let rec = null;
@@ -45,11 +56,7 @@ export function listenOnce({ onStart, onResult, onError }) {
       }
       end(onResult, [joined.trim(), ...guesses].filter(Boolean));
     };
-    rec.onerror = (e) => {
-      const kind = KIND[e.error] || 'other';
-      if (kind === 'unsupported') setFlag('noAlbanianSpeech', true);
-      end(onError, kind);
-    };
+    rec.onerror = (e) => end(onError, kindOf(e.error));
     rec.onend = () => end(onError, 'silence');
     rec.start();
     guard = setTimeout(() => { end(onError, 'silence'); try { rec.abort(); } catch { /* gone */ } }, 15000);

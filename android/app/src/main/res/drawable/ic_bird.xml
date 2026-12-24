@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- White outline of Shqipe for the status bar and themed icons -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="24dp" android:height="24dp" android:viewportWidth="512" android:viewportHeight="512">
+    <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+        android:pathData="M196,96 L236,32 L256,76 L276,32 L316,96 A150,150 0 1 1 196,96 Z M150,272 a106,90 0 1,0 212,0 a106,90 0 1,0 -212,0 Z" />
+    <path android:fillColor="#FFFFFFFF" android:pathData="M183,246 a25,25 0 1,0 50,0 a25,25 0 1,0 -50,0 Z M279,246 a25,25 0 1,0 50,0 a25,25 0 1,0 -50,0 Z M222,290 Q256,268 290,290 Q278,340 256,350 Q234,340 222,290 Z" />
+</vector>

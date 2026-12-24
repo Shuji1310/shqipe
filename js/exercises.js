@@ -4,6 +4,7 @@ import { canSpeak, speak, stopSpeaking, sfx } from './audio.js';
 import { listenOnce, SPEECH_ERRORS } from './speech.js';
 import { judge, sentenceWords } from './speech-match.js';
 import { getFlag, setFlag } from './store.js';
+import { android } from './native.js';
 import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle, glossOf } from './check.js';
 
 const PRAISE = [['Saktë!', 'Correct'], ['Bravo!', 'Well done'], ['Shumë mirë!', 'Very good'], ['Të lumtë!', 'Good for you']];
@@ -204,7 +205,7 @@ const TYPES = {
       });
     }
 
-    body.append(
+    append(body, [
       h('div', { class: 'say-card' }, h('p', { class: 'say-text', lang: 'sq' }, spans), h('p', { class: 'fill-en' }, ex.en)),
       h('div', { class: 'say-help' },
         h('span', { class: 'say-help-label' }, 'Need help? Hear it first'),
@@ -212,7 +213,9 @@ const TYPES = {
         speakerButton(() => { cancel(); return ex.sq; }, { slow: true, size: 'md' })),
       h('div', { class: 'say-mic' }, mic, status, heard),
       move, skip,
-      getFlag('speechNote') ? null : h('p', { class: 'say-note' }, 'To check your speech, your browser sends the recording to its speech service (Google, in Chrome). Shqipe does not keep it.'));
+      getFlag('speechNote') ? null : h('p', { class: 'say-note' }, android
+        ? 'Your phone’s own speech service (usually Google) turns your voice into text, over the internet if needed. Shqipe does not record or keep it.'
+        : 'To check your speech, your browser sends the recording to its speech service (Google, in Chrome). Shqipe does not keep it.')]);
     setFlag('speechNote', true);
     return { auto: true, get: () => result, lock: () => { mic.disabled = true; skip.hidden = true; move.hidden = true; }, destroy: cancel };
   },

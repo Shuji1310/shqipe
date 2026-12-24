@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">Shqipe</string>
+    <string name="channel_name">Daily reminder</string>
+    <string name="channel_text">Once a day, only when you have not practised yet</string>
+</resources>

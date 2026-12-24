@@ -4,6 +4,7 @@ import { loadCourse } from './content.js';
 import { voicesReady, stopSpeaking } from './audio.js';
 import { h, clear, mascot, closeSheets, toast } from './ui.js';
 import { startReminders } from './reminders.js';
+import { android } from './native.js';
 import home from './screens/home.js';
 import unit from './screens/unit.js';
 import { lessonScreen, checkpointScreen } from './screens/lesson.js';
@@ -287,7 +288,7 @@ async function boot() {
   window.addEventListener('hashchange', onHashChange);
   render();
 
-  if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  if (!android && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     watchUpdates();
   }
   announceVersion();

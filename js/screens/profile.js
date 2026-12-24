@@ -6,6 +6,7 @@ import { canSpeak, speak, sfx, hasRecordedVoice, allClipUrls } from '../audio.js
 import { navigate } from '../main.js';
 import { reminderCard } from '../reminders.js';
 import { canRecognise } from '../speech.js';
+import { android, saveFile } from '../native.js';
 import { postcard } from './unit.js';
 import { bestScore } from './game.js';
 
@@ -191,7 +192,7 @@ async function saveAllAudio(btn) {
 
 function voiceCard() {
   if (hasRecordedVoice()) {
-    const offline = 'serviceWorker' in navigator && window.isSecureContext;
+    const offline = !android && 'serviceWorker' in navigator && window.isSecureContext;
     const saved = store.getFlag('audioSaved') >= allClipUrls().length;
     const saveBtn = h('button', { type: 'button', class: 'btn me-small-btn' }, saved ? '✓ Saved' : '⬇ Save');
     saveBtn.addEventListener('click', () => saveAllAudio(saveBtn));
@@ -334,7 +335,12 @@ function backupCard() {
     h('p', { class: 'me-row-title' }, 'Backup'),
     h('p', { class: 'me-row-sub' }, 'Your progress lives only on this device. Save a copy before you switch phones or clear your browser.'),
     h('div', { class: 'me-btns' },
-      h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => { download(`shqipe-backup-${store.dayKey()}.json`, store.exportData()); toast('Backup file saved to your downloads.'); } }, '⬇ Save file'),
+      h('button', { type: 'button', class: 'btn me-small-btn', onclick: async () => {
+        const name = `shqipe-backup-${store.dayKey()}.json`;
+        if (android) { if (await saveFile(name, store.exportData())) toast('Backup file saved.'); return; }
+        download(name, store.exportData());
+        toast('Backup file saved to your downloads.');
+      } }, '⬇ Save file'),
       h('button', { type: 'button', class: 'btn me-small-btn', onclick: async () => toast((await copyText(store.exportData())) ? 'Backup copied. Paste it somewhere safe.' : 'Copying is not possible here — use “Save file”.') }, '⧉ Copy'),
       h('button', { type: 'button', class: 'btn me-small-btn', onclick: openImport }, '⬆ Restore')));
 }
@@ -367,9 +373,10 @@ export default {
         h('span', { class: 'gr-go', 'aria-hidden': 'true' }, '›')),
       ...achievements(), ...postcards(),
       h('h2', { class: 'section-title' }, 'Settings'),
-      settingsCard(), voiceCard(), installCard(), backupCard(),
+      settingsCard(), voiceCard(), ...(android ? [] : [installCard()]), backupCard(),
       h('button', { type: 'button', class: 'btn btn-wide me-reset', onclick: reset }, 'Reset all progress'),
       h('p', { class: 'me-foot' }, 'Shqipe · no ads, no hearts, no account. Rrugë të mbarë!'),
+      h('p', { class: 'me-foot' }, h('a', { href: 'privacy.html' }, 'Privacy')),
       versionFooter());
   },
   destroy() { onInstallChange = null; },

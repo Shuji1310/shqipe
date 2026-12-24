@@ -14,6 +14,7 @@ const SHELL = [
   'manifest.webmanifest',
   'version.js',
   'reminder-core.js',
+  'privacy.html',
   'css/app.css',
   'css/extras.css',
   'js/main.js',
@@ -22,6 +23,7 @@ const SHELL = [
   'js/audio.js',
   'js/reminders.js',
   'js/speech.js',
+  'js/native.js',
   'js/speech-match.js',
   'js/speaking.js',
   'js/verbs.js',
@@ -181,7 +183,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
   if (url.origin !== self.location.origin || !url.href.startsWith(SCOPE)) return;
-  if (url.pathname.endsWith('.ics')) return; // calendar files open as files, not as the app
+  if (/\.ics$|\/privacy\.html$/.test(url.pathname)) return; // these open as themselves, not as the app
   url.hash = '';
   url.search = '';
   let key = url.href;

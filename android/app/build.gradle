@@ -1,0 +1,40 @@
+plugins { id 'com.android.application' }
+
+// The app version has one home: ../version.js. 2.0 -> versionCode 2000, 2.13 -> 2013
+def webRoot = rootDir.parentFile
+def appVersion = (new File(webRoot, 'version.js').text =~ /SHQIPE_VERSION = '([\d.]+)'/)[0][1]
+def parts = appVersion.tokenize('.')*.toInteger()
+
+android {
+    namespace 'io.github.shuji1310.shqipe'
+    compileSdk 36
+    defaultConfig {
+        applicationId 'io.github.shuji1310.shqipe'
+        minSdk 26
+        targetSdk 36
+        versionCode parts[0] * 1000 + parts[1]
+        versionName appVersion
+    }
+    signingConfigs {
+        // public key for test builds, so a new test build installs over the old one
+        debug { storeFile file('test.keystore'); storePassword 'android'; keyAlias 'androiddebugkey'; keyPassword 'android' }
+    }
+    buildTypes {
+        debug { applicationIdSuffix '.test'; versionNameSuffix ' test' }
+        release { minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+    sourceSets.main.assets.srcDirs = [layout.buildDirectory.dir('web')]
+}
+
+// The app shows the same files as the website, packed inside: it works without internet.
+def copyWeb = tasks.register('copyWeb', Sync) {
+    from(webRoot) { include 'index.html', 'version.js', 'reminder-core.js', 'privacy.html', 'css/**', 'js/**', 'content/**', 'audio/**', 'icons/**' }
+    into layout.buildDirectory.dir('web/www')
+}
+tasks.named('preBuild') { dependsOn copyWeb }
+
+dependencies {
+    implementation 'androidx.webkit:webkit:1.14.0'
+    implementation 'androidx.core:core:1.16.0'
+}
