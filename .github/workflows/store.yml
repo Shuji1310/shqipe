@@ -1,0 +1,76 @@
+# Builds the signed file for the Play Store and checks that exact file on an emulator.
+# Start it by hand: Actions > Store build > Run workflow. It does not upload anything to Google.
+name: Store build
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    env:
+      JAVA_HOME: /usr/lib/jvm/temurin-17-jdk-amd64
+    steps:
+      - uses: actions/checkout@v7
+      - uses: gradle/actions/setup-gradle@v5
+        with:
+          gradle-version: '8.13'
+      - name: Build and sign
+        working-directory: android
+        env:
+          KEY_BASE64: ${{ secrets.ANDROID_KEYSTORE }}
+          SHQIPE_KEYSTORE: ${{ runner.temp }}/upload.p12
+          SHQIPE_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+        run: |
+          trap 'rm -f "$SHQIPE_KEYSTORE"' EXIT
+          (umask 077; printf %s "$KEY_BASE64" | base64 -d > "$SHQIPE_KEYSTORE")
+          gradle :app:bundleRelease :app:lintRelease --no-daemon --console=plain
+      - name: Check the signature, then make a phone version from it with the public test key
+        run: |
+          AAB=android/app/build/outputs/bundle/release/app-release.aab
+          "$JAVA_HOME/bin/keytool" -printcert -jarfile "$AAB" | tee cert.txt
+          grep -q 'ED:E3:FD:8D:BB:8D:97:25:D8:DF:06:59:2A:7A:B8:5A:E6:6C:88:74:3B:E2:0A:8E:0D:93:5B:50:2F:EE:01:75' cert.txt
+          V=$(sed -n "s/.*SHQIPE_VERSION = '\(.*\)'.*/\1/p" version.js)
+          mkdir out && cp "$AAB" "out/shqipe-$V.aab" && ls -l out
+          curl -fsSL -o bundletool.jar https://github.com/google/bundletool/releases/download/1.18.1/bundletool-all-1.18.1.jar
+          "$JAVA_HOME/bin/java" -jar bundletool.jar validate --bundle "$AAB" > /dev/null
+          "$JAVA_HOME/bin/java" -jar bundletool.jar dump manifest --bundle "$AAB" | grep -E 'package=|versionCode|SdkVersion|uses-permission|debuggable' || true
+          "$JAVA_HOME/bin/java" -jar bundletool.jar build-apks --bundle "$AAB" --output app.apks --mode universal --ks android/app/test.keystore --ks-pass pass:android --ks-key-alias androiddebugkey --key-pass pass:android
+          unzip -p app.apks universal.apk > universal.apk
+      - uses: actions/upload-artifact@v6
+        with:
+          name: store-file
+          path: out/
+          compression-level: 0
+      - uses: actions/upload-artifact@v6
+        with:
+          name: try-apk
+          path: universal.apk
+          compression-level: 0
+          retention-days: 1
+  try:
+    needs: build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: tools
+      - uses: actions/download-artifact@v7
+        with:
+          name: try-apk
+      - run: echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules && sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: true
+          script: sh tools/store-smoke.sh universal.apk
+      - if: always()
+        uses: actions/upload-artifact@v6
+        with:
+          name: store-screens
+          path: shots/
