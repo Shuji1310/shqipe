@@ -23,7 +23,7 @@ concurrency: record-voices
 jobs:
   record:
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 100
     steps:
       - uses: actions/checkout@v7
         with:
