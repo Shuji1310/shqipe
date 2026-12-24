@@ -94,46 +94,53 @@ async function speak(voice, texts) {
   throw new Stop('still refused after several waits');
 }
 
+function mp3(samples, file) {
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', '-', '-b:a', '48k', file], { input: Buffer.from(samples.buffer, samples.byteOffset, samples.byteLength) });
+  if (r.status !== 0) throw new Stop(`ffmpeg: ${r.stderr}`);
+}
+
 async function main() {
-  const out = process.env.OUT; const doneFile = `${out}/recorded.json`;
-  const done = existsSync(doneFile) ? JSON.parse(readFileSync(doneFile, 'utf8')) : {}; // "voice:key" -> seconds
-  const todo = JSON.parse(readFileSync(process.env.LIST, 'utf8')).filter((x) => !done[`${x.voice}:${x.key}`]);
-  console.log(`${Object.keys(done).length} recorded, ${todo.length} to go`);
-  const batches = [];
-  for (const v of ['i', 'a']) {
-    let now = [];
-    for (const x of todo.filter((t) => t.voice === v)) {
-      if (now.length >= 12 || now.reduce((n, y) => n + y.text.length, 0) + x.text.length > 420) { batches.push(now); now = []; }
-      now.push(x);
-    }
-    if (now.length) batches.push(now);
-  }
+  const out = process.env.OUT; const file = `${out}/recorded.json`;
+  // The free limit counts requests (10 a day), not length: batches grow while the cuts are clean, shrink when not.
+  const log = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : { size: 16, clips: {} }; // clips: "voice:key" -> seconds
+  const list = JSON.parse(readFileSync(process.env.LIST, 'utf8'));
+  const queue = { i: [], a: [] };
+  for (const x of list) if (!log.clips[`${x.voice}:${x.key}`]) queue[x.voice].push(x);
+  const left = () => queue.i.length + queue.a.length;
+  console.log(`${list.length - left()} recorded, ${left()} to go`);
   const max = Number(process.env.MAX) || Infinity; const until = Date.now() + 50 * 60000; let asked = 0;
   try {
-    while (batches.length && asked < max && Date.now() < until) {
-      const batch = batches.shift(); const texts = batch.map((x) => spoken(x.text)); asked += 1;
+    while (left() && asked < max && Date.now() < until) {
+      const q = queue.i.length ? queue.i : queue.a;
+      const batch = [];
+      while (q.length && batch.length < log.size && batch.reduce((n, x) => n + x.text.length, 0) < 1100) batch.push(q.shift());
+      const texts = batch.map((x) => spoken(x.text));
+      asked += 1;
       const sound = await speak(VOICES[batch[0].voice], texts);
-      let parts = null;
-      try {
-        parts = cut(sound, batch.length);
-        const odd = parts.findIndex((p, i) => !believable(texts[i], p.length / RATE));
-        if (odd >= 0) throw new Error(`"${texts[odd]}" lasts ${(parts[odd].length / RATE).toFixed(1)} s`);
-      } catch (e) {
-        console.log(`again, smaller (${batch.length}): ${e.message}`);
-        const half = Math.ceil(batch.length / 2);
-        if (batch.length > 1) batches.unshift(batch.slice(0, half), batch.slice(half));
-        continue; // a single text that fails is tried again in the next round
+      let parts;
+      try { parts = cut(sound, batch.length); } catch (e) {
+        console.log(`${batch.length} texts not cut: ${e.message}`);
+        mkdirSync('rejected', { recursive: true });
+        mp3(sound, `rejected/${asked}.mp3`); writeFileSync(`rejected/${asked}.txt`, `${e.message}\n${texts.join('\n')}\n`);
+        log.size = Math.max(4, Math.floor(batch.length / 2));
+        if (batch.length > 1) q.unshift(...batch); // a single text that fails waits for the next round
+        continue;
       }
+      let odd = 0;
       parts.forEach((p, i) => {
         const { voice, key } = batch[i];
+        const seconds = p.length / RATE;
+        if (!believable(texts[i], seconds)) { console.log(`odd length, later again: "${texts[i]}" ${seconds.toFixed(1)} s`); odd += 1; return; }
         mkdirSync(`${out}/${voice}`, { recursive: true });
-        const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-f', 's16le', '-ar', String(RATE), '-ac', '1', '-i', '-', '-b:a', '48k', `${out}/${voice}/${key}.mp3`], { input: Buffer.from(level(p).buffer) });
-        if (r.status !== 0) throw new Stop(`ffmpeg: ${r.stderr}`);
-        done[`${voice}:${key}`] = Number((p.length / RATE).toFixed(2));
+        mp3(level(p), `${out}/${voice}/${key}.mp3`);
+        log.clips[`${voice}:${key}`] = Number(seconds.toFixed(2));
       });
-      writeFileSync(doneFile, JSON.stringify(done));
+      console.log(`${batch.length} texts, ${odd} odd`);
+      if (!odd) log.size = Math.min(40, Math.max(log.size, Math.ceil(batch.length * 1.5)));
+      writeFileSync(file, JSON.stringify(log));
     }
   } catch (e) { if (!(e instanceof Stop)) throw e; console.log(`stopped: ${e.message}`); }
-  console.log(`${asked} requests this round, ${Object.keys(done).length} clips recorded in all`);
+  writeFileSync(file, JSON.stringify(log));
+  console.log(`${asked} requests this round, ${Object.keys(log.clips).length} clips recorded, ${left()} to go`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
