@@ -55,7 +55,8 @@ export function cut(samples, n) {
 /**
  * Cut where the texts themselves say the cuts must be. A pause inside a story line can be as long as the
  * pause between two lines, so the length of a pause is not enough: of all ways to pick n-1 pauses, take the
- * one where every piece lasts as long as its text needs. Throws when a second way is nearly as good.
+ * one where every piece lasts as long as its text needs. Where another way is nearly as good, the texts it
+ * would cut differently come back as null.
  * times (optional): [{ start, end }] in seconds per text, as a listening model heard them.
  */
 export function align(samples, texts, times = null) {
@@ -87,22 +88,23 @@ export function align(samples, texts, times = null) {
     }
     return r * r * 6 + long * 1.5 + extra * 1.2 + off;
   };
-  const B = borders.length; // best and second best way to have the first k texts end at border j
+  const B = borders.length; // four best ways to have the first k texts end at border j
   let row = Array.from({ length: B }, (_, j) => (j === 0 ? [{ c: 0, path: [0] }] : []));
   for (let k = 0; k < n; k++) {
     const next = Array.from({ length: B }, () => []);
     for (let j = k + 1; j < B; j++) {
       const ways = [];
       for (let i = Math.max(k, j - 8); i < j; i++) for (const w of row[i]) ways.push({ c: w.c + cost(k, i, j), path: [...w.path, j] });
-      next[j] = ways.sort((x, y) => x.c - y.c).slice(0, 2);
+      next[j] = ways.sort((x, y) => x.c - y.c).slice(0, 4);
     }
     row = next;
   }
-  const [best, second] = row[B - 1];
+  const [best, ...others] = row[B - 1];
   if (!best) throw new Error('no way to cut');
-  if (second && second.c - best.c < 0.8) throw new Error(`two ways to cut (${best.c.toFixed(1)} / ${second.c.toFixed(1)})`);
   if (best.c / n > 0.9) throw new Error(`pieces do not fit the texts (${(best.c / n).toFixed(2)})`);
-  return best.path.slice(1).map((j, k) => samples.slice(Math.max(0, borders[best.path[k]][1] - 6) * FRAME, Math.min(loud.length, borders[j][0] + 14) * FRAME));
+  const close = others.filter((w) => w.c - best.c < 1);
+  const doubt = (k) => close.some((w) => w.path[k] !== best.path[k] || w.path[k + 1] !== best.path[k + 1]);
+  return best.path.slice(1).map((j, k) => (doubt(k) ? null : samples.slice(Math.max(0, borders[best.path[k]][1] - 6) * FRAME, Math.min(loud.length, borders[j][0] + 14) * FRAME)));
 }
 
 /** True for a text that is said in one breath: no comma or full stop inside. */

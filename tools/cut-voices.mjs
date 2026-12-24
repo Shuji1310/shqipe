@@ -26,13 +26,13 @@ async function when(samples, texts) {
   }
   return null;
 }
-/** With the listener's times when there are any; without them only when the pauses leave no doubt. */
+/** One piece per text; null where the cut is in doubt. */
 async function pieces(samples, texts) {
   const times = await when(samples, texts);
   const parts = align(samples, texts, times);
-  const odd = parts.findIndex((p, i) => !believable(texts[i], p.length / RATE));
-  if (odd >= 0) throw new Error(`odd length "${texts[odd]}" ${(parts[odd].length / RATE).toFixed(1)} s`);
-  return parts;
+  // a strange length: the border with the neighbours is wrong too
+  const odd = parts.map((p, i) => p && !believable(texts[i], p.length / RATE));
+  return parts.map((p, i) => (odd[i] || odd[i - 1] || odd[i + 1] ? null : p));
 }
 const pool = async (jobs, work) => { await Promise.all(Array.from({ length: 6 }, async () => { while (jobs.length) await work(jobs.shift()); })); };
 
@@ -47,8 +47,8 @@ if (process.env.TRIAL === 'true') {
     for (const x of pick) { const p = edge(decode(`${OUT}/${x.voice}/${x.key}.mp3`)); truth.push(p.length); parts.push(p, new Int16Array(Math.round((0.55 + Math.random() * 0.5) * RATE))); }
     const all = new Int16Array(parts.reduce((n, p) => n + p.length, 0)); let at = 0; for (const p of parts) { all.set(p, at); at += p.length; }
     let how;
-    try { const out = await pieces(all, pick.map((x) => x.t)); const bad = out.flatMap((p, i) => (Math.abs(p.length - truth[i] - 0.2 * RATE) > 0.3 * RATE ? [pick[i].t] : [])); how = bad.length ? 'WRONG' : 'right'; if (bad.length) console.log('wrong:', bad.join(' | ')); } catch (e) { how = 'refused'; console.log(e.message); }
-    const name = plain ? '30 short texts' : '8 story lines'; score[name] ??= {}; score[name][how] = (score[name][how] || 0) + 1;
+    try { const out = await pieces(all, pick.map((x) => x.t)); const bad = out.flatMap((p, i) => (p && Math.abs(p.length - truth[i] - 0.2 * RATE) > 0.3 * RATE ? [pick[i].t] : [])); how = { wrong: bad.length, doubt: out.filter((p) => !p).length }; how.right = pick.length - how.wrong - how.doubt; if (bad.length) console.log('wrong:', bad.join(' | ')); } catch (e) { how = { refused: pick.length }; console.log(e.message); }
+    const name = plain ? '30 short texts' : '8 story lines'; score[name] ??= {}; for (const [k, n] of Object.entries(how)) score[name][k] = (score[name][k] || 0) + n;
   });
   console.log(JSON.stringify(score));
 } else {
@@ -58,8 +58,10 @@ if (process.env.TRIAL === 'true') {
     const { clips } = JSON.parse(readFileSync(`${raw}/${f}`, 'utf8')); const flac = `${raw}/${f.replace('.json', '.flac')}`;
     try {
       const parts = await pieces(decode(flac), clips.map((x) => spoken(x.text)));
-      parts.forEach((p, i) => { const { voice, key } = clips[i]; mkdirSync(`${OUT}/${voice}`, { recursive: true }); mp3(level(p), `${OUT}/${voice}/${key}.mp3`); log.clips[`${voice}:${key}`] = Number((p.length / RATE).toFixed(2)); });
-      good += clips.length;
+      const doubt = clips.filter((_, i) => !parts[i]); for (const x of doubt) log.failed[`${x.voice}:${x.key}`] = (log.failed[`${x.voice}:${x.key}`] || 0) + 1;
+      if (doubt.length) console.log(`in doubt: ${doubt.map((x) => x.text).join(' | ')}`);
+      parts.forEach((p, i) => { if (!p) return; const { voice, key } = clips[i]; mkdirSync(`${OUT}/${voice}`, { recursive: true }); mp3(level(p), `${OUT}/${voice}/${key}.mp3`); log.clips[`${voice}:${key}`] = Number((p.length / RATE).toFixed(2)); });
+      good += clips.length - doubt.length; lost += doubt.length;
     } catch (e) { // recorded again in a smaller batch
       for (const x of clips) log.failed[`${x.voice}:${x.key}`] = (log.failed[`${x.voice}:${x.key}`] || 0) + 1;
       lost += clips.length; console.log(`${clips.length} texts not cut (${e.message}): ${clips.map((x) => x.text).join(' | ').slice(0, 160)}`);
