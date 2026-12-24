@@ -62,7 +62,11 @@ async function main() {
   for (const x of poor()) console.log(`${alike(x.text, heard[id(x)]).toFixed(2)} ${id(x)} "${x.text}" -> "${heard[id(x)]}"`);
   if (process.env.REDO === 'true') { // forget the bad ones: the recorder makes them again
     const logFile = `${OUT}/recorded.json`; const log = JSON.parse(readFileSync(logFile, 'utf8'));
-    const bad = poor(); for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; }
+    // Rushed clips too: more than 16 letters a second is too fast for a learner.
+    log.rushed ??= {};
+    const rushed = list.filter((x) => { const n = spoken(x.text).replace(/[^\p{L}]/gu, '').length; const sec = log.clips[id(x)] - 0.2; return sec > 0 && n > 5 && n / sec > 16 && !log.rushed[id(x)]; });
+    for (const x of rushed) { log.rushed[id(x)] = 1; console.log(`too fast: "${x.text}" ${log.clips[id(x)]} s`); }
+    const bad = [...new Set([...poor(), ...rushed])]; for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; }
     writeFileSync(logFile, JSON.stringify(log)); writeFileSync(file, JSON.stringify(heard));
     console.log(`${bad.length} will be recorded again`);
   }
