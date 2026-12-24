@@ -546,5 +546,21 @@ test('verbs: every drill question is solvable, unambiguous and recorded', async 
   assert.equal(v.activeVerbs(verbs, {}, 'present').length, 4);
 });
 
+test('recording: batches are cut at the long pauses, doubtful ones refused', async () => {
+  const { cut, spoken, believable, level } = await import('./record-gemini.mjs');
+  const make = (...parts) => { const out = []; for (const [sec, amp] of parts) for (let i = 0; i < sec * 24000; i++) out.push(amp ? Math.round(amp * Math.sin(i / 8)) : 0); return Int16Array.from(out); };
+  const voice = make([0.3, 0], [0.8, 9000], [0.2, 0], [0.5, 9000], [1.1, 0], [0.6, 7000], [0.9, 0], [1, 8000], [0.4, 0]);
+  const parts = cut(voice, 3);
+  assert.deepEqual(parts.map((p) => Math.round(p.length / 2400) / 10), [1.7, 0.8, 1.2]);
+  assert.throws(() => cut(voice, 4));
+  assert.throws(() => cut(make([1, 9000], [0.3, 0], [1, 9000]), 2));
+  assert.equal(spoken('(about a bag) Nuk e dua.'), 'Nuk e dua.');
+  assert.equal(spoken('i tij / e tij'), 'i tij, e tij');
+  assert.equal(believable('po', 0.5), true);
+  assert.equal(believable('po', 4), false);
+  assert.equal(believable('Vitin e kaluar kishte shumë borë.', 0.6), false);
+  assert.ok(Math.max(...level(parts[0])) <= 29000);
+});
+
 await Promise.all(pending);
 console.log(process.exitCode ? '\nSOME TESTS FAILED' : `\nall ${passed} tests passed`);

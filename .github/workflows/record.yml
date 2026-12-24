@@ -1,0 +1,46 @@
+# Records the Albanian audio with Gemini voices, a round at a time within Google's free limit.
+# Clips collect on the branch "voices"; they reach the app only when that branch is merged.
+name: Record voices
+on:
+  schedule:
+    - cron: '20 1,8,13,20 * * *'
+  workflow_dispatch:
+    inputs:
+      max:
+        description: At most this many requests (0 = as many as allowed)
+        default: '0'
+permissions:
+  contents: write
+concurrency: record-voices
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          path: app
+          sparse-checkout: |
+            tools
+            js
+            content
+      - name: Branch for the clips
+        run: |
+          git clone -q --depth 1 --branch voices "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" clips || {
+            git init -q -b voices clips
+            git -C clips remote add origin "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          }
+      - run: sudo apt-get install -y -qq ffmpeg > /dev/null
+      - run: |
+          node app/tools/audio-list.mjs > list.json
+          node app/tools/record-gemini.mjs
+        env:
+          LIST: list.json
+          OUT: clips
+          MAX: ${{ inputs.max }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      - if: always()
+        run: |
+          cd clips
+          git add -A
+          git -c user.name="Shqipe recorder" -c user.email="actions@users.noreply.github.com" commit -q -m "Recorded clips" && git push -q origin voices || echo "nothing new"
