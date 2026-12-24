@@ -90,6 +90,8 @@ sh('cmd statusbar expand-notifications'); await wait(1200); shot('notification')
 // the same through the clock: tomorrow, just before seven in the evening
 sh('settings put global auto_time 0');
 const t = sh('date +%Y-%m-%d').trim();
+// off during the jump: an alarm that is overdue by a day would go off at once and use up today's reminder
+await js(`window.ShqipeAndroid.setReminder(JSON.stringify({ on: false, hour: 19, streak: 0, last: null }))`);
 sh(`date -s "${day(1)} 18:59:00"`); sh(`am broadcast -a android.intent.action.TIME_SET -n ${REC}`);
 await js(`window.ShqipeAndroid.setReminder(JSON.stringify({ on: true, hour: 19, streak: 6, last: '${t}' }))`);
 console.log('      armed:', sh('date').trim(), '|', sh('dumpsys alarm').split('\n').filter((l) => l.includes(PKG) && l.includes('RTC_WAKEUP')).map((l) => l.trim().slice(0, 90)).join(' | '));
