@@ -47,7 +47,7 @@ async function listen(model, clips) {
 }
 
 async function main() {
-  const models = (process.env.MODELS || 'gemini-3.8-flash gemini-3.7-flash gemini-2.5-flash').split(' ');
+  const models = (process.env.MODELS || 'gemini-3.8-flash gemini-3.7-flash gemini-3.6-flash').split(' ');
   const { LIST, OUT } = process.env; const id = (x) => `${x.voice}:${x.key}`;
   const list = JSON.parse(readFileSync(LIST, 'utf8')).filter((x) => existsSync(`${OUT}/${x.voice}/${x.key}.mp3`));
   const file = `${OUT}/heard.json`; const heard = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
@@ -62,11 +62,13 @@ async function main() {
   for (const x of poor()) console.log(`${alike(x.text, heard[id(x)]).toFixed(2)} ${id(x)} "${x.text}" -> "${heard[id(x)]}"`);
   if (process.env.REDO === 'true') { // forget the bad ones: the recorder makes them again
     const logFile = `${OUT}/recorded.json`; const log = JSON.parse(readFileSync(logFile, 'utf8'));
-    // Rushed clips too: more than 16 letters a second is too fast for a learner.
+    // Rushed clips too: more than 19 letters a second is too fast for a learner.
     log.rushed ??= {};
-    const rushed = list.filter((x) => { const n = spoken(x.text).replace(/[^\p{L}]/gu, '').length; const sec = log.clips[id(x)] - 0.2; return sec > 0 && n > 5 && n / sec > 16 && !log.rushed[id(x)]; });
+    const rushed = list.filter((x) => { const n = spoken(x.text).replace(/[^\p{L}]/gu, '').length; const sec = log.clips[id(x)] - 0.2; return sec > 0 && n > 5 && n / sec > 19 && !log.rushed[id(x)]; });
     for (const x of rushed) { log.rushed[id(x)] = 1; console.log(`too fast: "${x.text}" ${log.clips[id(x)]} s`); }
-    const bad = [...new Set([...poor(), ...rushed])]; log.failed ??= {}; for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; log.failed[id(x)] = (log.failed[id(x)] || 0) + 1; }
+    log.failed ??= {};
+    // After three tries the listener is the one who is wrong (single letters, names): the clip stays.
+    const bad = [...new Set([...poor(), ...rushed])].filter((x) => (log.failed[id(x)] || 0) < 3); for (const x of bad) { delete log.clips[id(x)]; delete heard[id(x)]; log.failed[id(x)] = (log.failed[id(x)] || 0) + 1; }
     writeFileSync(logFile, JSON.stringify(log)); writeFileSync(file, JSON.stringify(heard));
     console.log(`${bad.length} will be recorded again`);
   }
