@@ -32,7 +32,7 @@ Copy these into Play Console. Pictures are in this folder; `node tools/store-ima
     • Verb trainer for present, past and future
     • Smart review that brings words back before you forget them
     • Grammar book, word list, phrasebook and all 36 letters of the alphabet
-    • Tap a word in a sentence to see what it means
+    • Tap a word in a sentence to hear it and see what it means
     • Other correct word orders are accepted too
     • Streak and a daily reminder, only if you want them
 
