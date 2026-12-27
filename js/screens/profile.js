@@ -216,7 +216,7 @@ function voiceCard() {
           h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { onFail: noSound }) }, '▶ Aoede'),
           h('button', { type: 'button', class: 'btn me-small-btn', onclick: () => speak('Mirëdita! Unë jam Shqipe.', { who: 'i', onFail: noSound }) }, '▶ Charon')),
         offline ? h('div', { class: 'me-voice-offline' },
-          h('span', null, 'Audio you have heard works offline. Save all of it (about 30 MB) to learn anywhere.'),
+          h('span', null, 'Audio you have heard works offline. Save all of it (about 18 MB) to learn anywhere.'),
           saveBtn) : null));
   }
   if (canSpeak()) {

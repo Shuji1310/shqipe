@@ -1,10 +1,7 @@
-# Records the Albanian audio with Gemini voices, a round at a time within Google's daily limit (100 requests).
-# Clips collect on the branch "voices"; they reach the app only when that branch is merged.
+# Records Albanian audio with Gemini voices (limit: 100 requests a day). Start it by hand when texts changed.
+# Clips collect on the branch "voices"; copy them into audio/ and rebuild audio/index.json for a release.
 name: Record voices
 on:
-  schedule:
-    - cron: '25 8 * * *' # just after the daily limit starts again (midnight in California)
-    - cron: '25 9 * * *'
   workflow_dispatch:
     inputs:
       max:
