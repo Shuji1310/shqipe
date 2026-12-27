@@ -16,6 +16,7 @@ const FRAME = RATE / 100; // 10 ms
 
 /** What is read aloud: no English asides, "i tij / e tij" as a list. Same rules as build-audio.py. */
 export function spoken(text) {
+  if (text === 'x') return 'xë'; // the letter's name; by itself it was read as "xh"
   return text.replace(/\([^)]*\)/g, ' ').replace(/\s*\/\s*/g, ', ').replace(/[—–]/g, ', ').replace(/\s+/g, ' ').replace(/^[ ,]+|[ ,]+$/g, '');
 }
 
@@ -198,10 +199,10 @@ async function main() {
     const jobs = [];
     for (const all of [queue.i, queue.a]) {
       const q = all.filter((x) => !waiting.has(`${x.voice}:${x.key}`));
-      const often = (x) => Math.min(2, log.failed[`${x.voice}:${x.key}`] || 0);
-      for (const again of [0, 1, 2]) for (const plain of [true, false]) {
+      const often = (x) => Math.min(3, log.failed[`${x.voice}:${x.key}`] || 0);
+      for (const again of [0, 1, 2, 3]) for (const plain of [true, false]) {
         const group = q.filter((x) => often(x) === again && isPlain(spoken(x.text)) === plain);
-        const size = [[30, 8], [10, 4], [4, 1]][again][plain ? 0 : 1];
+        const size = [[30, 8], [10, 4], [4, 1], [1, 1]][again][plain ? 0 : 1];
         for (let i = 0; i < group.length; i += size) jobs.push(group.slice(i, i + size));
       }
     }
