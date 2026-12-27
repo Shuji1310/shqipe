@@ -1185,8 +1185,8 @@
             },
             "examples": [
               {
-                "sq": "Ajo pi verën.",
-                "en": "She drinks the wine."
+                "sq": "Ajo ha supën.",
+                "en": "She eats the soup."
               },
               {
                 "sq": "Dua bukën.",
@@ -1338,15 +1338,15 @@
         },
         {
           "type": "fill",
-          "sentence": "Ne pimë ___.",
-          "en": "We drink the wine.",
+          "sentence": "Dua ___, ju lutem.",
+          "en": "I want the beer, please.",
           "options": [
-            "vera",
-            "verë",
-            "verën"
+            "birra",
+            "birrë",
+            "birrën"
           ],
           "answer": 2,
-          "explain": "The wine is what is drunk, so it needs the object form: feminine words in -ë add -n, verë → verën. Vera is the subject form and plain verë would just be “wine”."
+          "explain": "The beer is what is wanted, so it needs the object form: feminine words in -ë add -n, birrë → birrën. Birra is the subject form and plain birrë would just be “beer”."
         },
         {
           "type": "listen",
@@ -1403,12 +1403,12 @@
         {
           "type": "type",
           "direction": "sq2en",
-          "prompt": "Ajo pi birrën.",
+          "prompt": "Ajo ha akulloren.",
           "answers": [
-            "She drinks the beer",
-            "She is drinking the beer"
+            "She eats the ice cream",
+            "She is eating the ice cream"
           ],
-          "explain": "Birrën is the object form of birra: the ending -ën means “the” for a feminine thing that is being drunk."
+          "explain": "Akulloren is the object form of akullorja: akullore only adds -n, and that -n means “the” for the thing that is being eaten."
         },
         {
           "type": "bank",
@@ -1484,8 +1484,8 @@
       },
       {
         "speaker": "Arta",
-        "sq": "Faleminderit! Genti pi birrën dhe unë ha byrekun.",
-        "en": "Thank you! Genti drinks the beer and I eat the byrek."
+        "sq": "Faleminderit! Unë pi çajin dhe ne hamë byrekun.",
+        "en": "Thank you! I drink the tea and we eat the byrek."
       },
       {
         "speaker": "Genti",
