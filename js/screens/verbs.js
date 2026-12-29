@@ -79,7 +79,7 @@ function overview() {
   }, t.label)));
   clear(root).append(
     h('header', { class: 'x-head' },
-      h('a', { class: 'x-back', href: '#/', 'aria-label': 'Back' }, '←'),
+      h('a', { class: 'x-back', href: '#/review', 'aria-label': 'Back' }, '←'),
       h('div', { class: 'x-head-text' }, h('h1', { class: 'x-title' }, 'Verb trainer'), h('p', { class: 'x-sub' }, 'Short drills until the endings come by themselves.'))),
     pick,
     h('p', { class: 'x-note' }, `Like “${TENSES.find((t) => t.id === tense).example}”. You start with 4 verbs; a new one joins each time you know one well.`),

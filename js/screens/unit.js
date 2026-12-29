@@ -9,7 +9,7 @@ function notFound(container, text) {
     mascot('thinking', 120),
     h('h1', null, 'Not on the map yet'),
     h('p', null, text),
-    h('a', { class: 'btn btn-primary', href: '#/' }, 'Back to the journey')));
+    h('a', { class: 'btn btn-primary', href: '#/' }, 'Back to the lessons')));
 }
 
 /** The culture card, drawn as a postcard. `collected` adds the stamp. */
@@ -25,7 +25,7 @@ export function postcard(unit, { collected = false, open = false } = {}) {
       h('span', { class: 'postcard-stamp', 'aria-hidden': 'true' }, collected ? '✓' : '?'),
       h('span', { class: 'postcard-chevron', 'aria-hidden': 'true' }, '▾')),
     h('p', { class: 'postcard-text' }, c.text),
-    h('p', { class: 'postcard-foot' }, collected ? 'In your collection.' : 'Pass the checkpoint to add it to your collection.'));
+    h('p', { class: 'postcard-foot' }, collected ? 'In your collection.' : 'Pass the test to add it to your collection.'));
 }
 
 function lessonRow(unit, lesson, i) {
@@ -47,7 +47,7 @@ function lessonRow(unit, lesson, i) {
       done ? stars(store.lessonStars(lesson.id), { size: 'sm' }) : null),
     open && !done ? h('span', { class: 'lesson-go', 'aria-hidden': 'true' }, 'Start') : null);
 
-  const rule = lesson.rule && open ? h('button', {
+  const rule = lesson.rule && done ? h('button', {
     type: 'button', class: 'lesson-rule', 'aria-label': `Read the rule: ${lesson.rule.title || lesson.title}`,
     onclick: () => sheet({ title: 'The rule', content: ruleCard(lesson.rule), className: 'sheet-tall' }),
   }, '📖') : null;
@@ -74,9 +74,9 @@ export default {
     container.style.setProperty('--unit-ink', inkOn(color));
 
     container.append(h('header', { class: 'unit-hero' },
-      h('a', { class: 'hero-back', href: '#/', 'aria-label': 'Back to the journey' }, '←'),
+      h('a', { class: 'hero-back', href: '#/', 'aria-label': 'Back to the lessons' }, '←'),
       h('span', { class: 'unit-emoji', 'aria-hidden': 'true' }, unit.emoji || '📍'),
-      h('p', { class: 'unit-kicker' }, `Stop ${idx + 1}${unit.cefr ? ` · ${unit.cefr}` : ''}`),
+      h('p', { class: 'unit-kicker' }, `Stop ${idx + 1} of ${units().length}`),
       h('h1', { class: 'unit-place' }, unit.place),
       h('p', { class: 'unit-title' }, unit.title),
       unit.subtitle ? h('p', { class: 'unit-subtitle' }, unit.subtitle) : null,
@@ -88,11 +88,8 @@ export default {
     if (!unlocked) {
       container.append(h('div', { class: 'notice' },
         h('span', { class: 'notice-icon', 'aria-hidden': 'true' }, '🔒'),
-        h('p', null, `This stop opens when you pass the ${prev ? prev.place : 'previous'} checkpoint. Already know this? Test out below.`)));
+        h('p', null, `This stop opens when you pass the ${prev ? prev.place : 'previous'} test. Already know all this? Take the test below to skip it.`)));
     }
-
-    const card = postcard(unit, { collected: passed });
-    if (card) container.append(card);
 
     container.append(
       h('h2', { class: 'section-title' }, 'Lessons'),
@@ -119,12 +116,12 @@ export default {
 
     // Checkpoint / test out
     if (unit.checkpoint && Array.isArray(unit.checkpoint.exercises) && unit.checkpoint.exercises.length) {
-      const label = !unlocked ? 'Test out' : passed ? 'Checkpoint passed' : 'Checkpoint';
+      const label = !unlocked ? 'Skip this stop' : passed ? 'Test passed' : 'The test';
       const sub = !unlocked
-        ? 'Score 80 % to skip ahead to the next stop.'
+        ? 'Get 80% right in the test to go on to the next stop.'
         : passed ? 'Tap to take it again.'
-          : lessonsDone < unit.lessons.length ? 'Score 80 % to open the next stop. Best after all lessons.'
-            : 'Score 80 % to collect the postcard and open the next stop.';
+          : lessonsDone < unit.lessons.length ? 'Do the lessons first. 80% right opens the next stop.'
+            : 'Get 80% right to open the next stop.';
       extras.append(h('button', {
         type: 'button', class: `action-card action-checkpoint${passed ? ' passed' : ''}`,
         onclick: () => navigate(`#/checkpoint/${unit.id}`),
@@ -134,5 +131,8 @@ export default {
         passed ? h('span', { class: 'action-done', 'aria-hidden': 'true' }, '✓') : null));
     }
     container.append(extras);
+
+    const card = postcard(unit, { collected: passed });
+    if (card) container.append(card);
   },
 };

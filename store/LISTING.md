@@ -18,8 +18,8 @@ Copy these into Play Console. Pictures are in this folder; `node tools/store-ima
 
     Shqipe takes you from your first "Mirëdita!" to everyday conversations, one real place at a time: from Tiranë to Prizren, up to Theth and down to the beach of Ksamil.
 
-    THE RULE COMES FIRST
-    Every lesson opens with a short, clear rule with examples. Then you meet the words, and only then you practise.
+    SMALL STEPS
+    Learn a few words, try them. Read one short piece of the rule with examples, try it. That is how every lesson goes.
 
     MISTAKES ARE EXPLAINED
     A wrong answer tells you why, and comes back at the end of the lesson. There are no hearts to lose.
@@ -30,7 +30,7 @@ Copy these into Play Console. Pictures are in this folder; `node tools/store-ima
     • Speaking: read a sentence out loud and see which words were understood
     • 12 short stories with questions
     • Verb trainer for present, past and future
-    • Smart review that brings words back before you forget them
+    • Smart practice that brings words back before you forget them, each time in another way
     • Grammar book, word list, phrasebook and all 36 letters of the alphabet
     • Tap a word in a sentence to hear it and see what it means
     • Other correct word orders are accepted too

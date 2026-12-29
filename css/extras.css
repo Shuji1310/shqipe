@@ -102,10 +102,11 @@ a.btn-primary { color: #fff; }
 .gr-page-title { font: 800 14px/1.25 var(--display); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 
 /* ---------- words ---------- */
-.wd-links { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+.wd-links { display: grid; gap: 10px; margin-top: 14px; }
 .wd-link { display: flex; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px; text-decoration: none; border: 2px solid var(--edge); border-radius: 18px; box-shadow: 0 4px 0 var(--edge); min-width: 0; }
 .wd-link:nth-child(1) { background: var(--gold-soft); }
 .wd-link:nth-child(2) { background: var(--red-soft); }
+.wd-link:nth-child(3) { background: var(--soft); }
 .wd-link:active { transform: translateY(4px); box-shadow: none; }
 .wd-link-icon { font-size: 26px; line-height: 1; }
 .wd-link-text { display: flex; flex-direction: column; min-width: 0; }

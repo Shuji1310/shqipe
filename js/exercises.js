@@ -5,6 +5,9 @@ import { listenOnce, SPEECH_ERRORS } from './speech.js';
 import { judge, sentenceWords } from './speech-match.js';
 import { getFlag, setFlag } from './store.js';
 import { android } from './native.js';
+import { cardFor } from './cards.js';
+import { isCard } from './steps.js';
+import { noteUsed } from './recent.js';
 import { checkExercise, listenFallback, englishPool, albanianText, bankTokens, seededShuffle, glossOf, wordSound } from './check.js';
 
 const PRAISE = [['Saktë!', 'Correct'], ['Bravo!', 'Well done'], ['Shumë mirë!', 'Very good'], ['Të lumtë!', 'Good for you']];
@@ -332,7 +335,7 @@ const TYPES = {
 // ---------- feedback sheet ----------
 let fbCount = 0;
 
-function feedbackSheet(ex, original, result, onContinue) {
+function feedbackSheet(ex, original, result, onContinue, heard) {
   const good = result.correct;
   const [word, gloss] = PRAISE[praiseTurn++ % PRAISE.length];
   const sq = albanianText(original.type === 'listen' ? original : ex);
@@ -347,7 +350,7 @@ function feedbackSheet(ex, original, result, onContinue) {
   if (ex.type === 'match') {
     lines.push(h('p', { class: 'fb-explain' }, good
       ? (result.given ? `All matched, with ${result.given}.` : 'All matched at the first try.')
-      : `All matched, but with ${result.given}. These pairs will come back once more.`));
+      : `All matched, but with ${result.given}. You will see these words again in Practice.`));
   }
   if (original.type === 'listen' && original.en) lines.push(h('p', { class: 'fb-gloss' }, `“${original.sq}” means “${original.en}”`));
   if (ex.type === 'speak') lines.push(h('p', { class: 'fb-gloss' }, `“${ex.sq}” means “${ex.en}”`));
@@ -363,12 +366,12 @@ function feedbackSheet(ex, original, result, onContinue) {
         h('span', { class: 'fb-mascot', 'aria-hidden': 'true' }, mascot(good ? 'happy' : 'sad', 56)),
         h('div', { class: 'fb-titles' },
           h('strong', { class: 'fb-title', id: `${id}-title`, lang: good ? 'sq' : null }, good ? word : 'Not quite'),
-          h('span', { class: 'fb-sub', id: `${id}-sub` }, good ? gloss : 'Here is why — it will come back at the end.')),
+          h('span', { class: 'fb-sub', id: `${id}-sub` }, good ? gloss : 'Here is why:')),
         sq ? speakerButton(sq, { size: 'sm', label: 'Listen to the Albanian' }) : null),
       h('div', { class: 'fb-lines', id: `${id}-lines` }, lines),
       btn));
-  // Hear the right Albanian after every answer (after the ding; silent when sound is off).
-  if (sq) setTimeout(() => { if (el.isConnected) speak(sq, { auto: true }); }, 700);
+  // Hear the right Albanian after the answer (after the ding; silent when sound is off), unless it was just read out.
+  if (sq && !heard) setTimeout(() => { if (el.isConnected) speak(sq, { auto: true }); }, 700);
   return { el, btn };
 }
 
@@ -394,6 +397,7 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip,
   let destroyed = false;
   let fb = null;
   let speakTimer = null;
+  let readOut = ''; // the Albanian this exercise has already read out by itself
   const checkBtn = h('button', { type: 'button', class: 'btn btn-primary btn-wide', disabled: true, onclick: () => submit() }, 'Check');
   const body = h('div', { class: 'ex-body' });
   const foot = h('div', { class: 'ex-foot' }, checkBtn);
@@ -406,6 +410,7 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip,
     skip: (scope) => { if (!checked && !destroyed && onSkip) onSkip(scope); },
     autoSpeak: (text, always = false) => {
       clearTimeout(speakTimer);
+      readOut = text;
       speakTimer = setTimeout(() => speak(text, { auto: !always, onFail: always ? api.cannotHear : null }), 350);
     },
     // Offline and this clip was never saved: a listening task becomes a reading task.
@@ -448,7 +453,9 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip,
     foot.classList.add('is-hidden');
     if (!(ctl.quiet && result.correct)) (result.correct ? sfx.correct : sfx.wrong)();
     if (!result.correct) body.classList.add('shake-once');
-    fb = feedbackSheet(ex, exercise, result, finish);
+    noteUsed(exercise);
+    const said = ex.type === 'speak' ? result.correct : !!readOut && readOut === albanianText(exercise.type === 'listen' ? exercise : ex);
+    fb = feedbackSheet(ex, exercise, result, finish, said);
     root.append(fb.el);
     requestAnimationFrame(() => {
       body.style.paddingBottom = `${fb.el.offsetHeight + 16}px`;
@@ -483,8 +490,19 @@ export function renderExercise(container, exercise, { onAnswer, onCheck, onSkip,
   };
 }
 
+/** A teaching card between the exercises: read it, then go on. Same shape as renderExercise. */
+function renderCard(container, step, onNext) {
+  const { el, label } = cardFor(step);
+  const root = h('div', { class: `ex ex-card ex-card-${step.type}` },
+    h('div', { class: 'ex-body' }, el),
+    h('div', { class: 'ex-foot' }, h('button', { type: 'button', class: 'btn btn-primary btn-wide card-next', onclick: () => { sfx.tap(); onNext(); } }, label)));
+  clear(container).append(root);
+  return { el: root, destroy() { root.remove(); } };
+}
+
 /**
  * Run a queue of exercises with a progress bar. Wrong ones come back once at the end.
+ * The list may hold teaching cards (js/steps.js): they are shown in between and do not count.
  *   title        shown to screen readers and in the quit dialog
  *   onFinish({correct, total, mistakes})   correct = right at the first try;
  *                                          mistakes = [{exercise, given, answer, index}]
@@ -499,11 +517,12 @@ export function runSession(container, exercises, { title = 'Lesson', onFinish, o
   const list = (exercises || []).filter((e) => e && e.type);
   const queue = list.map((exercise, index) => ({ exercise, index, retry: false }));
   const mistakes = [];
-  const pool = englishPool(list);
-  let total = list.length; // skipped speaking exercises do not count
-  let pos = 0, correct = 0, combo = 0, current = null, dead = false, over = false, asking = null;
+  const real = list.filter((e) => !isCard(e));
+  const pool = englishPool(real);
+  let total = real.length; // skipped speaking exercises do not count
+  let pos = 0, answered = 0, correct = 0, combo = 0, current = null, dead = false, over = false, asking = null;
 
-  const nothingToLose = () => dead || over || !confirmQuit || pos === 0;
+  const nothingToLose = () => dead || over || !confirmQuit || answered === 0;
   function askLeave() {
     if (nothingToLose()) return true;
     if (!asking) {
@@ -550,11 +569,16 @@ export function runSession(container, exercises, { title = 'Lesson', onFinish, o
     }
     const item = queue[pos];
     stage.scrollTop = 0;
+    if (isCard(item.exercise)) {
+      current = renderCard(stage, item.exercise, () => { pos++; stopSpeaking(); next(); });
+      return;
+    }
     current = renderExercise(stage, item.exercise, {
       retry: item.retry,
       salt: item.retry ? 'retry' : '',
       pool,
       onCheck: (res) => {
+        answered++;
         if (res.correct) {
           if (!item.retry) correct++;
           combo++;
@@ -567,7 +591,8 @@ export function runSession(container, exercises, { title = 'Lesson', onFinish, o
           comboEl.classList.remove('show');
           if (!item.retry) {
             mistakes.push({ exercise: item.exercise, given: res.given, answer: res.answer, index: item.index });
-            queue.push({ exercise: item.exercise, index: item.index, retry: true });
+            // Matching the same five pairs again teaches little: their words come back in Practice.
+            if (item.exercise.type !== 'match') queue.push({ exercise: item.exercise, index: item.index, retry: true });
           }
         }
         fill.style.width = `${Math.round(((pos + 1) / queue.length) * 100)}%`;

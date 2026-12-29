@@ -201,6 +201,7 @@
           "emoji": "📞"
         }
       ],
+      "parts": "00213244341444",
       "exercises": [
         {
           "type": "mcq",
@@ -341,15 +342,7 @@
           ],
           "explain": "Jo (said “yo”) means no, and taksi is taxi."
         },
-        {
-          "type": "type",
-          "direction": "en2sq",
-          "prompt": "Good day (hello)",
-          "answers": [
-            "Mirëdita"
-          ],
-          "explain": "Mirëdita is written as one word: mirë (good) + dita (the day)."
-        },
+        {"type":"type","direction":"en2sq","prompt":"good, fine","answers":["mirë"],"explain":"Mirë means good or fine. You also hear it at the start of mirëdita."},
         {
           "type": "bank",
           "direction": "en2sq",
@@ -524,6 +517,7 @@
           "emoji": "🗣️"
         }
       ],
+      "parts": "00111133232333",
       "exercises": [
         {
           "type": "mcq",
@@ -873,6 +867,7 @@
           "emoji": "🛣️"
         }
       ],
+      "parts": "00112123133333",
       "exercises": [
         {
           "type": "mcq",
@@ -1193,6 +1188,7 @@
           "emoji": "🌞"
         }
       ],
+      "parts": "10113122232313",
       "exercises": [
         {
           "type": "mcq",

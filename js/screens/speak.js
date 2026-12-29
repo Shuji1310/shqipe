@@ -5,7 +5,8 @@ import { h, clear, mascot, confetti, toast } from '../ui.js';
 import { runSession } from '../exercises.js';
 import { sfx } from '../audio.js';
 import { canRecognise, speechRefused, retrySpeech } from '../speech.js';
-import { lessonSentences, shuffled, speakExercise } from '../speaking.js';
+import { lessonSentences, speakExercise } from '../speaking.js';
+import { freshFirst } from '../recent.js';
 
 const ROUND = 8;
 let root = null;
@@ -28,7 +29,7 @@ function groups() {
 }
 
 function start(sentences) {
-  const list = shuffled(sentences).slice(0, ROUND).map((s) => ({ ...speakExercise(s), skipOne: true }));
+  const list = freshFirst(sentences).slice(0, ROUND).map((s) => ({ ...speakExercise(s), skipOne: true }));
   document.body.classList.add('no-tabbar');
   active = runSession(root, list, {
     title: 'Speaking',
@@ -59,7 +60,7 @@ function overview() {
   if (!root) return;
   document.body.classList.remove('no-tabbar');
   clear(root).append(h('header', { class: 'x-head' },
-    h('a', { class: 'x-back', href: '#/', 'aria-label': 'Back' }, '←'),
+    h('a', { class: 'x-back', href: '#/review', 'aria-label': 'Back' }, '←'),
     h('div', { class: 'x-head-text' }, h('h1', { class: 'x-title' }, 'Speaking'), h('p', { class: 'x-sub' }, 'Read it out loud. Shqipe checks it.'))));
   if (!canRecognise()) {
     root.append(h('div', { class: 'empty-state x-empty' }, mascot('thinking', 120),

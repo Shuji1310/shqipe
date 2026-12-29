@@ -3,7 +3,7 @@ import { hashString, starsFor, normalize } from './check.js';
 import { android } from './native.js';
 
 const KEY = 'shqipe.v1';
-export const SRS_INTERVALS = [0, 1, 3, 7, 21]; // days, for Leitner boxes 1..5
+export const SRS_INTERVALS = [1, 3, 7, 16, 35]; // days, for Leitner boxes 1..5: never twice on the same day
 export const PASS_MARK = 0.8;
 
 let clock = () => Date.now();
@@ -362,7 +362,7 @@ function countToday(kind) {
 }
 
 /**
- * The one or two things to do today, in order.
+ * The one or two things to do today, in order. No review step on a day without cards.
  * -> [{ kind:'review', done, due } | { kind:'next', done, step }]   (step = nextStep())
  */
 export function todayPlan() {
@@ -371,7 +371,7 @@ export function todayPlan() {
   const step = nextStep();
   const hasNext = step.type === 'lesson' || step.type === 'checkpoint';
   const next = hasNext || p.lessons > 0 ? { kind: 'next', done: p.lessons > 0, step } : null;
-  const review = { kind: 'review', due, done: p.reviews >= REVIEW_STEP || (due === 0 && (p.reviews > 0 || p.lessons > 0 || !hasNext)) };
+  const review = due > 0 || p.reviews > 0 ? { kind: 'review', due, done: due === 0 || p.reviews >= REVIEW_STEP } : null;
   return ((p.reviewFirst ?? due > 0) ? [review, next] : [next, review]).filter(Boolean);
 }
 
@@ -411,7 +411,7 @@ export function dailyGoal() {
 // ---------- completing things ----------
 function srsAdd(id, entry) {
   if (state.srs[id]) return false;
-  state.srs[id] = { box: 1, due: clock(), ...entry };
+  state.srs[id] = { box: 1, due: inDays(SRS_INTERVALS[0]), ...entry };
   return true;
 }
 
@@ -444,12 +444,14 @@ export function completeLesson(lessonId, { correct = 0, total = 0, mistakes = []
     srsAdd(wordId(lessonId, w.sq), { kind: 'word', unitId: home.unitId, lessonId: home.lessonId, sq: home.word.sq, ref: home.word });
   }
   for (const m of mistakes || []) {
-    const ex = m && m.exercise ? m.exercise : m;
-    if (!ex || typeof ex !== 'object' || !ex.type) continue;
+    const asked = m && m.exercise ? m.exercise : m;
+    const ex = asked?.origin || asked; // a sentence that was asked in another way is kept as the course has it
+    if (!ex || typeof ex !== 'object' || !ex.type || ex.type === 'speak') continue;
+    if (ex.type === 'match') continue; // its words are cards of their own
     const id = mistakeId(lessonId, ex);
     if (!srsAdd(id, { kind: 'exercise', unitId, lessonId, ref: ex })) {
       state.srs[id].box = 1;
-      state.srs[id].due = ts;
+      state.srs[id].due = inDays(SRS_INTERVALS[0]);
     }
   }
 

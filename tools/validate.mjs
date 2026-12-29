@@ -127,6 +127,8 @@ for (const file of files) {
       });
     }
     const ex = l.exercises;
+    const last = r && Array.isArray(r.sections) ? r.sections.length : 0;
+    if (!/^\d+$/.test(l.parts || '') || l.parts.length !== (ex || []).length || [...l.parts].some((d) => Number(d) > last)) err(f, w, 'parts needs one digit per exercise: 0 = words only, k = after rule section k');
     if (!Array.isArray(ex) || ex.length !== 14) { err(f, w, `need exactly 14 exercises (has ${ex ? ex.length : 0})`); }
     if (Array.isArray(ex)) {
       ex.forEach((e, ei) => checkExercise(f, `${w} ex ${ei + 1}`, e));

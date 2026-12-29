@@ -41,13 +41,13 @@ await first.js(`
   at(1); s.completeLesson(all[5].lessons[0].id, { correct: 14, total: 14 }); s._setNow(); Object.values(s.getState().srs).forEach((c, i) => { c.due = now + (i < 8 ? -1 : 1 + i % 9) * 86400000; });
   s.setFlag('speechNote', true); s.setFlag('reminderSeen', true); s.setSetting('sound', false); s.save();`);
 
-const NEXT = `const next = () => [...document.querySelectorAll('.pager-foot button')].pop(); const sleep = (ms) => new Promise(r => setTimeout(r, ms));`;
+const NEXT = `const next = () => document.querySelector('.card-next') || [...document.querySelectorAll('.pager-foot button')].pop(); const sleep = (ms) => new Promise(r => setTimeout(r, ms));`;
 let turn = Promise.resolve(); // one tab in front at a time: Chrome pauses animations in the others
 const jobs = {
   '1-journey': ['#/', ''],
-  '3-rule': ['#/lesson/u03l2', `${NEXT} next().click(); await sleep(200); next().click();`],
-  '7-words': ['#/lesson/u06l2', `${NEXT} while (!document.querySelector('.words-page')) { next().click(); await sleep(120); }`],
-  '4-why': ['#/lesson/u03l2', `${NEXT} while (next()) { next().click(); await sleep(150); } const o = [...document.querySelectorAll('.option')]; const a = (await import('./js/content.js')).getLesson('u03l2').lesson.exercises[0]; const right = a.options?.[a.answer] ?? a.answer; o.find(b => !b.innerText.includes(right)).click(); await sleep(200); [...document.querySelectorAll('.ex-foot button')].find(b => b.innerText === 'Check')?.click();`],
+  '3-rule': ['#/lesson/u03l2', `${NEXT} next().click(); await sleep(200); const { lessonSteps } = await import('./js/steps.js'); const { cardFor } = await import('./js/cards.js'); const { getLesson } = await import('./js/content.js'); const card = cardFor(lessonSteps(getLesson('u03l2').lesson).find((s) => s.type === 'rule')); document.querySelector('.ex-body').replaceChildren(card.el); document.querySelector('.card-next').textContent = card.label;`],
+  '7-words': ['#/lesson/u06l2', `${NEXT} next().click(); await sleep(200);`],
+  '4-why': ['#/lesson/u03l2', `const sleep = (ms) => new Promise(r => setTimeout(r, ms)); const a = (await import('./js/content.js')).getLesson('u03l2').lesson.exercises[0]; (await import('./js/exercises.js')).runSession(document.querySelector('.screen'), [a], {}); await sleep(300); const o = [...document.querySelectorAll('.option')]; const right = a.options?.[a.answer] ?? a.answer; o.find(b => !b.innerText.includes(right)).click(); await sleep(200); [...document.querySelectorAll('.ex-foot button')].find(b => b.innerText === 'Check')?.click();`],
   '5-speaking': ['#/speak', `document.querySelector('.btn-wide').click();`],
   '6-story': ['#/story/u05', ''],
   '8-verbs': ['#/verbs', ''],

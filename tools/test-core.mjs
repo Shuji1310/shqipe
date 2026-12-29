@@ -221,7 +221,10 @@ test('completeLesson: XP, stars, SRS, unlock next lesson', () => {
   assert.ok(items.every((i) => i.box === 1));
   assert.equal(items.find((i) => i.kind === 'exercise').ref.type, 'mcq');
   assert.equal(items.find((i) => i.kind === 'word').ref.en, 'word0');
-  assert.equal(store.srsDue().length, 4, 'box 1 has interval 0 → due at once');
+  assert.equal(store.srsDue().length, 0, 'nothing comes back on the same day');
+  now += 1 * DAY;
+  assert.equal(store.srsDue().length, 4, 'the next day it does');
+  now -= 1 * DAY;
   assert.equal(store.knownWords().length, 3);
   assert.deepEqual([store.knownWords()[0].unitId, store.knownWords()[0].lessonId], ['u01', 'u01l1']);
   assert.deepEqual(store.streak(), { current: 1, best: 1, doneToday: true });
@@ -235,26 +238,25 @@ test('stars keep the best result', () => {
   assert.ok(store.achievements().find((a) => a.id === 'perfect').earned);
 });
 
-test('SRS: boxes move 1→2→3 with intervals 0,1,3,7,21 days; wrong → box 1', () => {
+test('SRS: boxes move 1→2→3 with intervals 1,3,7,16,35 days; wrong → box 1, tomorrow', () => {
   const id = store.srsItems().find((i) => i.kind === 'word').id;
   const xp0 = store.getState().xp;
   let r = store.srsAnswer(id, true);
   assert.equal(r.box, 2);
-  assert.equal(r.due, now + 1 * DAY);
+  assert.equal(r.due, now + 3 * DAY);
   assert.equal(store.getState().xp, xp0 + 1, '1 XP per review answer');
   assert.ok(!store.srsDue().some((i) => i.id === id));
   now += 1 * DAY;
-  assert.ok(store.srsDue().some((i) => i.id === id));
   r = store.srsAnswer(id, true);
-  assert.deepEqual([r.box, r.due], [3, now + 3 * DAY]);
+  assert.deepEqual([r.box, r.due], [3, now + 7 * DAY]);
   r = store.srsAnswer(id, true);
-  assert.deepEqual([r.box, r.due], [4, now + 7 * DAY]);
+  assert.deepEqual([r.box, r.due], [4, now + 16 * DAY]);
   r = store.srsAnswer(id, true);
-  assert.deepEqual([r.box, r.due], [5, now + 21 * DAY]);
+  assert.deepEqual([r.box, r.due], [5, now + 35 * DAY]);
   r = store.srsAnswer(id, true);
   assert.equal(r.box, 5, 'box 5 is the top');
   r = store.srsAnswer(id, false);
-  assert.deepEqual([r.box, r.due], [1, now]);
+  assert.deepEqual([r.box, r.due], [1, now + 1 * DAY]);
   assert.equal(store.srsAnswer('nope', true), null);
 });
 
@@ -450,7 +452,7 @@ test('reminder: only on days without practice, once, at a decent hour', async ()
   assert.doesNotMatch(decide({ ...base, last: '2026-12-19' }, at(18)).title, /5-day/); // already lost
 });
 
-test("today's plan: lesson then review on day one, review first the day after", async () => {
+test("today's plan: only a lesson on day one, review first the day after", async () => {
   mem.clear();
   const s = await import('../js/store.js?plan');
   let now = new Date(2026, 11, 22, 12).getTime();
@@ -458,11 +460,9 @@ test("today's plan: lesson then review on day one, review first the day after", 
   const vocab = Array.from({ length: 9 }, (_, i) => ({ sq: 'fjalë' + i, en: 'word' + i }));
   s.attachContent({ units: [{ id: 'u01', lessons: [{ id: 'u01l1', vocab }, { id: 'u01l2', vocab: [] }] }] });
   const kinds = () => s.todayPlan().map((x) => x.kind + (x.done ? '+' : '-')).join(' ');
-  assert.equal(kinds(), 'next- review-');
+  assert.equal(kinds(), 'next-');
   s.completeLesson('u01l1', { correct: 14, total: 14 });
-  assert.equal(kinds(), 'next+ review-');
-  s.srsDue().slice(0, 8).forEach((i) => s.srsAnswer(i.id, true));
-  assert.equal(kinds(), 'next+ review+');
+  assert.equal(kinds(), 'next+', 'the new words wait until tomorrow');
   now += 26 * 3600 * 1000;
   assert.equal(kinds(), 'review- next-');
   s.srsDue().forEach((i) => s.srsAnswer(i.id, true));
@@ -577,6 +577,55 @@ await Promise.all(pending); // these share one storage: one after the other from
 
 const later = async (name, fn) => { test(name, fn); await Promise.all(pending); };
 
+await later('lesson steps: nothing lost, words and rule before their exercises, no sentence to say twice', async () => {
+  const { lessonSteps, replaySteps, isCard, unusedExamples } = await import('../js/steps.js');
+  const same = (list) => list;
+  const key = (s) => check.normalize(s);
+  for (const lesson of realUnits.flatMap((u) => u.lessons)) {
+    assert.equal(lesson.parts.length, lesson.exercises.length, lesson.id);
+    const steps = lessonSteps(lesson, { say: 2, older: [{ sq: 'Unë jam mirë.', en: 'I am well.' }], order: same });
+    const said = steps.filter((s) => s.type === 'speak');
+    const asked = steps.filter((s) => !isCard(s) && s.type !== 'speak');
+    assert.deepEqual(new Set(asked), new Set(lesson.exercises), lesson.id);
+    assert.equal(asked.length, 14, lesson.id);
+    assert.deepEqual(steps.filter((s) => s.type === 'words').flatMap((s) => s.words).map((w) => w.sq).sort(), lesson.vocab.map((w) => w.sq).sort(), lesson.id);
+    assert.deepEqual(steps.filter((s) => s.type === 'rule').map((s) => s.section), lesson.rule.sections, lesson.id);
+    assert.ok(isCard(steps[0]) && !isCard(steps.at(-1)), lesson.id);
+    let part = 0;
+    for (const s of steps) {
+      if (s.type === 'rule') part = s.n;
+      const i = lesson.exercises.indexOf(s);
+      if (i >= 0) assert.equal(Number(lesson.parts[i]), part, `${lesson.id} exercise ${i + 1}`);
+    }
+    assert.ok(said.length >= 1 && said.length <= 2, `${lesson.id} says ${said.length}`);
+    const used = new Set(asked.map((e) => key(check.albanianText(e))));
+    for (const s of said) assert.ok(!used.has(key(s.sq)), `${lesson.id} repeats ${s.sq}`);
+    assert.equal(lessonSteps(lesson).filter((s) => s.type === 'speak').length, 0);
+    const again = replaySteps(lesson, { say: 1 });
+    assert.ok(!again.some(isCard));
+    assert.deepEqual(new Set(again.filter((e) => e.type !== 'speak').map((e) => e.origin || e)), new Set(lesson.exercises), lesson.id);
+    assert.ok(again.every((e) => e.type !== 'listen' || (e.sq && e.en)));
+    assert.ok(unusedExamples(lesson).every((s) => s.part >= 1));
+  }
+});
+
+await later('practice picks what was not used lately; a reworded question is saved as the original', async () => {
+  const s = await opened('recent');
+  const plain = await import('../js/store.js');
+  const { noteUsed, freshFirst } = await import('../js/recent.js');
+  const items = ['Unë punoj.', 'Ti punon.', 'Ai punon.'].map((sq) => ({ sq }));
+  noteUsed({ type: 'listen', sq: 'Ti punon.' });
+  noteUsed({ type: 'listen', sq: 'Unë punoj.' });
+  for (let i = 0; i < 20; i++) assert.deepEqual(freshFirst(items).map((x) => x.sq), ['Ai punon.', 'Ti punon.', 'Unë punoj.']);
+  assert.ok(plain.getFlag('recent').length >= 2);
+  const { asListening } = await import('../js/steps.js');
+  const lesson = realUnits[5].lessons[0];
+  const ex = lesson.exercises.find((e) => e.type === 'bank' && e.direction === 'sq2en');
+  s.completeLesson(lesson.id, { correct: 12, total: 14, mistakes: [{ exercise: asListening(ex) }, { exercise: lesson.exercises.find((e) => e.type === 'match') }] });
+  const saved = s.srsItems().filter((i) => i.kind === 'exercise');
+  assert.deepEqual(saved.map((i) => i.ref), [ex]);
+});
+
 await later('failed checkpoint: the day is not done, a passed one is', async () => {
   const s = await opened('cp');
   s.completeCheckpoint('u01', { correct: 5, total: 16 });
@@ -591,8 +640,7 @@ await later('cards come due by day; the streak survives a date that goes back', 
   let now = new Date(2026, 5, 10, 19, 20).getTime();
   s._setNow(() => now);
   s.completeLesson('u01l1', { correct: 14, total: 14 });
-  const n = s.srsDue().length;
-  s.srsDue().forEach((i) => s.srsAnswer(i.id, true));
+  const n = s.srsItems().length;
   assert.equal(s.srsDue().length, 0);
   now = new Date(2026, 5, 10, 23, 59).getTime();
   assert.equal(s.srsDue().length, 0, 'not on the same day');

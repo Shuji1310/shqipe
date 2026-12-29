@@ -1,9 +1,10 @@
 // Home: the road map across Albania and Kosovo.
 import * as store from '../store.js';
 import { units, getLesson, getUnit } from '../content.js';
-import { h, mascot, ring, toast, safeColor, inkOn, versionFooter } from '../ui.js';
+import { h, append, mascot, ring, toast, safeColor, inkOn, versionFooter } from '../ui.js';
 import { navigate } from '../main.js';
 import { openReminders, reminderTodo } from '../reminders.js';
+import { ROUND } from './review.js';
 
 const ROW = 132;      // vertical distance between stops (px)
 const TOP = 96;       // room above the first stop (Shqipe perches there)
@@ -35,8 +36,9 @@ function continueTarget() {
     const found = getLesson(step.lessonId);
     return {
       unitId: step.unitId,
-      kicker: fresh ? 'Your trip starts in' : 'Next stop',
-      line: found ? `${found.unit.place} · Lesson ${found.index + 1}: ${found.lesson.title}` : '',
+      kicker: fresh ? 'Start here' : 'Your next lesson',
+      title: found ? found.lesson.title : 'Next lesson',
+      line: found ? `${found.unit.place} · Lesson ${found.index + 1} of ${found.unit.lessons.length}` : '',
       label: fresh ? 'Start the trip' : 'Continue',
       go: () => navigate(`#/lesson/${step.lessonId}`),
     };
@@ -45,9 +47,10 @@ function continueTarget() {
     const u = getUnit(step.unitId);
     return {
       unitId: step.unitId,
-      kicker: 'Ready for the checkpoint',
-      line: u ? `${u.place} · pass it to collect the postcard` : '',
-      label: 'Take the checkpoint',
+      kicker: 'All lessons done here',
+      title: u ? `The ${u.place} test` : 'The test',
+      line: 'Get 80% right to open the next stop',
+      label: 'Take the test',
       go: () => navigate(`#/checkpoint/${step.unitId}`),
     };
   }
@@ -56,6 +59,7 @@ function continueTarget() {
     return {
       unitId: step.unitId,
       kicker: 'Road works ahead',
+      title: 'More soon',
       line: `${u ? u.place : 'The next stop'} is still being mapped. Keep your words fresh meanwhile.`,
       label: 'Review what you know',
       go: () => navigate('#/review'),
@@ -63,7 +67,8 @@ function continueTarget() {
   }
   return {
     unitId: null,
-    kicker: 'Urime! You reached the sea',
+    kicker: 'Urime!',
+    title: 'You reached the sea',
     line: 'Every stop is done. Review keeps it all alive.',
     label: 'Review',
     go: () => navigate('#/review'),
@@ -88,23 +93,6 @@ function header() {
       ring(goal.target ? goal.today / goal.target : 0, { size: 40, stroke: 5, center: goal.today >= goal.target ? '✓' : '🎯', label: '' })));
 }
 
-/** Today's steps as rows: what is done, what is now, what comes after. */
-function planRows(plan, target) {
-  return plan.map((s) => {
-    if (s.kind === 'review') {
-      const n = Math.min(s.due, 15);
-      return {
-        done: s.done, title: s.done ? 'Review done' : s.due ? `Review ${n} ${n === 1 ? 'card' : 'cards'}` : 'Review the new words',
-        sub: s.done ? 'Fresh in your memory' : 'Words and mistakes, before you forget them',
-        label: 'Start review', go: () => navigate('#/review'),
-      };
-    }
-    return s.done
-      ? { done: true, title: 'New lesson done', sub: store.streak().doneToday ? 'Your streak is safe' : '' }
-      : { done: false, title: s.step.type === 'checkpoint' ? 'Take the checkpoint' : 'Learn something new', sub: target.line, label: target.label, go: target.go };
-  });
-}
-
 function streakLine() {
   const s = store.streak();
   const days = `${s.current}-day streak`;
@@ -114,38 +102,35 @@ function streakLine() {
 
 function hero(target) {
   const [sq, en] = greeting();
-  const goal = store.dailyGoal();
-  const pct = Math.min(100, Math.round((goal.today / (goal.target || 1)) * 100));
-  const rows = planRows(store.todayPlan(), target);
-  const now = rows.find((r) => !r.done);
-  const main = now ? { label: now.label, go: now.go } : { label: 'Keep going', go: target.go };
+  const review = store.todayPlan().find((s) => s.kind === 'review' && !s.done);
+  const n = review ? Math.min(review.due, ROUND) : 0;
+  const cards = `${n} ${n === 1 ? 'card' : 'cards'}`;
   return h('section', { class: 'hero' },
     h('div', { class: 'hero-greet' },
       h('span', { class: 'hero-sq', lang: 'sq' }, sq),
       h('span', { class: 'hero-en' }, en)),
-    h('h2', { class: 'hero-kicker' }, now ? 'Your plan for today' : 'All done for today — të lumtë!'),
-    h('ol', { class: 'day-plan' }, rows.map((r, i) => h('li', { class: `today-row${r.done ? ' done' : ''}${r === now ? ' now' : ''}` },
-      h('span', { class: 'today-num', 'aria-hidden': 'true' }, r.done ? '✓' : String(i + 1)),
-      h('span', { class: 'today-text' },
-        h('span', { class: 'today-title' }, r.title, r.done ? h('span', { class: 'sr-only' }, ' (done)') : null),
-        r.sub ? h('span', { class: 'today-sub' }, r.sub) : null)))),
-    h('button', { type: 'button', class: 'btn btn-hero btn-wide', onclick: main.go }, main.label, h('span', { 'aria-hidden': 'true' }, ' →')),
-    h('p', { class: 'hero-streak' }, streakLine()),
-    h('div', { class: 'hero-goal' },
-      h('div', { class: 'hero-goal-bar', role: 'img', 'aria-label': `Daily goal: ${goal.today} of ${goal.target} XP` }, h('span', { style: { width: `${pct}%` } })),
-      h('span', { class: 'hero-goal-text' }, goal.today >= goal.target ? `Goal reached · ${goal.today} XP` : `Today ${goal.today} / ${goal.target} XP`)));
+    h('p', { class: 'hero-kicker' }, target.kicker),
+    h('h2', { class: 'hero-title' }, target.title),
+    h('p', { class: 'hero-line' }, target.line),
+    h('button', { type: 'button', class: 'btn btn-hero btn-wide', onclick: target.go }, target.label, h('span', { 'aria-hidden': 'true' }, ' →')),
+    n ? h('button', { type: 'button', class: 'hero-second', onclick: () => navigate('#/review') },
+      h('span', { 'aria-hidden': 'true' }, '🔁'), h('span', null, `Refresh ${cards} from earlier`), h('span', { 'aria-hidden': 'true' }, '›')) : null,
+    h('p', { class: 'hero-streak' }, streakLine()));
 }
 
-function shortcuts() {
-  const link = (hash, icon, label, cls = '') => h('a', { class: `pill ${cls}`.trim(), href: hash }, h('span', { 'aria-hidden': 'true' }, icon), label);
+/** Before the first lesson: how the app works, in three lines. */
+function howItWorks() {
+  if (store.getState().xp > 0) return null;
+  return h('ol', { class: 'how', 'aria-label': 'How it works' },
+    h('li', null, h('strong', null, 'Do a lesson.'), ' Small steps, about 10 minutes.'),
+    h('li', null, h('strong', null, 'Come back tomorrow.'), ' Practice brings your words back.'),
+    h('li', null, h('strong', null, 'Finish 4 lessons and a test.'), ' The next stop on the map opens.'));
+}
+
+function reminderPill() {
+  if (!reminderTodo() && (store.settings().reminder || store.getFlag('reminderSeen') || !store.getState().xp)) return null;
   return h('div', { class: 'pill-row' },
-    !reminderTodo() && (store.settings().reminder || store.getFlag('reminderSeen')) ? null
-      : h('button', { type: 'button', class: 'pill pill-due', onclick: openReminders }, h('span', { 'aria-hidden': 'true' }, '🔔'), reminderTodo() ? 'Finish your reminder' : 'Remind me daily'),
-    link('#/speak', '🎤', 'Speaking'),
-    link('#/verbs', '🔧', 'Verbs'),
-    link('#/alphabet', '🔤', 'Alphabet'),
-    link('#/phrasebook', '🧳', 'Phrasebook'),
-    link('#/game', '⚡', 'Speed match'));
+    h('button', { type: 'button', class: 'pill pill-due', onclick: openReminders }, h('span', { 'aria-hidden': 'true' }, '🔔'), reminderTodo() ? 'Finish your reminder' : 'Remind me daily'));
 }
 
 function roadMap(list, currentId) {
@@ -182,7 +167,7 @@ function roadMap(list, currentId) {
       if (state === 'soon') { toast(`Shqipe is still mapping ${u.place} — coming soon.`); return; }
       navigate(`#/unit/${u.id}`);
     };
-    const status = state === 'soon' ? 'coming soon' : state === 'locked' ? 'locked' : state === 'passed' ? 'postcard collected' : 'open';
+    const status = state === 'soon' ? 'coming soon' : state === 'locked' ? 'locked' : state === 'passed' ? 'done' : 'open';
 
     const btn = h('button', {
       type: 'button',
@@ -203,7 +188,7 @@ function roadMap(list, currentId) {
       'aria-hidden': 'true',
       onclick: open,
     },
-      h('span', { class: 'stop-num' }, `${String(i + 1).padStart(2, '0')}${u.cefr ? ` · ${u.cefr}` : ''}`),
+      h('span', { class: 'stop-num' }, `Stop ${i + 1}`),
       h('span', { class: 'stop-place' }, u.place),
       h('span', { class: 'stop-title' }, state === 'soon' ? 'coming soon' : u.title),
       state !== 'soon' && state !== 'locked' && total
@@ -228,14 +213,15 @@ export default {
     const list = units();
     const target = continueTarget();
     const passed = list.filter((u) => store.isUnitPassed(u.id)).length;
-    container.append(
+    append(container, [
       header(),
       hero(target),
-      shortcuts(),
+      howItWorks(),
+      reminderPill(),
       h('div', { class: 'map-head' },
-        h('h1', { class: 'map-title' }, 'The journey'),
-        h('span', { class: 'map-count' }, `${passed} / ${list.length} postcards`)),
+        h('h1', { class: 'map-title' }, 'Your trip'),
+        h('span', { class: 'map-count' }, `${passed} of ${list.length} stops done`)),
       roadMap(list, target.unitId),
-      versionFooter());
+      versionFooter()]);
   },
 };

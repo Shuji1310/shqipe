@@ -147,7 +147,7 @@ function postcards() {
     })),
   ];
   if (!got.length) {
-    out.push(h('p', { class: 'x-note' }, 'Pass a checkpoint and the postcard of that place lands here, with a true story about it.'));
+    out.push(h('p', { class: 'x-note' }, 'Pass the test of a stop and the postcard of that place lands here, with a true story about it.'));
   } else {
     out.push(h('div', { class: 'me-postcards' }, got.map((u) => postcard(u, { collected: true })).filter(Boolean)));
   }

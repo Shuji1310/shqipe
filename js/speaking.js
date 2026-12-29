@@ -22,13 +22,3 @@ export function shuffled(list) {
 
 export const speakExercise = (s) => ({ type: 'speak', sq: s.sq, en: s.en });
 
-/** A lesson's exercises with two sentences to say: one past the middle, one at the end. */
-export function withSpeaking(exercises, lesson) {
-  // The first lessons have few sentences: their longer words fill up.
-  const words = (lesson?.vocab || []).filter((w) => /^[\p{L} ]{5,}$/u.test(w.sq));
-  const said = [...shuffled(lessonSentences(lesson)), ...shuffled(words)].slice(0, 2).map(speakExercise);
-  const out = exercises.slice();
-  if (said[0]) out.splice(Math.min(9, out.length), 0, said[0]);
-  if (said[1]) out.push(said[1]);
-  return out;
-}

@@ -63,7 +63,7 @@ export default {
     const unit = getUnit(params.id);
     const story = unit && !unit.missing ? unit.story : null;
     const lines = story && Array.isArray(story.lines) ? story.lines.filter((l) => l && l.sq) : [];
-    if (!unit || !lines.length) return blocked(container, 'No story here yet', 'This stop has no story on the map (yet).', '#/', 'Back to the journey');
+    if (!unit || !lines.length) return blocked(container, 'No story here yet', 'This stop has no story on the map (yet).', '#/', 'Back to the lessons');
     if (!store.isStoryUnlocked(unit.id)) {
       return blocked(container, 'Still locked', store.isUnitUnlocked(unit.id) ? 'The story opens after lesson 2 of this stop.' : 'Reach this stop first — the story waits there.', `#/unit/${unit.id}`, 'Go back');
     }

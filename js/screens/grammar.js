@@ -18,6 +18,7 @@ function haystack(unit, lesson) {
 function list(container) {
   const loaded = units().filter((u) => !u.missing && (u.lessons || []).some((l) => l.rule));
   container.append(h('header', { class: 'x-head' },
+    h('a', { class: 'x-back', href: '#/words', 'aria-label': 'Back' }, '←'),
     h('div', { class: 'x-head-text' },
       h('h1', { class: 'x-title' }, 'Grammar book'),
       h('p', { class: 'x-sub' }, 'Every rule of the trip, ready to look up.'))));
@@ -27,7 +28,7 @@ function list(container) {
       mascot('thinking', 120),
       h('h2', null, 'The book is still empty'),
       h('p', null, 'The rules appear here as soon as the first stop is on the map.'),
-      h('a', { class: 'btn btn-primary', href: '#/' }, 'To the journey')));
+      h('a', { class: 'btn btn-primary', href: '#/' }, 'To the lessons')));
     return;
   }
 

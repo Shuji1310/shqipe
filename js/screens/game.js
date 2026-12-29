@@ -53,7 +53,7 @@ function intro() {
       mascot('thinking', 120),
       h('h1', null, 'Pack a few words first'),
       h('p', null, `Speed match plays with words you already know. It needs at least ${PAIRS} — you have ${words.length}. One lesson is enough.`),
-      h('a', { class: 'btn btn-primary', href: '#/' }, 'To the journey'))));
+      h('a', { class: 'btn btn-primary', href: '#/' }, 'To the lessons'))));
     return;
   }
   root.append(h('div', { class: 'gm' }, head,

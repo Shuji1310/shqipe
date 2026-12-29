@@ -72,6 +72,7 @@
         { "sq": "nëntë", "en": "nine", "pron": "NUHN-tuh", "emoji": "9️⃣" },
         { "sq": "dhjetë", "en": "ten", "pron": "DHYEH-tuh", "emoji": "🔟" }
       ],
+      "parts": "10201122222222",
       "exercises": [
         {
           "type": "mcq",
@@ -261,6 +262,7 @@
         { "sq": "Sa kushton?", "en": "How much does it cost?", "pron": "SAH koosh-TOHN", "emoji": "🏷️" },
         { "sq": "lekë", "en": "lek (Albanian money, after a number)", "pron": "LEH-kuh", "emoji": "💵", "note": "një lek, dy lekë" }
       ],
+      "parts": "10232434414344",
       "exercises": [
         {
           "type": "mcq",
@@ -431,6 +433,7 @@
         { "sq": "qen", "en": "dog", "gender": "m", "pron": "CHEHN", "emoji": "🐕" },
         { "sq": "mace", "en": "cat", "gender": "f", "pron": "MAH-tseh", "emoji": "🐈" }
       ],
+      "parts": "10211202211222",
       "exercises": [
         {
           "type": "mcq",
@@ -604,6 +607,7 @@
         { "sq": "studentë", "en": "students", "pron": "stoo-DEHN-tuh", "emoji": "🎓", "note": "plural of student" },
         { "sq": "sa", "en": "how many / how much", "pron": "SAH", "emoji": "❓" }
       ],
+      "parts": "10122323322233",
       "exercises": [
         {
           "type": "mcq",

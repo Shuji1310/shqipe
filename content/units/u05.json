@@ -75,6 +75,7 @@
         { "sq": "kjo", "en": "this (female)", "pron": "KYOH", "emoji": "👉" },
         { "sq": "kush", "en": "who", "pron": "KOOSH", "emoji": "❓" }
       ],
+      "parts": "00222312332333",
       "exercises": [
         { "type": "mcq", "prompt": "What does this word mean?", "sq": "nënë", "options": ["father", "mother", "sister", "brother"], "answer": 1, "explain": "Nënë is “mother”. With the “the” ending it becomes nëna." },
         { "type": "match", "pairs": [ { "sq": "nënë", "en": "mother" }, { "sq": "baba", "en": "father" }, { "sq": "vëlla", "en": "brother" }, { "sq": "motër", "en": "sister" }, { "sq": "familje", "en": "family" } ] },
@@ -85,7 +86,7 @@
         { "type": "mcq", "prompt": "Which word means “the father”?", "options": ["baba", "babaja", "babai"], "answer": 2, "explain": "Baba ends in a stressed -a and is a man, so the “the” ending is -i: babai. Plain baba is just “father / a father”." },
         { "type": "listen", "sq": "Kush është ky?", "en": "Who is this? (a man)", "explain": "Kush = who, është = is, ky = this (male). You ask this when you point at a man or a boy." },
         { "type": "fill", "sentence": "Kam dy ___.", "en": "I have two brothers.", "options": ["vëlla", "vëllezër", "vëllai"], "answer": 1, "explain": "After a number above one you need the plural. The plural of vëlla is irregular: vëllezër. Vëllai means “the brother”." },
-        { "type": "mcq", "prompt": "What does this sentence mean?", "sq": "Kam një vëlla dhe dy motra.", "options": ["I have two brothers and a sister.", "I have a sister and two brothers.", "I have a brother and two sisters."], "answer": 2, "explain": "Një vëlla = one brother (singular). Dy motra = two sisters, because motra is the plural of motër." },
+        {"type":"mcq","prompt":"Which sentence means “I have two sisters”?","options":["Kam dy motër.","Kam një motër.","Kam dy motra."],"answer":2,"explain":"After dy (two) you need the plural: motër becomes motra. Kam një motër means I have one sister."},
         { "type": "bank", "direction": "sq2en", "prompt": "Kjo është familja.", "answer": "This is the family", "distractors": ["father", "who", "brother"], "explain": "Familje is a feminine word, so “this” is kjo. Familje → familja is “the family”: the -a at the end is the word “the”." },
         { "type": "type", "direction": "sq2en", "prompt": "Kam një motër.", "answers": ["I have a sister", "I have one sister", "I've got a sister", "I have got a sister", "I've got one sister", "I have got one sister"], "explain": "Kam = I have, një = a / one, motër = sister. After një the word stays in its plain form: një motër." },
         { "type": "bank", "direction": "en2sq", "prompt": "I have a brother and two sisters.", "answer": "Kam një vëlla dhe dy motra", "alts": ["Kam dy motra dhe një vëlla"], "distractors": ["motër", "vëllezër", "kjo"], "explain": "One brother = një vëlla (singular). Two sisters needs the plural: dy motra, not dy motër." },
@@ -148,6 +149,7 @@
         { "sq": "yt", "en": "your (ti, after a masculine noun)", "pron": "ÜT" },
         { "sq": "jote", "en": "your (ti, after a feminine noun)", "pron": "YOH-teh" }
       ],
+      "parts": "01111122121222",
       "exercises": [
         { "type": "match", "pairs": [ { "sq": "gjysh", "en": "grandfather" }, { "sq": "gjyshe", "en": "grandmother" }, { "sq": "djalë", "en": "boy, son" }, { "sq": "vajzë", "en": "girl, daughter" } ] },
         { "type": "mcq", "prompt": "How do you say “my brother”?", "options": ["vëllai ime", "vëllai im", "vëlla im"], "answer": 1, "explain": "The noun takes its “the” ending (vëllai) and “my” follows it. Vëlla is masculine, so “my” is im, not ime." },
@@ -224,6 +226,7 @@
         { "sq": "i saj / e saj", "en": "her", "pron": "ee SAHY / eh SAHY" },
         { "sq": "i tyre / e tyre", "en": "their", "pron": "ee TÜ-reh / eh TÜ-reh" }
       ],
+      "parts": "02233332223333",
       "exercises": [
         { "type": "match", "pairs": [ { "sq": "burrë", "en": "man, husband" }, { "sq": "grua", "en": "woman, wife" }, { "sq": "fëmijë", "en": "child" }, { "sq": "prindër", "en": "parents" } ] },
         { "type": "mcq", "prompt": "What does this mean?", "sq": "motra e tij", "options": ["her sister", "his sister", "their sister"], "answer": 1, "explain": "The second word names the owner: tij = of him, so “his”. The e is only there because motra is feminine." },
@@ -319,6 +322,7 @@
         { "sq": "jonë", "en": "our (after a feminine noun)", "pron": "YOH-nuh" },
         { "sq": "juaj", "en": "your (ju: polite or several people)", "pron": "YOO-ahy" }
       ],
+      "parts": "01211122242334",
       "exercises": [
         { "type": "match", "pairs": [ { "sq": "xhaxha", "en": "uncle (father's brother)" }, { "sq": "dajë", "en": "uncle (mother's brother)" }, { "sq": "hallë", "en": "aunt (father's sister)" }, { "sq": "teze", "en": "aunt (mother's sister)" }, { "sq": "kushëri", "en": "cousin (male)" } ] },
         { "type": "mcq", "prompt": "How do you say “our father”?", "options": ["babai jonë", "babai ynë", "baba ynë"], "answer": 1, "explain": "Babai is masculine, so “our” is ynë (jonë is for feminine nouns). The noun keeps its “the” ending: babai." },

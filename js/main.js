@@ -6,16 +6,16 @@ import { h, clear, mascot, closeSheets, sheetOpen, toast } from './ui.js';
 import { startReminders } from './reminders.js';
 import { android } from './native.js';
 import home from './screens/home.js';
+import { ROUND } from './screens/review.js';
 import unit from './screens/unit.js';
 import { lessonScreen, checkpointScreen } from './screens/lesson.js';
 
 const screens = new Map();
 const IMMERSIVE = new Set(['lesson', 'checkpoint', 'story', 'game']);
 const TABS = [
-  { name: 'home', hash: '#/', label: 'Journey', icon: '🗺️', also: ['unit', 'speak', 'verbs'] },
-  { name: 'review', hash: '#/review', label: 'Review', icon: '🔁', also: [] },
-  { name: 'grammar', hash: '#/grammar', label: 'Grammar', icon: '📖', also: [] },
-  { name: 'words', hash: '#/words', label: 'Words', icon: '🔤', also: ['alphabet', 'phrasebook'] },
+  { name: 'home', hash: '#/', label: 'Learn', icon: '🗺️', also: ['unit'] },
+  { name: 'review', hash: '#/review', label: 'Practice', icon: '🔁', also: ['speak', 'verbs'] },
+  { name: 'words', hash: '#/words', label: 'Look up', icon: '📖', also: ['grammar', 'alphabet', 'phrasebook'] },
   { name: 'profile', hash: '#/profile', label: 'Me', icon: '🦅', also: [] },
 ];
 
@@ -96,7 +96,7 @@ function placeholderScreen(name) {
         mascot('thinking', 120),
         h('h1', null, 'Still being painted'),
         h('p', null, `Shqipe has not finished the “${name}” corner of the map yet. Come back soon!`),
-        h('a', { class: 'btn btn-primary', href: '#/' }, 'Back to the journey')));
+        h('a', { class: 'btn btn-primary', href: '#/' }, 'Back to the lessons')));
     },
   };
 }
@@ -156,7 +156,7 @@ function showError(container, error) {
     mascot('sad', 120),
     h('h1', null, 'Something tripped'),
     h('p', null, 'This page could not be shown. Your progress is safe.'),
-    h('a', { class: 'btn btn-primary', href: '#/' }, 'Back to the journey')));
+    h('a', { class: 'btn btn-primary', href: '#/' }, 'Back to the lessons')));
 }
 
 /** Route changes made by the browser: links, Back / Forward, the address bar. */
@@ -229,9 +229,10 @@ function updateTabs(routeName) {
 function updateBadge() {
   const badge = tabbar.querySelector('.tab-badge');
   if (!badge) return;
-  const due = store.srsDue().length;
+  const review = store.todayPlan().find((s) => s.kind === 'review' && !s.done);
+  const due = review ? Math.min(review.due, ROUND) : 0; // one round a day is the plan
   badge.hidden = due === 0;
-  badge.textContent = due > 99 ? '99+' : String(due);
+  badge.textContent = String(due);
   badge.setAttribute('aria-label', `${due} to review`);
 }
 

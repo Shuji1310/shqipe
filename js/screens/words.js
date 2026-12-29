@@ -16,6 +16,7 @@ function topLinks() {
     h('span', { class: 'wd-link-icon', 'aria-hidden': 'true' }, icon),
     h('span', { class: 'wd-link-text' }, h('span', { class: 'wd-link-title' }, title), h('span', { class: 'wd-link-sub' }, sub)));
   return h('div', { class: 'wd-links' },
+    link('#/grammar', '📖', 'Grammar', 'every rule'),
     link('#/alphabet', '🔤', 'Alphabet', '36 letters'),
     link('#/phrasebook', '🧳', 'Phrasebook', 'for the road'));
 }
@@ -62,11 +63,12 @@ export default {
     container.append(
       h('header', { class: 'x-head' },
         h('div', { class: 'x-head-text' },
-          h('h1', { class: 'x-title' }, 'Words'),
+          h('h1', { class: 'x-title' }, 'Look up'),
           h('p', { class: 'x-sub' }, words.length
-            ? `${words.length} ${words.length === 1 ? 'word' : 'words'} in your suitcase`
-            : 'Your own dictionary, built lesson by lesson.'))),
-      topLinks());
+            ? 'Rules, letters, phrases and all your words.'
+            : 'Rules, letters and phrases. Your own words join lesson by lesson.'))),
+      topLinks(),
+      words.length ? h('h2', { class: 'section-title' }, 'Your words') : '');
 
     if (!words.length) {
       container.append(h('div', { class: 'empty-state x-empty' },

@@ -3,15 +3,19 @@ import * as store from '../store.js';
 import { h, clear, mascot, toast, confetti, mdEl } from '../ui.js';
 import { runSession } from '../exercises.js';
 import { canSpeak, sfx, voiceNotice } from '../audio.js';
-import { normalize, promptText, confusable, alsoRight } from '../check.js';
+import { normalize, promptText, confusable, alsoRight, albanianText } from '../check.js';
+import { allLessons } from '../content.js';
+import { freshFirst } from '../recent.js';
+import { asListening } from '../steps.js';
 
-const MAX = 15;
+export const ROUND = 12; // cards in one round
+const MAX = ROUND;
 const BOXES = [
-  { label: 'New', hint: 'today' },
-  { label: 'Fresh', hint: '1 day' },
-  { label: 'Settling', hint: '3 days' },
-  { label: 'Solid', hint: '1 week' },
-  { label: 'Deep', hint: '3 weeks' },
+  { label: 'New', hint: '1 day' },
+  { label: 'Fresh', hint: '3 days' },
+  { label: 'Settling', hint: '1 week' },
+  { label: 'Solid', hint: '2 weeks' },
+  { label: 'Deep', hint: '5 weeks' },
 ];
 
 export function shuffle(list) {
@@ -87,16 +91,44 @@ function wordPool() {
   return store.srsItems().filter((i) => i.kind === 'word' && i.ref && i.ref.sq).map((i) => ({ ...i.ref, unitId: i.unitId, lessonId: i.lessonId }));
 }
 
+/** Exercises of finished lessons that use a word inside a sentence: the same word, but not the same question. */
+function sentencesWith(used) {
+  const all = allLessons().map((x) => x.lesson).filter((l) => store.isLessonDone(l.id))
+    .flatMap((l) => (l.exercises || []).filter((e) => ['bank', 'fill', 'listen'].includes(e.type)))
+    .map((ex) => ({ ex, words: ` ${norm(albanianText(ex))} ` })).filter((x) => x.words.trim().includes(' '));
+  return (word) => {
+    const w = norm(word.sq);
+    const hit = w && freshFirst(all.filter((x) => !used.has(x.words.trim()) && x.words.includes(` ${w} `)), (x) => albanianText(x.ex))[0];
+    if (!hit) return null;
+    return hit.ex;
+  };
+}
+
 /** items: srs items (or {kind:'word', ref} without id for free practice) → { exercises, byExercise } */
 function buildQueue(items) {
   const pool = wordPool();
+  // No Albanian text twice in one round, and never two listening questions in a row.
+  const textOf = (ex) => norm(albanianText(ex));
+  const used = new Set(items.filter((i) => i.kind !== 'word' && i.ref).map((i) => textOf(i.ref)).filter(Boolean));
+  const inSentence = sentencesWith(used);
+  let last = '';
+  const vary = (ex) => (ex && last !== 'listen' && Math.random() < 0.35 ? asListening(ex) : ex);
   const byExercise = new Map();
   const exercises = [];
   items.forEach((item, i) => {
     let ex = null;
-    if (item.kind === 'word') ex = wordExercise({ ...item.ref, unitId: item.unitId }, pool, i + (item.box || 1) - 1);
-    else if (item.ref && typeof item.ref === 'object' && item.ref.type) ex = item.ref;
+    // Every other word is asked inside a sentence; a saved mistake is asked in another way where that is possible.
+    if (item.kind === 'word') {
+      const word = { ...item.ref, unitId: item.unitId };
+      const turn = i + (item.box || 1) - 1;
+      const alone = () => { const e = wordExercise(word, pool, turn); return e?.type === 'listen' && last === 'listen' ? wordExercise(word, pool, turn + 1) : e; };
+      const inside = i % 2 ? inSentence(item.ref) : null;
+      ex = inside && !(inside.type === 'listen' && last === 'listen') ? vary(inside) : alone();
+    } else if (item.ref && typeof item.ref === 'object' && item.ref.type) ex = vary(item.ref);
     if (!ex) return;
+    if (byExercise.has(ex)) return;
+    used.add(textOf(ex));
+    last = ex.type;
     byExercise.set(ex, item);
     exercises.push(ex);
   });
@@ -170,7 +202,7 @@ function results(result, { xp, up, mode }) {
       h('h1', { class: 'results-title', lang: 'sq' }, good ? 'Të lumtë!' : 'Mirë!'),
       h('p', { class: 'results-sub' }, mode === 'due'
         ? (up ? `${up} ${up === 1 ? 'card moves' : 'cards move'} up a box and will come back later.` : 'These cards will come back soon — that is how they stick.')
-        : 'Extra practice done. Every round makes the words quicker.')),
+        : 'Extra practice done. Every round makes you quicker.')),
     h('div', { class: 'tiles' },
       h('div', { class: 'tile tile-xp' }, h('span', { class: 'tile-value' }, `+${xp}`), h('span', { class: 'tile-label' }, 'XP')),
       h('div', { class: 'tile' }, h('span', { class: 'tile-value' }, `${pct}%`), h('span', { class: 'tile-label' }, 'first try')),
@@ -202,6 +234,16 @@ function boxChart(items) {
       h('span', { class: 'rv-box-hint' }, BOXES[i].hint))));
 }
 
+function trainers() {
+  const card = (href, icon, title, sub) => h('a', { class: 'action-card', href },
+    h('span', { class: 'action-icon', 'aria-hidden': 'true' }, icon),
+    h('span', { class: 'action-text' }, h('span', { class: 'action-title' }, title), h('span', { class: 'action-sub' }, sub)));
+  return [
+    card('#/speak', '🎤', 'Speaking', 'Read a sentence out loud and get it checked'),
+    card('#/verbs', '🔧', 'Verbs', 'I work, you work, she works …'),
+  ];
+}
+
 function overview() {
   if (!root) return;
   sessionMode(false);
@@ -213,15 +255,14 @@ function overview() {
 
   root.append(h('header', { class: 'x-head' },
     h('div', { class: 'x-head-text' },
-      h('h1', { class: 'x-title' }, 'Review'),
-      h('p', { class: 'x-sub' }, 'Words come back just before you would forget them.'))));
+      h('h1', { class: 'x-title' }, 'Practice'),
+      h('p', { class: 'x-sub' }, 'Keep what you learned, or train one thing.'))));
 
   if (!items.length && !known.length) {
-    root.append(h('div', { class: 'empty-state x-empty' },
-      mascot('idle', 120),
-      h('h2', null, 'Nothing to review yet'),
-      h('p', null, 'Finish your first lesson and its words land here. Shqipe keeps track of when each one is due.'),
-      h('a', { class: 'btn btn-primary', href: '#/' }, 'To the journey')));
+    root.append(h('div', { class: 'notice' },
+      h('span', { class: 'notice-icon', 'aria-hidden': 'true' }, '🔁'),
+      h('p', null, 'After your first lesson, its words come back here the next day.')),
+      h('div', { class: 'x-actions' }, trainers()));
     return;
   }
 
@@ -231,52 +272,53 @@ function overview() {
   const dueWords = due.filter((i) => i.kind === 'word').length;
   root.append(h('section', { class: `rv-hero${due.length ? '' : ' rv-hero-clear'}` },
     h('div', { class: 'rv-hero-main' },
-      h('span', { class: 'rv-hero-num' }, String(due.length)),
-      h('span', { class: 'rv-hero-label' }, due.length === 1 ? 'card due now' : 'cards due now'),
+      h('span', { class: 'rv-hero-num' }, String(Math.min(due.length, MAX))),
+      h('span', { class: 'rv-hero-label' }, due.length === 1 ? 'card for today' : 'cards for today'),
       h('span', { class: 'rv-hero-sub' }, due.length
-        ? `${dueWords} ${dueWords === 1 ? 'word' : 'words'} · ${due.length - dueWords} from your mistakes`
+        ? due.length > MAX ? 'One short round a day is enough.' : `${dueWords} ${dueWords === 1 ? 'word' : 'words'} · ${due.length - dueWords} from your mistakes`
         : next ? `All caught up. Next card in ${untilText(store.startOfDay(next.due) - now)}.` : 'All caught up.')),
     h('span', { class: 'rv-hero-eagle' }, mascot(due.length ? 'thinking' : 'happy', 92)),
     h('button', {
       type: 'button', class: 'btn btn-hero btn-wide', disabled: !due.length,
       onclick: () => start(pickDue(), 'Review', 'due'),
-    }, due.length ? `Start review${due.length > MAX ? ` (${MAX})` : ''}` : 'Nothing due right now')));
+    }, due.length ? 'Start' : 'Nothing for today')));
 
   root.append(
-    h('h2', { class: 'section-title' }, 'Your memory boxes'),
-    h('p', { class: 'x-note' }, 'A right answer moves a card one box up, so you see it less often. A wrong one sends it back to the start.'),
-    boxChart(items),
-    h('h2', { class: 'section-title' }, 'More practice'),
-    h('div', { class: 'x-actions' },
+    h('h2', { class: 'section-title' }, 'Train one thing'),
+    h('div', { class: 'x-actions' }, trainers(),
       h('button', {
         type: 'button', class: `action-card${mistakes.length ? '' : ' locked'}`,
         onclick: () => {
           if (!mistakes.length) { toast('No mistakes saved. Exercises you get wrong in lessons are kept here.'); return; }
-          start(shuffle(mistakes).slice(0, MAX), 'My mistakes', 'mistakes');
+          start(freshFirst(mistakes, (m) => albanianText(m.ref)).slice(0, MAX), 'My mistakes', 'mistakes');
         },
       },
         h('span', { class: 'action-icon', 'aria-hidden': 'true' }, '🩹'),
         h('span', { class: 'action-text' },
-          h('span', { class: 'action-title' }, 'Practise my mistakes'),
+          h('span', { class: 'action-title' }, 'My mistakes'),
           h('span', { class: 'action-sub' }, mistakes.length ? `${mistakes.length} ${mistakes.length === 1 ? 'exercise' : 'exercises'} that went wrong, any time` : 'Nothing saved yet'))),
       h('button', {
         type: 'button', class: `action-card${known.length ? '' : ' locked'}`,
         onclick: () => {
           if (!known.length) { toast('Finish a lesson first — then its words can be practised here.'); return; }
           const byId = new Map(items.map((i) => [i.id, i]));
-          const picks = shuffle(known).slice(0, 12).map((w) => byId.get(w.srsId) || { kind: 'word', ref: w, unitId: w.unitId, lessonId: w.lessonId, box: 1 + Math.floor(Math.random() * 4) });
+          const picks = freshFirst(known).slice(0, 12).map((w) => byId.get(w.srsId) || { kind: 'word', ref: w, unitId: w.unitId, lessonId: w.lessonId, box: 1 + Math.floor(Math.random() * 4) });
           start(picks, 'Free practice', 'free');
         },
       },
         h('span', { class: 'action-icon', 'aria-hidden': 'true' }, '🎲'),
         h('span', { class: 'action-text' },
-          h('span', { class: 'action-title' }, 'Free practice'),
+          h('span', { class: 'action-title' }, 'Mixed words'),
           h('span', { class: 'action-sub' }, known.length ? `12 random words out of your ${known.length}` : 'Opens after your first lesson'))),
       h('a', { class: 'action-card', href: '#/game' },
         h('span', { class: 'action-icon', 'aria-hidden': 'true' }, '⚡'),
         h('span', { class: 'action-text' },
           h('span', { class: 'action-title' }, 'Speed match'),
-          h('span', { class: 'action-sub' }, '60 seconds, as many pairs as you can')))));
+          h('span', { class: 'action-sub' }, '60 seconds, as many pairs as you can')))),
+    h('details', { class: 'rv-more' },
+      h('summary', null, 'How do the cards work?'),
+      h('p', { class: 'x-note' }, 'A right answer moves a card one box up, so you see it less often. A wrong one goes back to the first box and returns tomorrow.'),
+      boxChart(items)));
 }
 
 export default {
